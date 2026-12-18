@@ -51,6 +51,7 @@ class GenArtTest(unittest.TestCase):
         cls.result = gen_art.generate(cls.out)
         cls.cache = {}
         cls.sky_whole = gen_art.bg_sky().rows()     # SKY's background as drawn, before the cut (R22)
+        cls.sky_ground = gen_art.sky_glow().rows()  # its ground alone: BG and the night sky's glow
 
     def sky_shipped(self):
         """SKY's background as the MPC shows it: the SKY_BG pieces in place, plain BG under the outer pad."""
@@ -229,18 +230,58 @@ class GenArtTest(unittest.TestCase):
             for name in cells:
                 self.assertLessEqual(gen_art.text_width(name, 2), w - 6, name)
 
-    def assert_plain(self, name, rects, rows=None):
+    def assert_plain(self, name, rects, rows=None, ground=None):
+        """No art under rects: each row there is plain BG, or exactly ground's (SKY's glow) when given."""
         rows = rows or self.png(name)[2]
         bg = bytes(layout.BG)
         for (x, y, w, h) in rects:
             for yy in range(y, y + h):
-                self.assertEqual(rows[yy][4 * x:4 * (x + w)], bg * w, "%s: art under the widget at %s, row %d"
+                want = ground[yy][4 * x:4 * (x + w)] if ground else bg * w
+                self.assertEqual(rows[yy][4 * x:4 * (x + w)], want, "%s: art under the widget at %s, row %d"
                                  % (name, (x, y, w, h), yy))
 
     def test_nothing_under_live_widgets(self):
-        """No field star, line or caption under a SKY or CHORDS widget (text and strips must read clean)."""
-        self.assert_plain("SKY", layout.SKY_LIVE_RECTS, self.sky_shipped())
+        """No field star, line or caption under a SKY or CHORDS widget (text and strips must read clean): on SKY only
+        the glow's smooth ground, on CHORDS plain black."""
+        self.assert_plain("SKY", layout.SKY_LIVE_RECTS, self.sky_shipped(), self.sky_ground)
         self.assert_plain("bg_chords.png", layout.CHORDS_STARS + layout.CHORDS_LABELS)
+
+    def test_sky_glow(self):
+        """SKY's night-sky glow: deep blue (blue over green over red) and faint (never past SKY_GLOW_PEAK of the way to
+        SKY_GLOW), there to be seen, BG at the screen's edges and all round the outer orbit pad (which has no
+        picture under it: no seam), and the cream text keeps a strong contrast on it under every live widget."""
+        g = self.sky_ground
+        top = layout.mix(layout.BG, layout.SKY_GLOW, layout.SKY_GLOW_PEAK)
+        brightest = layout.BG
+        for y in range(layout.SCREEN_H):
+            for x in range(layout.SCREEN_W):
+                p = pixel(g, x, y)
+                if p != layout.BG:
+                    self.assertTrue(p[2] > p[0] and p[2] >= p[1] >= p[0], (x, y, p))
+                    self.assertTrue(all(p[k] <= top[k] for k in range(3)), (x, y, p))
+                    brightest = max(brightest, p, key=lambda c: c[2])
+        self.assertGreaterEqual(brightest[2], layout.BG[2] + 0.8 * (top[2] - layout.BG[2]), brightest)
+        for x in range(layout.SCREEN_W):
+            self.assertEqual(pixel(g, x, 0), layout.BG)
+            self.assertEqual(pixel(g, x, layout.SCREEN_H - 1), layout.BG)
+        for y in range(layout.SCREEN_H):
+            self.assertEqual(pixel(g, 0, y), layout.BG)
+            self.assertEqual(pixel(g, layout.SCREEN_W - 1, y), layout.BG)
+        px, py, pw, ph = layout.ORBIT_OUTER        # (a field star may lie there: the glow may not)
+        for x in range(px - 1, px + pw + 1):
+            self.assertEqual(pixel(g, x, py - 1), layout.BG, (x, py - 1))
+            self.assertEqual(pixel(g, x, py + ph), layout.BG, (x, py + ph))
+        for y in range(py - 1, py + ph + 1):
+            self.assertEqual(pixel(g, px - 1, y), layout.BG, (px - 1, y))
+            self.assertEqual(pixel(g, px + pw, y), layout.BG, (px + pw, y))
+
+        def luminance(c):
+            lin = [(v / 255.0) / 12.92 if v <= 10 else ((v / 255.0 + 0.055) / 1.055) ** 2.4 for v in c[:3]]
+            return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+        for (x, y, w, h) in layout.SKY_LIVE_RECTS:
+            ground = max((pixel(g, xx, yy) for yy in range(y, y + h) for xx in range(x, x + w)), key=luminance)
+            ratio = (luminance(layout.CREAM) + 0.05) / (luminance(ground) + 0.05)
+            self.assertGreater(ratio, 12.0, ((x, y, w, h), ground))
 
     def test_layout_clear_of_black(self):
         """The slot stars, their labels and lines are outside the black area by layout, not by clipping."""

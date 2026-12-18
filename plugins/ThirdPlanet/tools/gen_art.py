@@ -392,9 +392,39 @@ def _near_rect(x, y, r, pad):
     return rx - pad <= x <= rx + rw + pad and ry - pad <= y <= ry + rh + pad
 
 
+def _smooth(t):
+    t = _clamp(t)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def sky_glow_level(x, y):
+    """How far (0..SKY_GLOW_PEAK) the night sky's glow at screen point (x, y) is from BG towards SKY_GLOW."""
+    px, py, pw, ph = L.ORBIT_OUTER
+    rho = math.hypot((x - px - pw / 2) / (pw / math.sqrt(2)), (y - py - ph / 2) / (ph / math.sqrt(2)))
+    clear = _smooth((rho - 1.0) / L.SKY_GLOW_CLEAR)
+    if clear <= 0.0:
+        return 0.0
+    edge = _smooth(min(x, y, L.SCREEN_W - x, L.SCREEN_H - y) / L.SKY_GLOW_EDGE)
+    cloud = sum(wt * math.exp(-0.5 * (((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2))
+                for cx, cy, sx, sy, wt in L.SKY_GLOW_CLOUDS)
+    return L.SKY_GLOW_PEAK * min(1.0, cloud) * clear * edge
+
+
+def sky_glow():
+    """SKY's ground: BG with the night sky's glow, and nothing else (the stars, lines and captions go on it)."""
+    c = Canvas(L.SCREEN_W, L.SCREEN_H, L.BG)
+    for y in range(L.SCREEN_H):
+        row = c.px[y]
+        for x in range(L.SCREEN_W):
+            t = sky_glow_level(x + 0.5, y + 0.5)
+            if t > 0.0:
+                row[4 * x:4 * x + 3] = bytes(int(round(L.BG[k] + (L.SKY_GLOW[k] - L.BG[k]) * t)) for k in range(3))
+    return c
+
+
 def bg_sky():
     """SKY's whole static background; generate() writes it as the pieces of layout.SKY_BG."""
-    c = Canvas(L.SCREEN_W, L.SCREEN_H, L.BG)
+    c = sky_glow()
     c.hline(L.RULE_X0, L.RULE_X1, L.HEADER_RULE_Y, L.FAINT)
     for text, x, y in L.SKY_CAPTIONS:
         caption(c, text, x, y, rule_to=L.CAPTION_RULE_X1)
@@ -409,7 +439,7 @@ def bg_sky():
                 or any(_seg_dist(x, y, s) < 7 for s in segs))
     field_stars(c, L.SKY_STAR_FIELD, L.SKY_STAR_COUNT, avoid, seed=1729)
     # The orbit area stays pure black whatever was drawn above (spike run 4: pucks over black cost +2.7,
-    # over a picture +12).
+    # over a picture +12); the glow is BG there already.
     for y in range(L.SCREEN_H):
         for x in range(L.SCREEN_W):
             if L.in_black(x + 0.5, y + 0.5):

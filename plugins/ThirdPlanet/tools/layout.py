@@ -215,6 +215,21 @@ SKY_LIVE_RECTS = (SLOT_STARS + SLOT_LABELS + PLANETS + PLANET_LABELS + LOG_LINES
 SKY_STAR_FIELD = (334, 64, 1016 - 334, STRIP_RULE_Y - 8 - 64)
 SKY_STAR_COUNT = 70
 
+# The night sky's glow behind the stars (gen_art.sky_glow): a soft deep blue, from the browser tile's sky
+# (browser_images/soundsmode.png), drawn faint because text sits on it. It is a few broad clouds (centre x, y, spread
+# x, y, weight), brightest behind the constellation, and fades to BG at the screen's edges over SKY_GLOW_EDGE px. Around
+# the orbits it is BG inside the ellipse through the outer orbit pad's corners (the pad has no picture under it, R22,
+# so no seam can show) and comes in over SKY_GLOW_CLEAR of that ellipse's size: a round shadow, not a box.
+SKY_GLOW = (22, 36, 90, 255)
+SKY_GLOW_PEAK = 0.5                  # of the way from BG to SKY_GLOW at most
+SKY_GLOW_CLOUDS = (
+    (660, 150, 430, 150, 1.0),       # behind the constellation
+    (180, 440, 260, 150, 0.55),      # the lower left, under the log
+    (1120, 330, 190, 260, 0.6),      # the right, behind the planets
+)
+SKY_GLOW_EDGE = 150
+SKY_GLOW_CLEAR = 0.4
+
 # ---- DECK (spec 8.2; Task 7 places the widgets) ----
 
 DECK_BUTTON_W, DECK_BUTTON_H = 120, 44
