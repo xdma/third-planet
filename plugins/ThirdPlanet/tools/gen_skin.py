@@ -47,9 +47,13 @@ OLD_ROWS = (45, 196, 346, 497)
 NEW_ROWS = (104, 234, 364, 494)
 QLINK_Y, QLINK_H = 64, 560
 SLOT_H = 107   # gen_ui's slot height
+# A Q-Link column's rectangle fits its own controls (validate.py: no rectangle cuts through a control, and its gaps
+# are even): the badge's 38 px above the first row, and below the last row as much as a full column leaves on the
+# 628 px page (validate.py allows 12 px between the gaps).
+QLINK_TOP_GAP, QLINK_BOTTOM_GAP = 38, 27
 
 # The status line, by parameter name (indices come from params.json).
-CAPTION_Y, CAPTION_H, VALUE_Y, VALUE_H = 2, 24, 24, 38
+CAPTION_Y, CAPTION_H, VALUE_Y, VALUE_H = 2, 24, 26, 36
 STATUS = [
     # (parameter, caption?, bounds x, width, colour)
     ("Piece", True, 23, 300, TEXT),
@@ -83,7 +87,7 @@ def status_line(index_of):
         i = index_of[name]
         if caption:
             out.append(label("status caption " + name, "Name", i, "%d %d %d %d" % (x, CAPTION_Y, w, CAPTION_H),
-                             text_style(18, "Regular", MUTED, "Upper Case")))
+                             text_style(22, "Regular", MUTED, "Upper Case")))
         out.append(label("status " + name, "Value", i, "%d %d %d %d" % (x, VALUE_Y, w, VALUE_H),
                          text_style(32, "Bold", colour)))
     return out
@@ -122,7 +126,7 @@ def button(name, handle, x, y, on="button_on.png", off="button_off.png", w=120, 
                  "%d %d %d %d" % (x, y, w, h), "Yes")
 
 
-def caption(name, text, handle, bounds, colour=TEXT, height=20, centred=True):
+def caption(name, text, handle, bounds, colour=TEXT, height=22, centred=True):
     """A caption: a `Name` label showing `text` (WithName), since a `Label` of type Text does not render."""
     st = text_style(height, "SemiBold", colour, "Upper Case")
     if centred:
@@ -140,6 +144,10 @@ LAYERS = [("DRONE", "Drone"), ("SEQ", "Seq"), ("LEAD", "Lead"), ("SEQ 2", "Seq 2
           ("SPACE", "Space")]
 LAYER_X0, LAYER_DX, LAYER_Y0, LAYER_DY = 46, 206, 112, 116
 LAYER_OUTS = ("Drone", "Seq", "Lead", "Seq 2")   # the note layers: each has an out (Sound, MIDI, Both)
+# The layers' buttons are the kit's two-way segment (120 x 56: at least 48 px each way for a finger; the kit's own
+# button is 44 px high), the caption under each.
+LAYER_BUTTON = ("seg2_on.png", "seg2_off.png", 120, 56)
+
 
 
 def layers_tab(p, template, have):
@@ -154,35 +162,37 @@ def layers_tab(p, template, have):
                 continue
             h = p("%s %s" % (what, pname))
             y = LAYER_Y0 + r * LAYER_DY
-            comps.append(button("%s %s" % (what, pname), h, x, y))
-            comps.append(caption("%s %s cap" % (what, pname), what, h, "%d %d 120 30" % (x, y + 50)))
+            on, off, bw, bh = LAYER_BUTTON
+            comps.append(button("%s %s" % (what, pname), h, x, y, on, off, bw, bh))
+            comps.append(caption("%s %s cap" % (what, pname), what, h, "%d %d 120 30" % (x, y + bh + 4)))
         if pname in LAYER_OUTS and "%s out" % pname in have:   # where the layer sounds, as a word (it is set on the PLAY page and the layer's own)
             h = p("%s out" % pname)
             y = LAYER_Y0 + 4 * LAYER_DY - 6
-            comps.append(caption("out %s cap" % pname, "OUT", h, "%d %d 44 30" % (x, y), MUTED, 18, False))
-            comps.append(entry("out " + pname, "Label", {"version": 1, "textStyle": text_style(20, "SemiBold", TEXT),
-                                                         "type": "Value", "handleName": h}, "%d %d 76 30" % (x + 44, y)))
+            comps.append(caption("out %s cap" % pname, "OUT", h, "%d %d 50 30" % (x, y), MUTED, 22, False))
+            comps.append(entry("out " + pname, "Label", {"version": 1, "textStyle": text_style(22, "SemiBold", TEXT),
+                                                         "type": "Value", "handleName": h}, "%d %d 70 30" % (x + 50, y)))
     return {"version": 1, "tabName": "LAYERS", "fnKeyIndex": 0, "fnKeySubIndex": 0,
             "componentDefinition": dict(template, componentsData=comps), "qlinkBoundsData": []}
 
 
 # PATTERN: below the four knobs from ui.json, the lane's 16 steps and their 16 accents (the white keys, and a black
-# key held with one, on the FM-1's Pattern page).
-STEP_X0, STEP_DX, STEP_W, STEP_H = 46, 74, 58, 40
-STEP_ROWS = (("STEPS", "Step", 262), ("ACCENTS", "Accent", 412))
+# key held with one, on the FM-1's Pattern page). A step is the kit's four-way segment at its own size (56 x 56), 16
+# across to the right edge of the knob row; each row starts below the Q-Link rectangles of the knobs.
+STEP_X0, STEP_DX, STEP_W, STEP_H = 46, 76, 56, 56
+STEP_ROWS = (("STEPS", "Step", 292), ("ACCENTS", "Accent", 452))
 
 
 def pattern_steps(p):
     comps = []
     for title, pname, y in STEP_ROWS:
-        comps.append(caption("pattern " + pname, title, p(pname + " 1"), "%d %d 400 30" % (STEP_X0, y - 40), MUTED, 20,
+        comps.append(caption("pattern " + pname, title, p(pname + " 1"), "%d %d 400 30" % (STEP_X0, y - 40), MUTED, 22,
                              False))
         for st in range(16):
             x = STEP_X0 + st * STEP_DX
             h = p("%s %d" % (pname, st + 1))
             comps.append(button("%s %d" % (pname, st + 1), h, x, y, "seg4_on.png", "seg4_off.png", STEP_W, STEP_H))
-            comps.append(caption("%s %d cap" % (pname, st + 1), str(st + 1), h, "%d %d %d 26" % (x, y + 44, STEP_W),
-                                 MUTED, 18))
+            comps.append(caption("%s %d cap" % (pname, st + 1), str(st + 1), h, "%d %d %d 28" % (x, y + STEP_H + 4, STEP_W),
+                                 MUTED, 22))
     return comps
 
 
@@ -407,6 +417,7 @@ def sky_qlinks(c):
 # it, in grey, the hint the result has no room for: the MPC reads its Progressions folder only at start-up.
 EXPORT_STATUS_H = 40
 EXPORT_STATUS_INSET = 15   # (in line with the control's own name and value)
+EXPORT_STATUS_Y = NEW_ROWS[1] + SLOT_H + QLINK_BOTTOM_GAP + 4   # (row 3, below the Q-Link rectangle of rows 1-2)
 EXPORT_HINT = "New files: load in the browser"   # (a caption, upper case; the guide says where: MPC Documents > ...)
 
 
@@ -420,9 +431,9 @@ def export_status(chords, handle):
     right = max(sum(int(v) for v in c["bounds"]["bounds"].split()[0:3:2]) for c in chords)
     return [entry("export status", "Label", {"version": 1, "textStyle": text_style(24, "SemiBold", ACCENT),
                                              "type": "Value", "handleName": handle},
-                  "%d %d %d %d" % (x, NEW_ROWS[2], right - x, EXPORT_STATUS_H)),
-            caption("export hint", EXPORT_HINT, handle, "%d %d %d 30" % (x, NEW_ROWS[2] + EXPORT_STATUS_H, right - x),
-                    MUTED, 18, False)]
+                  "%d %d %d %d" % (x, EXPORT_STATUS_Y, right - x, EXPORT_STATUS_H)),
+            caption("export hint", EXPORT_HINT, handle, "%d %d %d 30" % (x, EXPORT_STATUS_Y + EXPORT_STATUS_H, right - x),
+                    MUTED, 22, False)]
 
 
 # The layers' outs are in every build of this tree; only the link baseline's parameter list lacks them, which
@@ -448,6 +459,21 @@ def ui_for(plist, ui_path, tmpdir):
     return path
 
 
+def qlink_rects(page, rects):
+    """gen_ui's Q-Link rectangles (one a column), each cut to the rows its column fills in ui.json. ui.json as
+    written, not a build's copy (ui_for): a build without an OPTIONAL parameter has the same rectangles."""
+    out = []
+    for col, r in enumerate(rects):
+        x, _, w, _ = r.split()
+        rows = [i // 4 for i, c in enumerate(page["controls"]) if i % 4 == col and isinstance(c, dict)]
+        top, bottom = QLINK_Y, QLINK_Y + QLINK_H
+        if rows:
+            top = NEW_ROWS[min(rows)] - QLINK_TOP_GAP
+            bottom = NEW_ROWS[max(rows)] + SLOT_H + QLINK_BOTTOM_GAP
+        out.append("%s %d %s %d" % (x, top, w, bottom - top))
+    return out
+
+
 def main():
     if not os.path.isfile(PARAMS):
         sys.exit("gen_skin: build the plugin first (no %s)" % PARAMS)
@@ -467,13 +493,13 @@ def main():
         subprocess.run([sys.executable, GEN_UI, "--params", PARAMS, "--ui", ui_path,
                         "--out", tmp, "--kit-cache", os.path.join(PLUGIN, "build"), "--quiet"], check=True)
         tui = json.load(open(os.path.join(tmp, "TUI.json")))
+        pages = {pg["name"]: pg for pg in json.load(open(os.path.join(PLUGIN, "ui.json")))["pages"]}
         for tab in tui["pageData"]["tabs"]:
             comps = tab["componentDefinition"]["componentsData"]
             for c in comps:
                 c["bounds"]["bounds"] = move_row(c["bounds"]["bounds"])
             comps.extend(status_line(index_of))
-            tab["qlinkBoundsData"] = [re.sub(r"^(\d+) \d+ (\d+) \d+$", r"\1 %d \2 %d" % (QLINK_Y, QLINK_H), b)
-                                      for b in tab["qlinkBoundsData"]]
+            tab["qlinkBoundsData"] = qlink_rects(pages[tab["tabName"]], tab["qlinkBoundsData"])
         p = lambda n: "Parameter %d" % index_of[n]
         tabs = tui["pageData"]["tabs"]
         names = [t["tabName"] for t in tabs]
@@ -501,7 +527,7 @@ def main():
         tabs[:] = [sky_tab(index_of, disp), tabs[0], layers] + tabs[1:]
         for i, t in enumerate(tabs):
             t["fnKeyIndex"] = i
-        png_copy(tmp, "button_on.png", "button_off.png", "seg4_on.png", "seg4_off.png")
+        png_copy(tmp, "seg2_on.png", "seg2_off.png", "seg4_on.png", "seg4_off.png")
         gen_art.generate(tmp)
         ql_path = os.path.join(tmp, "Q-Links.json")
         ql = json.load(open(ql_path))
