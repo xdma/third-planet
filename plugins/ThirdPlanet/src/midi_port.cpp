@@ -89,6 +89,9 @@ void Port::run()
         const bool busy = state().active.load(std::memory_order_acquire) || waiting() || soundingCount_ > 0;
         std::this_thread::sleep_for(std::chrono::milliseconds(busy ? kPollMs : kIdleMs));
     }
+    // (a snapshot posted just before the last instance went: written now, not under whatever project comes next; no
+    // audio thread posts any more, so this is the last)
+    tp::prog::service();
     finish();
 }
 

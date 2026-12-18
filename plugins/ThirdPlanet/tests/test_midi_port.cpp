@@ -18,7 +18,8 @@
 //   5b. the notes on as a receiver has them (on or off; CC 123 lets go of its channel's), so the port lets go of each
 //      once and knows when none is left; random engine traffic against a busy and failing sequencer leaves none on;
 //   6. the thread: 100 starts and stops while events are pushed, nothing left open; the process's port is made by
-//      the first acquire() and ended by the last release().
+//      the first acquire() and ended by the last release(); an Export chords snapshot posted just before the last
+//      release() is written as the thread ends.
 // Built alone, under ASan and UBSan (tests/all.sh):
 //   c++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -I plugins/ThirdPlanet/src \
 //       plugins/ThirdPlanet/tests/test_midi_port.cpp plugins/ThirdPlanet/src/midi_port.cpp \
@@ -26,6 +27,7 @@
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <map>
 #include <mutex>
@@ -34,9 +36,13 @@
 #include <thread>
 #include <vector>
 
+#include <sys/stat.h>
+#include <unistd.h>
+
 #include "link_alsa.h"
 #include "midi_out.h"
 #include "midi_port.h"
+#include "progression_file.h"
 
 namespace {
 
@@ -822,6 +828,32 @@ void threads()
     CHECK(r1 - r0 < 100, "%u rounds in 500 ms with no note on (idle: about %d)", r1 - r0, 500 / Port::kIdleMs);
     release();
     wires();
+
+    // Export chords pressed just before the last instance goes: the port's thread writes the file as it ends
+    {
+        const char* tmp = std::getenv("TMPDIR");
+        std::string root = std::string(tmp && *tmp ? tmp : "/tmp") + "/tp_portXXXXXX";
+        CHECK(::mkdtemp(&root[0]) != nullptr, "mkdtemp");
+        const std::string docs = root + "/MPC Documents";
+        ::mkdir(docs.c_str(), 0755);
+        tp::prog::setDocumentsDir(docs.c_str());
+        tp::prog::Progression pr{};
+        std::snprintf(pr.name, sizeof pr.name, "TP Test");
+        pr.key = 0, pr.mode = 0, pr.numChords = 1;
+        pr.chords[0] = {"C", 0, 3, {0, 4, 7}};
+        const uint32_t serial = tp::prog::resultSerial();
+        acquire();
+        std::this_thread::sleep_for(std::chrono::milliseconds(60));   // (the thread asleep between its idle rounds)
+        CHECK(tp::prog::post(pr), "post");
+        release();
+        char text[tp::prog::kResultMax];
+        tp::prog::resultText(text);
+        CHECK(tp::prog::resultSerial() == serial + 1 && std::strncmp(text, "Saved ", 6) == 0,
+              "a snapshot posted as the last instance goes is not written (serial %u, was %u: '%s')",
+              tp::prog::resultSerial(), serial, text);
+        tp::prog::setDocumentsDir(nullptr);
+        std::system(("rm -rf '" + root + "'").c_str());
+    }
     setLoaderForTest(nullptr);
 }
 

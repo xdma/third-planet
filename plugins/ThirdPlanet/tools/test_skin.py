@@ -204,6 +204,24 @@ class SkinTest(unittest.TestCase):
             if kind == "choice":
                 self.assertIn("Parameter %d" % idx, {e["key"] for e in self.pd["replacementStrings"]}, name)
 
+    def test_choices_have_their_names(self):
+        """Every choice a control is bound to has its names in replacementStrings, whatever overlay the control opens:
+        the knob overlay and the data wheel show them."""
+        bound = set()
+        for tab in self.pd["tabs"]:
+            for c in tab["componentDefinition"]["componentsData"]:
+                for e in c.get("handle remapping", {}).get("map", []):
+                    m = re.fullmatch(r"Parameter (\d+)", str(e.get("value", "")))
+                    if m:
+                        bound.add(int(m.group(1)))
+        repl = {e["key"]: e["value"] for e in self.pd["replacementStrings"]}
+        choices = [p for p in self.plist if p["index"] in bound and p.get("kind") == "choice"]
+        self.assertTrue(choices)
+        for p in choices:
+            key = "Parameter %d" % p["index"]
+            self.assertIn(key, repl, p["name"])
+            self.assertEqual(repl[key], p["choices"], p["name"])
+
     def test_strip_geometry(self):
         """The strip is readable (names 22 px, values 28 px) and its cells follow layout: each cell is its name and
         value rects, its definition (focus outline, value label) is the cell's width, the groups' Q-Link rectangles

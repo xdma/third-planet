@@ -555,12 +555,14 @@ def main():
         if missing:
             sys.exit("gen_skin: gen_ui no longer writes %s; SKY's strip needs them" % sorted(missing))
         defs.extend(sky_cell_definitions())
+        # A choice's names, for whatever overlay its cell opens: the knob overlay and the data wheel step through them
+        # and show the name (no_menu_overlays: no cell opens the menu overlay on the MPC).
         repl = {e["key"] for e in pd["replacementStrings"]}
-        for _, pname, overlay in SKY_STRIP:
+        for _, pname, _ in SKY_STRIP:
             key = "Parameter %d" % index_of[pname]
-            choices = next(q["choices"] for q in plist if q["index"] == index_of[pname])
-            if overlay == "menu overlay" and key not in repl:
-                pd["replacementStrings"].append({"key": key, "value": choices})
+            q = next(q for q in plist if q["index"] == index_of[pname])
+            if q.get("kind") == "choice" and q.get("choices") and key not in repl:
+                pd["replacementStrings"].append({"key": key, "value": q["choices"]})
         tabs[:] = [sky_tab(index_of, disp), tabs[0], layers] + tabs[1:]
         for i, t in enumerate(tabs):
             t["fnKeyIndex"] = i
