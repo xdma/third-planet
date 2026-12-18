@@ -15,6 +15,8 @@
 //      a busy sequencer (-EAGAIN) loses nothing and keeps the order; a failed send closes the client and a new one
 //      comes 2 s later; a request lets go of every note sent and no other; the end sends what is left, lets go and
 //      closes; with no libasound the ring is still emptied;
+//   5b. the notes on as a receiver has them (on or off; CC 123 lets go of its channel's), so the port lets go of each
+//      once and knows when none is left; random engine traffic against a busy and failing sequencer leaves none on;
 //   6. the thread: 100 starts and stops while events are pushed, nothing left open; the process's port is made by
 //      the first acquire() and ended by the last release().
 // Built alone, under ASan and UBSan (tests/all.sh):
@@ -25,7 +27,9 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <map>
 #include <mutex>
+#include <random>
 #include <string>
 #include <thread>
 #include <vector>
@@ -118,7 +122,25 @@ void filter()
     setMode(1, kBoth);
     fromEngine(0x91, 40, 100), fromEngine(0x91, 40, 90), fromEngine(0x81, 40, 0), fromEngine(0x81, 40, 0), fromEngine(0x81, 40, 0);
     got = drain();
-    CHECK(got.size() == 4, "a note twice: %zu events (%s)", got.size(), show(got).c_str());
+    // (a retrigger: a receiver lets go at the first note-off, so the note goes off and on again, and off only with the
+    // engine's last note-off)
+    CHECK((got == Evs{pack(0x91, 40, 100), pack(0x81, 40, 0), pack(0x91, 40, 90), pack(0x81, 40, 0)}),
+          "a note twice: %s", show(got).c_str());
+    fromEngine(0x91, 41, 100), fromEngine(0x91, 41, 90), fromEngine(0x91, 41, 80);
+    fromEngine(0x81, 41, 0), fromEngine(0x81, 41, 0);
+    got = drain();
+    CHECK((got == Evs{pack(0x91, 41, 100), pack(0x81, 41, 0), pack(0x91, 41, 90), pack(0x81, 41, 0), pack(0x91, 41, 80)}),
+          "a note three times, two let go: %s", show(got).c_str());
+    CHECK(state().on[1][41] == 1, "the engine's count of the note: %d, not 1", state().on[1][41]);
+    fromEngine(0x81, 41, 0);
+    got = drain();
+    CHECK((got == Evs{pack(0x81, 41, 0)}), "the engine's last note-off: %s", show(got).c_str());
+    // a retriggered note let go by a mode change: one note-off, as a receiver has it on once
+    fromEngine(0x91, 42, 100), fromEngine(0x91, 42, 90);
+    drain();
+    setMode(1, kSound);
+    got = drain();
+    CHECK((got == Evs{pack(0x81, 42, 0), pack(0xB1, 123, 0)}), "a retriggered note back on Sound: %s", show(got).c_str());
 }
 
 void ring()
@@ -126,14 +148,14 @@ void ring()
     std::printf("2. the ring\n");
     resetForTest();
     setMode(0, kMidi);
-    for (uint32_t i = 0; i < 1000; ++i) fromEngine(0x90, i % 128, 1 + i % 127);
+    for (uint32_t i = 0; i < 1000; ++i) fromEngine(i & 1 ? 0x80 : 0x90, i / 2 % 128, i & 1 ? 0 : 1 + i % 127);
     Evs got = drain();
     bool order = got.size() == 1000;
-    for (uint32_t i = 0; order && i < 1000; ++i) order = got[i] == pack(0x90, i % 128, 1 + i % 127);
+    for (uint32_t i = 0; order && i < 1000; ++i) order = got[i] == pack(i & 1 ? 0x80 : 0x90, i / 2 % 128, i & 1 ? 0 : 1 + i % 127);
     CHECK(order, "1000 events: %zu taken, or out of order", got.size());
     CHECK(state().dropped.load() == 0 && state().allOff.load() == 0, "drops with room in the ring");
 
-    for (uint32_t i = 0; i < 1024 + 10; ++i) fromEngine(0x90, 1, 100);
+    for (uint32_t i = 0; i < 1024 + 10; ++i) fromEngine(i & 1 ? 0x80 : 0x90, 1, 100);
     CHECK(state().dropped.load() == 10, "a full ring: %u dropped, not 10", state().dropped.load());
     CHECK(state().allOff.load() == 10, "a full ring: %u requests to let go", state().allOff.load());
     got = drain();
@@ -341,13 +363,13 @@ void echo()
     tick(20000);
 
     // more than the memory holds: the newest kEchoSlots are remembered
-    setMode(0, kMidi);
-    for (int i = 0; i < kEchoSlots + 20; ++i) fromEngine(0x90, (uint32_t)(i % 128), 70);
+    for (int l = 0; l < kLayers; ++l) setMode(l, kMidi);
+    for (int i = 0; i < kEchoSlots + 20; ++i) fromEngine(0x90u | (uint32_t)(i / 128), (uint32_t)(i % 128), 70);
     drain();
     int n = 0;
-    for (int i = 0; i < kEchoSlots + 20; ++i) n += isEcho(0x90, (uint32_t)(i % 128), 70) ? 1 : 0;
+    for (int i = 0; i < kEchoSlots + 20; ++i) n += isEcho(0x90u | (uint32_t)(i / 128), (uint32_t)(i % 128), 70) ? 1 : 0;
     CHECK(n == kEchoSlots, "%d echoes recognised of %d remembered", n, kEchoSlots);
-    setMode(0, kSound);
+    for (int l = 0; l < kLayers; ++l) setMode(l, kSound);
     drain();
 }
 
@@ -571,6 +593,142 @@ void port()
         CHECK(!p.isOpen() && state().ring.empty() && state().dropped.load() == 0, "no libasound: the ring is not emptied");
     }
     CHECK(fake.opens.load() == 0, "no libasound, yet a client was opened");
+
+    // the notes on as a receiver has them: one note-on and the note is on, however many came; one note-off or CC 123
+    // on its channel and it is off. (Counted, a doubled note-on left the port waiting for a note-off that never came:
+    // it never let go of the note, and its thread never went idle again.)
+    fake.reset();
+    resetForTest();
+    {
+        Port p(fakeApi());
+        p.poll(0.0);
+        for (uint32_t e : {pack(0x90, 60, 70), pack(0x90, 60, 70), pack(0x80, 60, 0)}) state().ring.push(e);
+        p.poll(1.0);
+        CHECK(p.soundingForTest() == 0, "on, on, off: %d notes on at the receiver", p.soundingForTest());
+        for (uint32_t e : {pack(0x91, 61, 70), pack(0x91, 62, 70), pack(0x92, 61, 70), pack(0xB1, 123, 0)}) state().ring.push(e);
+        p.poll(2.0);
+        CHECK(p.soundingForTest() == 1, "CC 123 on channel 2: %d notes on, not 1 (the Lead's)", p.soundingForTest());
+        wires();
+        requestAllOff();
+        p.poll(3.0);
+        Evs got = wires();
+        CHECK((got == Evs{pack(0x82, 61, 0)}), "let go after CC 123: %s", show(got).c_str());
+        for (uint32_t e : {pack(0x93, 40, 70), pack(0x93, 40, 90)}) state().ring.push(e);
+        requestAllOff();
+        p.poll(4.0);
+        got = wires();
+        CHECK((got == Evs{pack(0x93, 40, 70), pack(0x93, 40, 90), pack(0x83, 40, 0)}), "a doubled note let go once: %s", show(got).c_str());
+        CHECK(p.soundingForTest() == 0, "%d notes on after letting go", p.soundingForTest());
+        p.finish();
+        CHECK(wires().empty(), "the end lets go of notes no longer on");
+    }
+}
+
+// Random traffic from the engine, with mode changes, CC 123, flushes and ring overflows, against a sequencer that is
+// busy at times and fails now and then: once the engine has let go of everything and every layer is back on Sound,
+// the receiver has no note on, and the port knows it (so its thread goes idle). (Review probe, fixed seeds.)
+namespace fz {
+std::mt19937 rng;
+int busyPct = 0, errPct = 0;
+std::map<int, int> held;   // the receiver: channel << 8 | note, on or off; CC 123 lets go of the channel's
+int fOpen(void** h, const char*, int, int) { static int x; *h = &x; return 0; }
+int fClose(void*) { held.clear(); return 0; }   // (the client gone: its port's notes with it)
+int fSetName(void*, const char*) { return 0; }
+int fCreatePort(void*, const char*, unsigned, unsigned) { return 0; }
+int fNonblock(void*, int) { return 0; }
+int fConnect(void*, int, int, int) { return 0; }
+int fInput(void*, void**) { return -tp::link::kSeqEAgain; }
+int fFind(const char*) { return -1; }
+int fOut(void*, void* evp)
+{
+    using namespace tp::link;
+    if ((int)(rng() % 100) < busyPct) return -kSeqEAgain;
+    if ((int)(rng() % 10000) < errPct) return -19;
+    SeqEvent e;
+    std::memcpy(&e, evp, sizeof e);
+    if (e.type == kSeqEvNoteOn) held[e.data.note.channel << 8 | e.data.note.note] = 1;
+    else if (e.type == kSeqEvNoteOff) held.erase(e.data.note.channel << 8 | e.data.note.note);
+    else if (e.type == kSeqEvController && e.data.control.param == 123)
+        for (auto it = held.begin(); it != held.end();) it = (it->first >> 8) == e.data.control.channel ? held.erase(it) : std::next(it);
+    return 0;
+}
+} // namespace fz
+
+void fuzz()
+{
+    std::printf("5b. the receiver's notes, and random traffic against a flaky sequencer\n");
+    using namespace fz;
+    SeqApi a;
+    a.ok = true;
+    a.open = fz::fOpen, a.close = fz::fClose, a.setName = fz::fSetName, a.createPort = fz::fCreatePort;
+    a.outputDirect = fz::fOut, a.connectTo = fz::fConnect, a.connectFrom = fz::fConnect, a.nonblock = fz::fNonblock;
+    a.input = fz::fInput, a.findClient = fz::fFind;
+    int bad = 0;
+    for (int seed = 0; seed < 150; ++seed)
+    {
+        rng.seed((unsigned)seed);
+        resetForTest();
+        held.clear();
+        busyPct = seed % 3 == 0 ? 0 : (int)(rng() % 60);
+        errPct = seed % 5 == 4 ? (int)(rng() % 30) : 0;
+        Port port(a);
+        double now = 0;
+        std::map<int, int> eng;   // the engine's own count of each note it has on
+        for (int step = 0; step < 4000; ++step)
+        {
+            const int r = (int)(rng() % 100);
+            if (r < 45)
+            {
+                const int ch = (int)(rng() % 4), n = 40 + (int)(rng() % 12);
+                fromEngine(0x90u | (uint32_t)ch, (uint32_t)n, 1 + rng() % 127);
+                eng[ch << 8 | n]++;
+            }
+            else if (r < 85)
+            {
+                if (!eng.empty())
+                {
+                    auto it = eng.begin();
+                    std::advance(it, rng() % eng.size());
+                    fromEngine(0x80u | (uint32_t)(it->first >> 8), (uint32_t)(it->first & 127), 0);
+                    if (--it->second == 0) eng.erase(it);
+                }
+            }
+            else if (r < 90) setMode((int)(rng() % 4), (int)(rng() % 3));
+            else if (r < 92)
+            {
+                const int ch = (int)(rng() % 4);
+                fromEngine(0xB0u | (uint32_t)ch, 123, 0);
+                for (auto it = eng.begin(); it != eng.end();) it = (it->first >> 8) == ch ? eng.erase(it) : std::next(it);
+            }
+            else if (r < 93)
+            {
+                flushAll();
+                eng.clear();
+            }
+            tick(64);
+            if (rng() % 1000 < 3)   // (the port stalls long enough for the ring to overflow)
+                for (int k = 0; k < 3000; ++k)
+                {
+                    const uint32_t ch = rng() % 4, n = 40 + rng() % 12;
+                    fromEngine(0x90u | ch, n, 100), fromEngine(0x80u | ch, n, 0);
+                }
+            if (rng() % 3) port.poll(now += 1);
+        }
+        for (auto& kv : eng)
+            for (int i = 0; i < kv.second; ++i) fromEngine(0x80u | (uint32_t)(kv.first >> 8), (uint32_t)(kv.first & 127), 0);
+        for (int l = 0; l < kLayers; ++l) setMode(l, kSound);
+        busyPct = errPct = 0;
+        for (int k = 0; k < 20; ++k) port.poll(now += 1);
+        if (!held.empty() || port.soundingForTest() != 0)
+        {
+            if (++bad <= 5)
+                std::printf("   seed %d: %zu notes on at the receiver, %d by the port's count, after everything was let go\n", seed,
+                            held.size(), port.soundingForTest());
+        }
+        port.finish();
+    }
+    CHECK(bad == 0, "%d of 150 runs left notes on (at the receiver or in the port's count)", bad);
+    resetForTest();
 }
 
 SeqApi loadFake() { return fakeApi(); }
@@ -644,6 +802,26 @@ void threads()
     CHECK(fake.opens.load() == 2, "a new first user: no new port");
     release();
     CHECK(fake.opens.load() == fake.closes.load(), "%d opens, %d closes", fake.opens.load(), fake.closes.load());
+
+    // idle again once no note is on: a note sent twice and let go once, then a channel let go by CC 123, with every
+    // layer on Sound; the thread must go back to a round every kIdleMs (counted, the port kept a note forever)
+    fake.reset();
+    resetForTest();
+    acquire();
+    for (int i = 0; i < 2000 && fake.opens.load() == 0; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    for (uint32_t e : {pack(0x90, 60, 70), pack(0x90, 60, 70), pack(0x80, 60, 0), pack(0x91, 62, 70), pack(0x91, 62, 70),
+                       pack(0xB1, 123, 0)})
+        state().ring.push(e);
+    uint32_t r0 = 0, r1 = 0;
+    bool have = false;
+    for (int i = 0; i < 2000 && !caughtUpForTest(&r0, &have); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    caughtUpForTest(&r0, &have);
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    caughtUpForTest(&r1, &have);
+    CHECK(r1 - r0 < 100, "%u rounds in 500 ms with no note on (idle: about %d)", r1 - r0, 500 / Port::kIdleMs);
+    release();
+    wires();
     setLoaderForTest(nullptr);
 }
 
@@ -656,6 +834,7 @@ int main()
     modeChange();
     echo();
     port();
+    fuzz();
     threads();
     std::printf(fails ? "FAILED (%d)\n" : "test_midi_port: all passed\n", fails);
     return fails ? 1 : 0;

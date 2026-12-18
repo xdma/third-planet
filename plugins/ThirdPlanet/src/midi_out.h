@@ -84,7 +84,7 @@ struct State
 {
     // the audio thread's
     uint8_t mode[kLayers] = {};
-    uint8_t on[kLayers][128] = {};   // each note's note-ons sent and not yet let go
+    uint8_t on[kLayers][128] = {};   // each note's engine note-ons sent and not yet let go (on the wire: on or off)
     uint16_t held[kLayers] = {};     // ... their sum, a layer
     uint32_t frames = 0;             // the audio's clock (tick())
     struct Echo { uint32_t at; uint8_t kind, channel, note, velocity; } echo[kEchoSlots] = {};
@@ -221,6 +221,9 @@ inline void ownerGone()
 // What the engine sends (en_midi_out). Kept: a note-on of a layer whose out is MIDI or Both; the note-off of a note
 // that went out; CC 123 (the engine's all-notes-off: a stop, MIDI off) as flush(). Dropped: clock and transport,
 // channels 5..16 (the engine's CC 123 on channel 10 too), everything of a layer on Sound, any other message.
+// The engine may start a note that is still on (a sequence retriggers it) and counts its note-offs; a receiver lets
+// go at the first note-off. So the wire sees each note as on or off: a note-on of a note on goes out as a note-off
+// and a note-on (the receiver attacks again), and a note-off goes out only with the engine's last one.
 inline void fromEngine(uint32_t st, uint32_t d1, uint32_t d2)
 {
     State& s = state();
@@ -229,6 +232,7 @@ inline void fromEngine(uint32_t st, uint32_t d1, uint32_t d2)
     if (type == 0x90u && (d2 & 127u) != 0)
     {
         if (s.mode[ch] == kSound) return;
+        if (s.on[ch][d1]) detail::send(s, 0x80u | ch, d1, 0);   // (a retrigger)
         if (s.on[ch][d1] < 255) ++s.on[ch][d1], ++s.held[ch];
         detail::send(s, st, d1, d2);
     }
@@ -236,7 +240,7 @@ inline void fromEngine(uint32_t st, uint32_t d1, uint32_t d2)
     {
         if (!s.on[ch][d1]) return;   // (never sent: the layer was on Sound when the note began)
         --s.on[ch][d1], --s.held[ch];
-        detail::send(s, 0x80u | ch, d1, 0);
+        if (!s.on[ch][d1]) detail::send(s, 0x80u | ch, d1, 0);
     }
     else if (type == 0xB0u && d1 == 123)
         flush((int)ch);

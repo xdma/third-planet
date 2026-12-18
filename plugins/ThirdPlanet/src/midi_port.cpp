@@ -212,10 +212,18 @@ Port::Sent Port::send(uint32_t e, double now)
     }
     sent.store(sent.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
     if (ch < (uint32_t)kLayers)
-    {
-        uint8_t& n = sounding_[ch][d1];
-        if (type == 0x90u && n < 255) ++n, ++soundingCount_;
-        else if (type == 0x80u && n > 0) --n, --soundingCount_;
+    {   // (as a receiver sees it: a note is on or off; CC 123 lets go of the channel's)
+        if (type == 0x90u && d2 != 0)
+        {
+            if (!sounding_[ch][d1]) sounding_[ch][d1] = 1, ++soundingCount_;
+        }
+        else if (type == 0x80u || type == 0x90u)
+        {
+            if (sounding_[ch][d1]) sounding_[ch][d1] = 0, --soundingCount_;
+        }
+        else if (d1 == 123)
+            for (uint8_t& n : sounding_[ch])
+                if (n) n = 0, --soundingCount_;
     }
     return Sent::Ok;
 }
@@ -225,7 +233,7 @@ bool Port::allOff(double now)
 {
     for (uint32_t ch = 0; ch < (uint32_t)kLayers && soundingCount_ > 0; ++ch)
         for (uint32_t n = 0; n < 128 && soundingCount_ > 0; ++n)
-            while (sounding_[ch][n] > 0)
+            if (sounding_[ch][n])
             {
                 if (!h_) return true;   // (the client went, in send())
                 if (send(pack(0x80u | ch, n, 0), now) == Sent::Busy) return false;

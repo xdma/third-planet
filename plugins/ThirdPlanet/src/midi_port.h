@@ -7,7 +7,7 @@
 // (midi_out.h) every millisecond and sends each one to the port's subscribers, with its channel.
 //
 // One per process, like the engine: acquire() makes it for the first plugin instance, release() ends it with the
-// last, whatever the parameters say, so a project's tracks always find the port. It keeps count of the notes it has
+// last, whatever the parameters say, so a project's tracks always find the port. It keeps track of the notes it has
 // sent, and lets them go when it is asked to (midiout::requestAllOff) and when it ends.
 //
 // Without libasound (the Mac, the host simulator) there is no port: the thread only empties the ring.
@@ -46,6 +46,7 @@ public:
     void finish(int tries = 50);
 
     bool isOpen() const { return open_.load(std::memory_order_acquire); }
+    int soundingForTest() const { return soundingCount_; }   // (tests, with no thread: the notes on at the receiver)
     std::atomic<uint32_t> sent{0};         // events the sequencer took
     std::atomic<uint32_t> rounds{0};       // rounds that ended with nothing waiting
     std::atomic<uint32_t> allOffDone{0};   // the requests to let go answered so far (midiout::State::allOff's count)
@@ -76,8 +77,8 @@ private:
     uint32_t pending_ = 0;
     bool havePending_ = false;
     bool allOffDue_ = false;
-    uint8_t sounding_[kLayers][128] = {};   // note-ons sent and not yet let go
-    int soundingCount_ = 0;
+    uint8_t sounding_[kLayers][128] = {};   // the notes on as a receiver has them: 1 after a note-on, 0 after its note-off
+    int soundingCount_ = 0;                 // ... or CC 123 on its channel; their sum
     std::atomic<bool> open_{false};
     std::atomic<bool> quit_{false};
     std::thread thread_;

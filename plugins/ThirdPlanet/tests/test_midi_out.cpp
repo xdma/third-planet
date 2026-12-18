@@ -16,12 +16,15 @@
 //      layer lets go of the same note is released, and plays again; with project loads while echoes come back, the
 //      same;
 //   8. the player's own notes, nothing fed back: a key repeated every 60..400 ms on Keys Lead with the Lead on MIDI
-//      or Both, and random pads with the layers sending, are all played; the host's CC 123 is never an echo.
+//      or Both, and random pads with the layers sending, are all played; the host's CC 123 is never an echo;
+//   9. a receiver that lets go at the first note-off has on exactly the notes the engine holds, over 90 s of every
+//      layer on MIDI (retriggered notes included), and the port's thread is idle again once they are back on Sound.
 //   c++ -std=c++17 -O2 -I plugins/ThirdPlanet/src -I deps/mpc-plugin-sdk/framework \
 //       plugins/ThirdPlanet/tests/test_midi_out.cpp plugins/ThirdPlanet/src/app_unit.cpp \
 //       plugins/ThirdPlanet/src/engine_unit.cpp plugins/ThirdPlanet/src/power.cpp plugins/ThirdPlanet/src/sky.cpp \
 //       plugins/ThirdPlanet/src/link_alsa.cpp plugins/ThirdPlanet/src/midi_port.cpp [the link's four with TP_LINK=1] \
 //       -o plugins/ThirdPlanet/build/tests/test_midi_out
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -621,6 +624,67 @@ void playersNotes()
     wire();
 }
 
+// What a receiver hears: it lets go of a note at its first note-off (it does not count). 90 s of the default piece with
+// every layer on MIDI: once a second, with the port caught up, the notes on at the receiver are exactly the notes the
+// engine holds (a sequence retriggers notes still on: they must go off and on again, and off only with the engine's
+// last note-off), and no note-on comes for a note the receiver has on. Then, every layer back on Sound, the port's
+// thread goes back to its idle rate. (Until 1.1's review the engine's note-offs went out one for one, cutting a
+// retriggered note short at the receiver; and the port counted note-ons, so it could wait forever for a note-off.)
+void receiver()
+{
+    std::printf("9. what a receiver hears\n");
+    auto p = make();
+    setOuts(*p, kMidi);
+    std::map<int, bool> on;   // channel << 8 | note: on at the receiver
+    int mismatches = 0, onOn = 0, maxCount = 0;
+    const long perSecond = 44100 / kBlock;
+    for (long k = 0; k * kBlock < 90L * 44100; ++k)
+    {
+        block(*p);
+        for (int l = 0; l < kLayers; ++l)
+            for (int n = 0; n < 128; ++n) maxCount = std::max(maxCount, (int)state().on[l][n]);
+        if (k % perSecond != perSecond - 1) continue;
+        for (uint32_t e : wire())
+        {
+            const uint32_t st = statusOf(e), type = st & 0xF0u, ch = st & 15u;
+            const int key = (int)(ch << 8 | d1Of(e));
+            if (type == 0x90u && d2Of(e) > 0)
+            {
+                if (on[key]) ++onOn;
+                on[key] = true;
+            }
+            else if (type == 0x80u) on[key] = false;
+            else if (type == 0xB0u && d1Of(e) == 123)
+                for (auto& kv : on)
+                    if ((kv.first >> 8) == (int)ch) kv.second = false;
+        }
+        for (int l = 0; l < kLayers; ++l)
+            for (int n = 0; n < 128; ++n)
+                if (on[l << 8 | n] != (state().on[l][n] > 0))
+                {
+                    if (++mismatches <= 5)
+                        std::printf("   at %ld s: channel %d note %d: the engine holds it %d times, the receiver has it %s\n",
+                                    k / perSecond + 1, l + 1, n, state().on[l][n], on[l << 8 | n] ? "on" : "off");
+                }
+    }
+    std::printf("   the engine held a note up to %d times at once\n", maxCount);
+    CHECK(maxCount > 1, "no note was retriggered while on (the test needs one)");
+    CHECK(mismatches == 0, "%d times the receiver's notes were not the engine's", mismatches);
+    CHECK(onOn == 0, "%d note-ons for a note the receiver had on", onOn);
+
+    setOuts(*p, kSound);
+    run(*p, 0.5, nullptr, false);
+    wire();
+    uint32_t r0 = 0, r1 = 0;
+    bool port = false;
+    caughtUpForTest(&r0, &port);
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    caughtUpForTest(&r1, &port);
+    CHECK(r1 - r0 < 100, "every layer back on Sound: %u rounds in 500 ms (idle: about %d)", r1 - r0, 500 / Port::kIdleMs);
+    p.reset();
+    wire();
+}
+
 } // namespace
 
 int main()
@@ -634,6 +698,7 @@ int main()
     removal();
     feedback();
     playersNotes();
+    receiver();
     CHECK(tp::midiout::users() == 0 && fake.opens.load() == fake.closes.load(), "%d users, %d opens, %d closes at the end",
           tp::midiout::users(), fake.opens.load(), fake.closes.load());
     CHECK(state().dropped.load() == 0, "%u events dropped at the ring", state().dropped.load());
