@@ -58,8 +58,8 @@ has a soft deep-blue glow.
 arm's length, buttons big enough for a finger. Third Planet's steps had become squashed in the update, and some
 text was too small to read on the device; now it all meets those rules. The signal answers a question the new
 MIDI out raises: which layers are playing other instruments right now? It shows only when something is really
-going out, so it never just decorates. SKY is the page you play from, yet the names and values in its bottom strip
-were the smallest text on it, hard to read from where you stand at the MPC. And SKY is a star chart: a faint blue glow
+going out, so it never just decorates. SKY is the page you play from, yet the names in its bottom strip were the
+smallest text on it and the values little bigger, hard to read from where you stand at the MPC. And SKY is a star chart: a faint blue glow
 makes it read as a night sky, while the orbits stay black and the text stays clear.
 
 **How.** Nothing to set: the pages look this way after the update. To see the signal, set a layer's out to MIDI or
