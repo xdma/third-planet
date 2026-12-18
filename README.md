@@ -21,7 +21,7 @@ like NACHTFAHRT on an FM-1.
 
 ## At a glance
 
-- Target: MPC Live III, MPC OS 3.10.1 or later. Other MPC standalone models running MPC OS 3.10.1+ with
+- Target: MPC Live III, MPC OS 3.11 or later. Other MPC standalone models running MPC OS 3.11+ with
   external plugin support should work, but are not tested.
 - Format: VST2 instrument, stereo out, built with the official
   [MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk).

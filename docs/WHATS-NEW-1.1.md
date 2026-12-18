@@ -8,7 +8,28 @@ Requires MPC OS 3.11 or later.
 
 ## Third Planet plays your other instruments (MIDI out per layer)
 
-*In progress.*
+**What.** Each of Third Planet's four playing layers (the Drone, the Sequence, the Lead and Sequence 2) can now
+send its notes out as MIDI, instead of its own sound or as well as it. Third Planet shows up on the MPC as a MIDI
+input called **Third Planet Out**, with each layer on its own channel: Drone on channel 1, Seq on 2, Lead on 3,
+Seq 2 on 4. Any track can listen to it, so one layer can play a Fabric pad, another a Bassline, another a drum
+program, all in time with the piece and all following its chords.
+
+**Why.** Third Planet writes music: chords that walk, sequences that evolve, a lead that answers. Until now you
+could only hear it through its own FM voices. MPC OS 3.11 lets a plugin offer a MIDI port of its own, and that
+turns Third Planet into a composer for the whole MPC: keep its harmony and its motion, and choose the sounds
+from everything else on the machine.
+
+**How.**
+
+1. On Third Planet's PLAY page, set a layer's **out** to **MIDI** (only the notes go out) or **Both** (you hear it
+   and the notes go out). Drone, Lead and Seq 2 also have the switch on their own pages.
+2. On another track, open the track settings and set **Input Port** to **Third Planet Out**, **Input Channel**
+   to the layer's channel (1 Drone, 2 Seq, 3 Lead, 4 Seq 2), and **Monitor** to **In**.
+3. Press Play. That track now plays the layer with its own instrument, even when it is not the track you are
+   on. On LAYERS, a small signal beside a layer's name shows that its notes are going out.
+
+Keep Third Planet's own track listening to its pads (not to All Ports), so the notes it sends do not come back
+to it.
 
 ## A tile and an icon of its own
 

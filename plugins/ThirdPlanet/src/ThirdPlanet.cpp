@@ -656,7 +656,7 @@ private:
         info.name = "Third Planet";
         info.vendor = "Shostak";
         info.uniqueId = MPC_FOURCC('S', 's', 'n', 'i');
-        info.version = 1000;
+        info.version = 1100;
         info.isInstrument = true;
         info.numInputs = 0;
         info.numOutputs = 2;

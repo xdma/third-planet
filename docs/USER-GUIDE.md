@@ -1,6 +1,6 @@
 # Third Planet user guide
 
-Third Planet is a generative 1970s Berlin School instrument for Akai MPC standalone (MPC OS 3.10.1 or later).
+Third Planet is a generative 1970s Berlin School instrument for Akai MPC standalone (MPC OS 3.11 or later).
 It is a port of **NACHTFAHRT** by Cranky Man, a firmware for the M-VAVE FM-1 synthesizer. Third Planet runs
 NACHTFAHRT's own sound engine and app code, so it sounds and behaves like NACHTFAHRT on an FM-1. You do not
 need to know the FM-1 to use it: this guide describes everything in MPC terms.

@@ -385,6 +385,10 @@ else:
             if got != want[p["name"]]:
                 print("FAIL: params.json (b): %s is %r" % (p["name"], got)); ok = False
         rest = without(without(rest, len(names) - 1), e)
+    # (1.1) the plugin's version number: 1100 here, 1000 in the base
+    if rest.get("version") != 1100:
+        print("FAIL: params.json (b): version is %r, not 1100" % rest.get("version")); ok = False
+    rest = dict(rest, version=a.get("version"))
     d = diff(a, rest, "(b)")
     if d: print("FAIL: params.json (b) without the outs and Export chords vs (a): " + d); ok = False
     elif ok: print("params.json (b) = (a) + %s at %d..%d (after Pad base), + Export chords (last control) and Export status "

@@ -1,6 +1,6 @@
 # Third Planet — notes for coding agents
 
-Third Planet is a VST2 instrument for Akai MPC standalone (MPC Live III, MPC OS 3.10.1+), built with the
+Third Planet is a VST2 instrument for Akai MPC standalone (MPC Live III, MPC OS 3.11+), built with the
 official MPC Plugin SDK. It is a port of NACHTFAHRT (FM-1 firmware by Cranky Man) and runs its engine and app
 code unchanged. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: layout, rules, build, tests.
 

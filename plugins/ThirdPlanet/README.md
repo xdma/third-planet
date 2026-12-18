@@ -1,7 +1,7 @@
 # Third Planet
 
 A generative 1970s Berlin School instrument for Akai MPC standalone hardware (target: MPC Live 3,
-MPC OS 3.10.1+), by Shostak. It is a port of **NACHTFAHRT** by Cranky Man
+MPC OS 3.11+), by Shostak. It is a port of **NACHTFAHRT** by Cranky Man
 (<https://github.com/FartyPants/fm1-nachtfahrt>), the firmware for the M-VAVE FM-1. The port uses
 NACHTFAHRT's own code, unchanged, for both the sound and the behaviour:
 - its engine (two drifting sequences, a drone, a gliding Lead with a memory, an Atmosphere, the echo
@@ -16,7 +16,7 @@ Full user guide, source code and updates: <https://github.com/xdma/third-planet>
 ## Install
 
 Copy the folder `Shostak - VST - Third Planet` into a folder named exactly `VST2 Plugins` at the top level of
-the MPC's internal drive (create it if needed). The MPC needs MPC OS 3.10.1 or later, and external plugins must
+the MPC's internal drive (create it if needed). The MPC needs MPC OS 3.11 or later, and external plugins must
 be on: Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support. Then create a Plugin
 program and pick **Third Planet** under External Plugins. INSTALL.txt has the details.
 
