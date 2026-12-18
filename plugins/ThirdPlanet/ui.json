@@ -178,7 +178,7 @@
         { "param": "Chord type", "widget": "slider", "overlay": "menu" },
         { "param": "Chord play", "widget": "switch" },
         { "param": "Walk", "widget": "switch" },
-        "empty",
+        { "param": "Export chords", "widget": "switch" },
         "empty"
       ]
     }

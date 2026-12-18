@@ -40,6 +40,15 @@
 #     their Q-Links); the widget definitions are compared as a set (the generator lists them in the order the
 #     pages first use them, and the three-way switch is now first used on PLAY). The base's parameters go through
 #     this tree's gen_skin.py, which leaves an absent out's slot empty (OPTIONAL there).
+# Since 1.1 (Export chords), two more parameters, both appended: the control "Export chords" (id export_chords, last
+# of the controls) and the display parameter "Export status" (d_export, last of all). Each is left out the same way:
+#   - the harness counts export_chords as added (by id, as the outs) and d_export as a display past the base's (by
+#     its name); the saved project is compared without both entries (by id); nothing is exported, so neither may
+#     ever be notified (d_export is never sent while it is 0, its rest);
+#   - params.json (b) is (a) plus the outs, plus Export chords right before the first display parameter (Pad), plus
+#     Export status at the end, each checked field by field;
+#   - the skin: what is bound to Export chords or Export status (its button and the status under it, on CHORDS) is
+#     taken away like an out's controls, and the parameters renumbered past both.
 # Nothing else is relaxed: audio, notifications and final values are compared exactly as before.
 # (No self-test that the proof can see Link on: Link does nothing yet. The later tasks add one.)
 # The plugin's own build/ is left with the default build (Link compiled out, = (b)), rebuilt last; the committed skins/ is
@@ -68,6 +77,7 @@ harness() {   # name src [defines...]
     [ -f "$src/link_codec.cpp" ] && link="$src/link_codec.cpp $src/link_capture.cpp"   # (not in the base; #if TP_LINK inside)
     [ -f "$src/link_worker.cpp" ] && link="$link $src/link_alsa.cpp $src/link_worker.cpp"
     [ -f "$src/midi_port.cpp" ] && link="$link $src/midi_port.cpp"   # (the MIDI out port: not in the base)
+    [ -f "$src/progression_file.cpp" ] && link="$link $src/progression.cpp $src/progression_file.cpp"   # (Export chords: 1.1)
     c++ -std=c++17 -O2 "$@" -I"$src" -I"$FW" -o "$B/$name" "$T/tests/link_null.cpp" \
         "$src/app_unit.cpp" "$src/engine_unit.cpp" "$src/power.cpp" "$src/sky.cpp" $link
 }
@@ -84,9 +94,10 @@ run() {   # name out
 run a a; run a a2; run b b; run c c
 echo "(a) $(grep '^facts' "$B/a.txt" | cut -d' ' -f2-)"
 OUTS="drone_out seq_out lead_out seq2_out"
+ADDED="$OUTS export_chords"   # (and d_export, a display parameter: not on the harness's "added" line, which lists controls)
 [ "$(sed -n 's/^added *//p' "$B/a.txt")" = "" ] || fail "(a), the base, has parameters this proof counts as added: $(grep '^added' "$B/a.txt")"
-[ "$(sed -n 's/^added *//p' "$B/b.txt")" = "$OUTS" ] || fail "(b) should add exactly '$OUTS': $(grep '^added' "$B/b.txt")"
-[ "$(sed -n 's/^added *//p' "$B/c.txt")" = "link $OUTS" ] || fail "(c) should add exactly 'link $OUTS' (TP_LINK=1 did not compile Link in?): $(grep '^added' "$B/c.txt")"
+[ "$(sed -n 's/^added *//p' "$B/b.txt")" = "$ADDED" ] || fail "(b) should add exactly '$ADDED': $(grep '^added' "$B/b.txt")"
+[ "$(sed -n 's/^added *//p' "$B/c.txt")" = "link $ADDED" ] || fail "(c) should add exactly 'link $ADDED' (TP_LINK=1 did not compile Link in?): $(grep '^added' "$B/c.txt")"
 grep -q '^midbar frame=-1 ' "$B/a.txt" && fail "the script has no play mid-bar: T-1745 is not exercised"
 
 # the first difference between two outputs, by section (the sizes come from the harness's own report)
@@ -232,15 +243,20 @@ import filecmp, json, os, re, sys
 da, db, pa, pb = sys.argv[1:5]
 A, Bp = (json.load(open(p))["params"] for p in (pa, pb))
 OUTS = ["Drone out", "Seq out", "Lead out", "Seq 2 out"]
+EXPORT = ["Export chords", "Export status"]   # (1.1: appended, the control last of the controls, the display last of all)
 outs = sorted(p["index"] for p in Bp if p["name"] in OUTS)
+exports = sorted(p["index"] for p in Bp if p["name"] in EXPORT)
 ok = True
 def fail(msg):
     global ok
     print("FAIL: skins: " + msg); ok = False
 if len(outs) != 4:
     fail("(b) has %d of the four outs" % len(outs)); sys.exit(1)
-def base(i):   # (b)'s parameter number in the base's, None for an out
-    return None if i in outs else i - sum(1 for o in outs if o < i)
+if len(exports) != 2:
+    fail("(b) has %d of Export chords and Export status" % len(exports)); sys.exit(1)
+added = sorted(outs + exports)
+def base(i):   # (b)'s parameter number in the base's, None for an added one (an out, Export chords or its status)
+    return None if i in added else i - sum(1 for o in added if o < i)
 for q in Bp:   # the renumbering is the parameter lists' own: every other parameter of (b) is the base's, by name
     k = base(q["index"])
     if k is not None and (k >= len(A) or A[k]["name"] != q["name"]):
@@ -280,7 +296,8 @@ for tab in pd["tabs"]:
     if len(keep) != len(cs): where[tab["tabName"]] = len(cs) - len(keep)
     tab["componentDefinition"]["componentsData"] = keep
 if bound(tb): fail("something bound to an out is left in (b)'s TUI.json outside the tabs' components and the menu texts")
-if sorted(where) != ["DRONE", "LAYERS", "LEAD", "PLAY", "SEQ 2"]: fail("the outs have controls on %s" % sorted(where))
+if sorted(where) != ["CHORDS", "DRONE", "LAYERS", "LEAD", "PLAY", "SEQ 2"]:
+    fail("the added parameters have controls on %s" % sorted(where))
 if ta != tb:
     names = [t["tabName"] for t in ta["pageData"]["tabs"]]
     diff = [n for n, x, y in zip(names, ta["pageData"]["tabs"], tb["pageData"]["tabs"]) if x != y]
@@ -290,11 +307,11 @@ qa, qb = json.load(open(os.path.join(da, "Q-Links.json"))), json.load(open(os.pa
 ql = 0
 for e in qb["Screen Mode Q-Links"]["map"]:
     for k, v in e["Q-Links"].items():
-        if v in outs: ql += 1
-        e["Q-Links"][k] = -1 if v < 0 or v in outs else base(v)
+        if v in added: ql += 1
+        e["Q-Links"][k] = -1 if v < 0 or v in added else base(v)
 if qa != qb: fail("Q-Links.json differs beyond the outs' Q-Links")
 if ok:
-    print("skins: gen_skin.py on (b) = on the base's parameters + the outs' controls (%s; %d menu texts, %d Q-Links), "
+    print("skins: gen_skin.py on (b) = on the base's parameters + the outs' and Export chords' controls (%s; %d menu texts, %d Q-Links), "
           "parameters renumbered" % (", ".join("%s %d" % (k, where[k]) for k in sorted(where)), gone, ql))
 sys.exit(0 if ok else 1)
 SKINEOF
@@ -349,9 +366,29 @@ else:
             print("FAIL: params.json (b): %s is %r at index %r" % (n, got, p.get("index"))); ok = False
     rest = b
     for _ in OUTS: rest = without(rest, k)
+    # (1.1) Export chords: the last control (right before Pad, the first display parameter), and Export status: the
+    # last parameter of all
+    names = [p.get("name") for p in rest["params"]]
+    e = names.index("Pad") - 1 if "Pad" in names else -1
+    if e < 0 or names[e] != "Export chords" or names.count("Export chords") != 1 or names[-1] != "Export status" or \
+            names.count("Export status") != 1:
+        print("FAIL: params.json (b): Export chords is not the last control, or Export status not the last parameter: %r, %r"
+              % (names[max(e, 0)], names[-1])); ok = False
+    else:
+        want = {"Export chords": {"label": "", "display": "Off", "default": 0.0, "automatable": False, "kind": "bool",
+                                  "choices": ["Off", "On"]},
+                "Export status": {"label": "", "display": " ", "default": 0.0, "automatable": False, "kind": "float",
+                                  "choices": []}}
+        for j in (e, len(names) - 1):
+            p = rest["params"][j]
+            got = {f: p.get(f) for f in want[p["name"]]}
+            if got != want[p["name"]]:
+                print("FAIL: params.json (b): %s is %r" % (p["name"], got)); ok = False
+        rest = without(without(rest, len(names) - 1), e)
     d = diff(a, rest, "(b)")
-    if d: print("FAIL: params.json (b) without the outs vs (a): " + d); ok = False
-    elif ok: print("params.json (b) = (a) + %s at %d..%d (after Pad base): %d + 4 parameters" % (", ".join(OUTS), k, k + 3, len(a["params"])))
+    if d: print("FAIL: params.json (b) without the outs and Export chords vs (a): " + d); ok = False
+    elif ok: print("params.json (b) = (a) + %s at %d..%d (after Pad base), + Export chords (last control) and Export status "
+                   "(last): %d + 6 parameters" % (", ".join(OUTS), k, k + 3, len(a["params"])))
 a = b   # (c) against (b): Link is all that TP_LINK=1 adds
 names = [p.get("name") for p in c["params"]]
 if names.count("Link") != 1:

@@ -213,12 +213,12 @@ std::vector<std::string> displayIds()
     };
     many("d_slot", 8), many("d_slotname", 8), many("d_px", 4), many("d_py", 4), many("d_planet", 5), many("d_log", 3),
         many("d_drift", 5);
-    ids.insert(ids.end(), {"d_density", "d_step", "d_ext", "d_source", "d_solo", "d_log1hot", "d_tempo"});
+    ids.insert(ids.end(), {"d_density", "d_step", "d_ext", "d_source", "d_solo", "d_log1hot", "d_tempo", "d_export"});
     return ids;
 }
 enum { xPad, xChord, xHold, xLock, xSection, xPhrase, xEvolve, xNext, xNextIn, xProg, xRing, xSlot, xSlotName = xSlot + 8,
        xPx = xSlotName + 8, xPy = xPx + 4, xPlanet = xPy + 4, xLog = xPlanet + 5, xDrift = xLog + 3, xDensity = xDrift + 5,
-       xStep, xExt, xSource, xSolo, xLog1Hot, xTempo, xCount };
+       xStep, xExt, xSource, xSolo, xLog1Hot, xTempo, xExport, xCount };
 constexpr int kD0 = tp::kNumControls;   // the first display parameter's index
 
 int did(ThirdPlanet& p, const std::string& id)
@@ -284,6 +284,7 @@ void expected(ThirdPlanet& p, double* w)
     w[xSource] = 0;
     w[xSolo] = soloed();
     w[xTempo] = external() ? -1 : par(P_TEMPO);
+    w[xExport] = tp::prog::resultSerial() == 0 ? 0 : (int)(tp::prog::resultSerial() % 1023) + 1;   // (Export chords' result)
 }
 bool xIsPuck(int k) { return k >= xPx && k < xPlanet; }
 bool xIsPaced(int k) { return (k >= xPlanet && k < xLog) || (k >= xDrift && k <= xDensity); }   // (10 a second at most)
@@ -675,7 +676,10 @@ void loadHolds()
         CHECK(early == 0, "blocks of %d: %ld display sends in the half second after a load", bs, early);
         CHECK(kept == xCount, "blocks of %d: only %ld of %d display values were as loaded at the end of the hold", bs, kept, (int)xCount);
         CHECK(firstSend > 22050 && firstSend <= 22050 + 2 * bs, "blocks of %d: the first display send %ld frames after the load", bs, firstSend);
-        CHECK((int)sentAfter.size() == xCount, "blocks of %d: %zu of %d display values were sent after the hold", bs, sentAfter.size(), (int)xCount);
+        // (all of them but Export chords' result, which is never sent at rest: no export here, and the load brought 0)
+        CHECK((int)sentAfter.size() == xCount - 1 && !sentAfter.count(xExport) && p->get(kD0 + xExport) == 0.0f,
+              "blocks of %d: %zu of %d display values were sent after the hold (d_export %s)", bs, sentAfter.size(),
+              (int)xCount - 1, sentAfter.count(xExport) ? "sent" : "not sent");
         const std::vector<std::string> ids = displayIds();
         for (int k = 0; k < xCount; ++k)
             CHECK(lag.now[k] <= Lag::limit(k, bs), "blocks of %d: a second after the hold %s is not true (%ld frames behind)", bs,
@@ -746,6 +750,7 @@ void textsFit()
     shows(xSection, 0, " "), shows(xSection, 1, "EMERGE"), shows(xSection, 2, "FLOW"), shows(xSection, 3, "SOLO"), shows(xSection, 4, "BRIDGE");
     shows(xEvolve, 0, " "), shows(xEvolve, 20, "EVOLVE 20%"), shows(xEvolve, 100, "EVOLVE 100%");
     shows(xNext, 0, " ");
+    shows(xExport, 0, " "), shows(xExport, 1, " ");   // (no export in this test: no result text yet)
     shows(xNextIn, -2, "ON HOLD"), shows(xNextIn, -1, " "), shows(xNextIn, 0, "ON THE BAR"), shows(xNextIn, 1, "ON THE BAR");
     shows(xNextIn, 2, "IN 2 BARS"), shows(xNextIn, 64, "IN 64 BARS");
     shows(xProg, 0, " "), shows(xProg, 1, "ENDLESS \xC2\xB7 HOME"), shows(xProg, 2, "ENDLESS \xC2\xB7 WANDER");

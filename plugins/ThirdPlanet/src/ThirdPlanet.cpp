@@ -48,6 +48,8 @@
 #include "midi_out.h"
 #include "midi_port.h"
 #include "params.h"
+#include "progression.h"
+#include "progression_file.h"
 #include "sky.h"
 #if TP_LINK
 #include "link_capture.h"
@@ -98,6 +100,8 @@ enum Disp : int
     kDSolo,         // a layer is soloed
     kDLog1Hot,      // the newest log line while it is new (kLogHotFrames): its serial, -1 none; meanwhile kDLog is -1
     kDTempo,        // the header's tempo: the BPM, or -1 on the MPC's clock (EXT)
+    kDExport,       // (1.1) Export chords' result: 0 none yet, else its serial modulo kExportSlots, + 1; the text is
+                    // tp::prog::resultText (never sent while it is 0: a build that exports nothing notifies nothing new)
     kNumDisplay
 };
 static_assert(kDispChord == kDispPad + kDChord && kDispHold == kDispPad + kDHold && kDispLock == kDispPad + kDLock,
@@ -115,6 +119,7 @@ constexpr int kLogSlots = 1024;       // a log line's value: its serial modulo t
 constexpr int kLogWords = tp::sky::kTextMax / 4;
 constexpr int kLogHotFrames = 88200;  // the newest log line is shown in the accent this long (2 s of audio)
 constexpr int kTempoMax = 300;        // (above any BPM the FM-1's Tempo reaches)
+constexpr int kExportSlots = 1023;    // Export chords' result: its serial modulo this, + 1
 
 constexpr bool isPuck(int k) { return k >= kDPx && k < kDPlanet; }
 constexpr bool isPaced(int k) { return (k >= kDPlanet && k < kDLog) || (k >= kDDrift && k <= kDDensity); }
@@ -145,6 +150,7 @@ constexpr DispRange dispRange(int k)
          : k >= kDDrift && k < kDDensity ? DispRange{-kDriftStill - kDriftMax, kDriftStill + kDriftMax, 0}
          : k == kDDensity ? DispRange{-kDensityStill - kDensityMax, kDensityStill + kDensityMax, 0}
          : k == kDStep ? DispRange{0, 16, 16}
+         : k == kDExport ? DispRange{0, kExportSlots, 0}
          : DispRange{0, 1, 0};   // Hold, Lock, EXT, the source, Solo
 }
 const char* const kHoldText[] = {" ", "HOLD"};
@@ -384,6 +390,7 @@ mpc::Param makeDisplay(int k)
         case kDSolo: return mpc::choiceParam("d_solo", "Solo status", std::vector<std::string>(kSoloText, kSoloText + 2), 0);
         case kDLog1Hot: return mpc::intParam("d_log1hot", "Log line 1 hot", r.lo, r.hi, r.rest, "");
         case kDTempo: return mpc::intParam("d_tempo", "Tempo text", r.lo, r.hi, r.rest, "");
+        case kDExport: return mpc::intParam("d_export", "Export status", r.lo, r.hi, r.rest, "");
         default: break;
     }
     if (k < kDSlotName) return numbered("d_slot", "Slot", kDSlot);
@@ -416,8 +423,9 @@ public:
             if (tp::kParams[i].kind == tp::Kind::KeyMode) idxKeyMode_ = i;
             if (tp::kParams[i].kind == tp::Kind::PadBase) idxPadBase_ = i;
             if (tp::kParams[i].kind == tp::Kind::LayerOut) idxOut_[tp::kParams[i].code] = i;
-            if (tp::kParams[i].kind != tp::Kind::Link && tp::kParams[i].kind != tp::Kind::LayerOut) walk_[numWalk_++] = i;
-            appVal_[i].store(INT_MIN, std::memory_order_relaxed);
+            // (mirror()'s walk: the controls of 1.0 only, see there)
+            if (!isExport(i) && tp::kParams[i].kind != tp::Kind::Link && tp::kParams[i].kind != tp::Kind::LayerOut) walk_[numWalk_++] = i;
+            appVal_[i].store(isExport(i) ? 0 : INT_MIN, std::memory_order_relaxed);
             dirty_[i].store(false, std::memory_order_relaxed);
         }
         addDisplay(mpc::intParam("d_pad", "Pad", 0, kPadCodes - 1, 0, ""));
@@ -467,7 +475,17 @@ public:
     {
         if (index >= kDispPad && index < kDispPad + kNumDisplay)
         {   // (the MPC wrote a display value itself, a load or automation: the true one goes out again)
-            const int k = index - kDispPad, sent = displaySent_[k].load(std::memory_order_acquire);
+            const int k = index - kDispPad;
+            if (k == kDExport)   // (it is never sent at rest: the true value is the result's, not the last one sent)
+            {
+                if ((int)std::lround(plainValue) != exportValue())
+                {
+                    fixOne_[k].store(true, std::memory_order_release);
+                    displayFix_.store(true, std::memory_order_release);
+                }
+                return;
+            }
+            const int sent = displaySent_[k].load(std::memory_order_acquire);
             const bool same = isPuck(k) ? sent != INT_MIN && std::fabs(plainValue * (float)kPuckUnit - (float)sent) <= 1.0f
                                         : (int)std::lround(plainValue) == sent;
             if (!same)
@@ -500,6 +518,13 @@ public:
             if (isLog(k) || k == kDLog1Hot)
             {
                 out = v < 0 ? std::string(" ") : logLine(v);
+                return true;
+            }
+            if (k == kDExport)   // (the latest result's text, whichever serial the MPC holds: there is one)
+            {
+                char t[tp::prog::kResultMax];
+                tp::prog::resultText(t);
+                out = v > 0 && t[0] != 0 ? t : " ";
                 return true;
             }
             char t[tp::sky::kTextMax];
@@ -639,6 +664,15 @@ private:
     }
 
     bool isChoice(int i) const { return param(i).kind == mpc::Param::Kind::Choice; }
+    // Export chords (1.1): not in mirror()'s walk, and its value is always 0 as far as the plugin knows (a load that
+    // writes 0 is no change), so it is notified only when pressed.
+    static bool isExport(int i) { return tp::kParams[i].kind == tp::Kind::Action && tp::kParams[i].code == tp::kActExport; }
+    // kDExport's value: 0 before the first result, then the result's serial modulo kExportSlots, + 1.
+    static int exportValue()
+    {
+        const uint32_t n = tp::prog::resultSerial();
+        return n == 0 ? 0 : (int)(n % (uint32_t)kExportSlots) + 1;
+    }
 
     // The FM-1 from power-on, with this instance's project (or the recipes).
     void boot()
@@ -666,7 +700,7 @@ private:
         const bool restore = hostKnows_.load(std::memory_order_acquire);
         for (int i = 0; i < tp::kNumControls; ++i)
         {
-            appVal_[i].store(INT_MIN, std::memory_order_relaxed);
+            appVal_[i].store(isExport(i) ? 0 : INT_MIN, std::memory_order_relaxed);   // (Export chords: never mirrored)
             settle_[i] = 0;
             const tp::ParamDef& d = tp::kParams[i];
             if (d.kind == tp::Kind::Master || d.kind == tp::Kind::Sync || d.kind == tp::Kind::Link ||
@@ -770,6 +804,13 @@ private:
             case kActNewChords: app::newChords(); return;
             case kActShakeAll: app::shakeAll(); return;
             case kActReset: app::resetPiece(); return;
+            case kActExport:   // (a snapshot to the MIDI out port's thread, which writes the file; ignored while one waits)
+            {
+                prog::Progression p;
+                app::progression(&p);
+                prog::post(p);
+                return;
+            }
             default:
                 if (code >= kActNudge0 && code < kActNudge0 + app::kNumNudge) app::nudgeLayer(code - kActNudge0, false);
                 else if (code >= kActShake0 && code < kActShake0 + app::kNumNudge) app::nudgeLayer(code - kActShake0, true);
@@ -1254,6 +1295,7 @@ private:
         v[kDSource] = 0;
         v[kDSolo] = soloed() ? 1 : 0;
         v[kDTempo] = external() ? -1 : par(P_TEMPO);
+        v[kDExport] = exportValue();
         for (int k = 0; k < kNumDisplay; ++k)
         {
             const DispRange r = dispRange(k);
@@ -1298,7 +1340,8 @@ private:
         int sent = 0;
         for (int k = 0; k < kNumDisplay && sent < budget; ++k)
         {
-            const int was = displaySent_[k].load(std::memory_order_relaxed);
+            int was = displaySent_[k].load(std::memory_order_relaxed);
+            if (k == kDExport && was == INT_MIN) was = shown(k);   // (at rest it is never sent: nothing new is notified)
             if (isPuck(k) || now[k] == was) continue;
             if (isPaced(k) && was != INT_MIN && sinceSent_[k] < kPaceFrames) continue;
             put(k, now[k]);

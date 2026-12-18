@@ -6,6 +6,7 @@
 #include <cstdint>
 
 namespace tp {
+namespace prog { struct Progression; }
 namespace app {
 
 // The FM-1's panel, by label (plat.h B_* and EN_*).
@@ -154,6 +155,13 @@ int barsToNextChord();            // bars until nextChordCode() sounds, the one 
                                   // paused; before the others); -1 at Drift Hold or with no next chord
 int loopStep(int seq);            // the step a sequence plays (seq 0..1)
 const char* slotLabel(int i, char* buf);   // (tests) ui.c's own slot_label(); buf: kChordTextMax
+int slotVoicing(int i, int* root, int* iv);   // slot i's chord as the engine voices it: *root its pitch class (0..11),
+                                  // iv[0..3] its four intervals above the root, ascending, iv[0] 0 (written: en_chord_iv;
+                                  // the walk's: en_voicing on its scale degree, as slotChordCode); returns 4, 0 a gap
+// The progression for Export chords (src/progression_file.h): its name "TP <piece>", the key (Root), the mode
+// (MODE_*), and the Chords page's slots in order without the gaps (Loop: those to progCount(); Endless: all), each
+// with its name (chordText of slotChordCode) and voicing (slotVoicing). Reads only; on the audio thread.
+void progression(tp::prog::Progression* p);
 
 // The log for the star-chart screen: who did what, so a nudge, a shake and Evolve's own nudges can be told apart.
 //   You     the actions above (setHold .. nudgeLayer), one event each; a nudge or a shake is followed by one

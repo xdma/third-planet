@@ -9,6 +9,8 @@
 
 #include <pthread.h>
 
+#include "progression_file.h"
+
 namespace tp::midiout {
 
 namespace {
@@ -83,6 +85,7 @@ void Port::run()
     while (!quit_.load(std::memory_order_acquire))
     {
         poll(nowMs());
+        tp::prog::service();   // (Export chords: this thread always runs, so it writes the file; at once when none waits)
         const bool busy = state().active.load(std::memory_order_acquire) || waiting() || soundingCount_ > 0;
         std::this_thread::sleep_for(std::chrono::milliseconds(busy ? kPollMs : kIdleMs));
     }

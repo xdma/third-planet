@@ -15,10 +15,12 @@
 // The FM-1's screen is not shown on the MPC: the drawing code runs against a blank font and an LCD that
 // discards pixels. The screen reader (announce.c) is absent, as on an FM-1 with no reader attached.
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
 #include "app_api.h"
+#include "progression.h"
 #include "power.h"
 
 #pragma clang fp contract(off)   // as upstream builds the app (-ffp-contract=off)
@@ -625,6 +627,50 @@ const char* slotLabel(int i, char* buf)
 {
     buf[0] = 0;
     return i >= 0 && i < EN_NPROG ? slot_label(i, buf) : buf;
+}
+
+int slotVoicing(int i, int* root, int* iv)
+{
+    switch (slotState(i))
+    {
+    case kSlotWritten:   // (chordLabelCode's root, kind and type)
+    {
+        const int r = proj.par[P_CR0 + i];
+        *root = (unsigned)r < 12u ? r : 0;
+        en_chord_iv(proj.par[P_CQ0 + i], proj.par[P_CX0 + i], iv);
+        return EN_NPAD;
+    }
+    case kSlotWalk:      // (slotChordCode's)
+    {
+        int t[4];
+        const int d = (proj.par[P_CR0 + i] - 1) % scale_steps();
+        en_chord_tones(proj.pool, proj.par[P_ROOT], d, t);
+        en_voicing(proj.pool, d, proj.par[P_CX0 + i] & 1, iv);
+        *root = t[0] % 12;
+        return EN_NPAD;
+    }
+    default: return 0;
+    }
+}
+static_assert(tp::prog::kChordNameMax >= kChordTextMax && EN_NPAD == 4 && EN_NPAD <= tp::prog::kMaxNotes && EN_NPROG <= tp::prog::kMaxChords, "the export's sizes");
+void progression(tp::prog::Progression* p)
+{
+    std::snprintf(p->name, sizeof p->name, "TP %s", en_piece_name(proj.piece));
+    p->key = proj.par[P_ROOT] % 12;
+    p->mode = proj.par[P_MODE];
+    p->numChords = 0;
+    const int n = loopMode() ? prog_count() : EN_NPROG;
+    for (int i = 0; i < n && i < EN_NPROG; i++)
+    {
+        tp::prog::Chord& c = p->chords[p->numChords];
+        int iv[EN_NPAD];
+        const int k = slotVoicing(i, &c.root, iv);
+        if (k == 0) continue;
+        c.numNotes = k;
+        for (int j = 0; j < k; j++) c.notes[j] = iv[j];
+        chordText(slotChordCode(i), c.name);
+        p->numChords++;
+    }
 }
 
 // The project as a save would write it: the piece playing kept into its slot (with its patterns), then the

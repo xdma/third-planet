@@ -7,18 +7,27 @@
 //   4. every switch both ways: set from the MPC, and mirrored when the app changes it;
 //   5. every one-shot acts once and goes back to Off, and acts again on the next press;
 //   6. the Pattern's steps and accents, and the Chords slot's root;
-//   7. a project load: the piece's values come back as saved, and no one-shot fires from it.
+//   7. a project load: the piece's values come back as saved, and no one-shot fires from it;
+//   8. Export chords: every piece's progression, in Loop and Endless, is the Chords page's slots without the gaps,
+//      each named as the page names it, in names the MPC reads, voiced from its root; a press writes the file (through
+//      the MIDI out port's thread) and the CHORDS page's status says so; nothing new is notified before a press.
 //   c++ -std=c++17 -O2 -I plugins/ThirdPlanet/src -I deps/mpc-plugin-sdk/framework \
 //       plugins/ThirdPlanet/tests/test_controls.cpp plugins/ThirdPlanet/src/app_unit.cpp \
 //       plugins/ThirdPlanet/src/engine_unit.cpp plugins/ThirdPlanet/src/power.cpp plugins/ThirdPlanet/src/sky.cpp plugins/ThirdPlanet/src/link_codec.cpp \
 //       plugins/ThirdPlanet/src/link_capture.cpp \
 //       plugins/ThirdPlanet/src/link_alsa.cpp plugins/ThirdPlanet/src/link_worker.cpp \
 //       -o plugins/ThirdPlanet/build/tests/test_controls
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
+#include <regex>
 #include <string>
+#include <thread>
 #include <vector>
+
+#include <sys/stat.h>
+#include <unistd.h>
 
 #include "ThirdPlanet.cpp"
 
@@ -386,6 +395,87 @@ void loadAuto()
     CHECK(differ == 0, "%d parameters differ after the load (a slot written, a step edited?)", differ);
 }
 
+void exportChords()
+{
+    using namespace tp::app;
+    std::printf("8. Export chords\n");
+    auto p = make();
+    run(*p, 44100);
+    const int dExport = kDispPad + kDExport;
+    std::string t;
+    CHECK(p->get(dExport) == 0.0f && p->formatValue(dExport, 0.0f, t) && t == " ", "at rest: %f '%s'", p->get(dExport), t.c_str());
+    const std::regex mpcName("^[A-G][#b]?([AC-Zac-z0-9][A-Za-z0-9]{0,5})?(/[A-G][#b]?)?$");
+    for (int piece = 0; piece < EN_NPIECES; ++piece)
+        for (int loop = 0; loop < 2; ++loop)
+        {
+            p->set(idx("piece"), (float)piece);
+            run(*p, 4096);
+            p->set(idx("chord_play"), (float)loop);
+            run(*p, 4096);
+            CHECK(loopMode() == (loop != 0), "piece %d: Loop %d", piece, loop);
+            tp::prog::Progression g{};
+            progression(&g);
+            CHECK(std::string(g.name) == std::string("TP ") + en_piece_name(piece), "%s", g.name);
+            char longest[64];   // (the result as it will read with a three-digit number: within the MPC's 31 bytes)
+            std::snprintf(longest, sizeof longest, "Saved %s 999", g.name);
+            CHECK(std::strlen(longest) <= 31, "'%s' is %zu bytes", longest, std::strlen(longest));
+            CHECK(g.key == par(P_ROOT) && g.mode == par(P_MODE), "piece %d: key %d mode %d", piece, g.key, g.mode);
+            const char* scale = tp::prog::scaleName(g.mode);
+            CHECK((g.mode == MODE_IONIAN) == (std::strcmp(scale, "Major") == 0), "piece %d: mode %d is %s", piece, g.mode, scale);
+            const int n = loop ? progCount() : EN_NPROG;
+            int k = 0;
+            for (int i = 0; i < n; ++i)
+            {
+                if (slotState(i) == kSlotGap) continue;
+                CHECK(k < g.numChords, "piece %d: slot %d missing", piece, i);
+                if (k >= g.numChords) break;
+                const tp::prog::Chord& c = g.chords[k++];
+                char want[kChordTextMax], mpc[tp::prog::kChordNameMax];
+                chordText(slotChordCode(i), want);
+                CHECK(want[0] != 0 && std::strcmp(c.name, want) == 0, "piece %d slot %d: '%s', the page says '%s'", piece, i, c.name, want);
+                tp::prog::toMpcName(c.name, mpc);
+                CHECK(std::regex_match(mpc, mpcName), "piece %d slot %d: '%s' -> '%s' is no MPC name", piece, i, c.name, mpc);
+                CHECK(c.root >= 0 && c.root < 12 && c.numNotes == 4 && c.notes[0] == 0, "piece %d slot %d: root %d", piece, i, c.root);
+                for (int j = 1; j < c.numNotes; ++j)
+                    CHECK(c.notes[j] > c.notes[j - 1] && c.notes[j] < 36, "piece %d slot %d: notes", piece, i);
+                // (the name's note is the voicing's root: the page names the chord the pads will play)
+                static const char* const kNote[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
+                static const char* const kFlat[12] = {"C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"};
+                const std::string nm(mpc), note = nm.substr(0, nm.size() > 1 && (nm[1] == '#' || nm[1] == 'b') ? 2 : 1);
+                CHECK(note == kNote[c.root] || note == kFlat[c.root], "piece %d slot %d: '%s' on root %d", piece, i, mpc, c.root);
+            }
+            CHECK(k == g.numChords && k > 0, "piece %d Loop %d: %d chords, %d slots", piece, loop, g.numChords, k);
+            char json[tp::prog::kJsonMax];
+            CHECK(tp::prog::toJson(g, json, sizeof json) > 0, "piece %d: no JSON", piece);
+        }
+
+    // A press: the port's thread writes the file into a folder of the test's own, and the status shows the result.
+    const char* tmp = std::getenv("TMPDIR");
+    std::string root = std::string(tmp && *tmp ? tmp : "/tmp") + "/tp_exportXXXXXX";
+    CHECK(::mkdtemp(&root[0]) != nullptr, "mkdtemp");
+    const std::string docs = root + "/MPC Documents";
+    ::mkdir(docs.c_str(), 0755);
+    tp::prog::setDocumentsDir(docs.c_str());
+    p->set(idx("piece"), 0.0f);
+    run(*p, 4096);
+    const uint32_t s0 = tp::prog::resultSerial();
+    const std::vector<uint8_t> before = project();
+    press(*p, "export_chords");
+    CHECK(project() == before, "Export chords changed the project");
+    for (int w = 0; w < 200 && tp::prog::resultSerial() == s0; ++w)
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    CHECK(tp::prog::resultSerial() == s0 + 1, "no result from the port's thread");
+    run(*p, 2048);
+    const std::string name = std::string("TP ") + en_piece_name(0) + " 1";
+    struct stat st;
+    CHECK(::stat((docs + "/Progressions/Third Planet/" + name + ".progression").c_str(), &st) == 0, "%s not written", name.c_str());
+    CHECK((int)p->get(dExport) == (int)((s0 + 1) % kExportSlots) + 1, "status value %f", p->get(dExport));
+    CHECK(p->formatValue(dExport, p->get(dExport), t) && t == "Saved " + name, "status '%s'", t.c_str());
+    tp::prog::setDocumentsDir(nullptr);
+    std::string rm = "rm -rf '" + root + "'";
+    CHECK(std::system(rm.c_str()) == 0, "clean up");
+}
+
 } // namespace
 
 int main()
@@ -396,6 +486,7 @@ int main()
     patternAndChords();
     load();
     loadAuto();
+    exportChords();
     std::printf(fails ? "FAILED (%d)\n" : "test_controls: all passed\n", fails);
     return fails ? 1 : 0;
 }

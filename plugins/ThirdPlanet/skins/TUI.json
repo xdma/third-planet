@@ -2069,6 +2069,13 @@
         ]
       },
       {
+        "key": "Parameter 177",
+        "value": [
+          "Off",
+          "On"
+        ]
+      },
+      {
         "key": "Parameter 4",
         "value": [
           "2 bars",
@@ -2267,8 +2274,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 204",
-                  "yPositionHandle": "Parameter 208",
+                  "xPositionHandle": "Parameter 205",
+                  "yPositionHandle": "Parameter 209",
                   "image": "puck.png"
                 }
               },
@@ -2293,8 +2300,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 205",
-                  "yPositionHandle": "Parameter 209",
+                  "xPositionHandle": "Parameter 206",
+                  "yPositionHandle": "Parameter 210",
                   "image": "puck.png"
                 }
               },
@@ -2319,8 +2326,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 206",
-                  "yPositionHandle": "Parameter 210",
+                  "xPositionHandle": "Parameter 207",
+                  "yPositionHandle": "Parameter 211",
                   "image": "puck.png"
                 }
               },
@@ -2345,8 +2352,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 207",
-                  "yPositionHandle": "Parameter 211",
+                  "xPositionHandle": "Parameter 208",
+                  "yPositionHandle": "Parameter 212",
                   "image": "puck.png"
                 }
               },
@@ -2401,7 +2408,7 @@
                   "colour": "0",
                   "image": "ring.png",
                   "numFrames": 100,
-                  "handleName": "Parameter 187"
+                  "handleName": "Parameter 188"
                 }
               },
               "handle remapping": {
@@ -2438,7 +2445,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -2466,7 +2473,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 188"
+                  "handleName": "Parameter 189"
                 }
               },
               "handle remapping": {
@@ -2503,7 +2510,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 196"
+                  "handleName": "Parameter 197"
                 }
               },
               "handle remapping": {
@@ -2531,7 +2538,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 189"
+                  "handleName": "Parameter 190"
                 }
               },
               "handle remapping": {
@@ -2568,7 +2575,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 197"
+                  "handleName": "Parameter 198"
                 }
               },
               "handle remapping": {
@@ -2596,7 +2603,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 190"
+                  "handleName": "Parameter 191"
                 }
               },
               "handle remapping": {
@@ -2633,7 +2640,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 198"
+                  "handleName": "Parameter 199"
                 }
               },
               "handle remapping": {
@@ -2661,7 +2668,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 191"
+                  "handleName": "Parameter 192"
                 }
               },
               "handle remapping": {
@@ -2698,7 +2705,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 199"
+                  "handleName": "Parameter 200"
                 }
               },
               "handle remapping": {
@@ -2726,7 +2733,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 192"
+                  "handleName": "Parameter 193"
                 }
               },
               "handle remapping": {
@@ -2763,7 +2770,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 200"
+                  "handleName": "Parameter 201"
                 }
               },
               "handle remapping": {
@@ -2791,7 +2798,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 193"
+                  "handleName": "Parameter 194"
                 }
               },
               "handle remapping": {
@@ -2828,7 +2835,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 201"
+                  "handleName": "Parameter 202"
                 }
               },
               "handle remapping": {
@@ -2856,7 +2863,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 194"
+                  "handleName": "Parameter 195"
                 }
               },
               "handle remapping": {
@@ -2893,7 +2900,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 202"
+                  "handleName": "Parameter 203"
                 }
               },
               "handle remapping": {
@@ -2921,7 +2928,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 195"
+                  "handleName": "Parameter 196"
                 }
               },
               "handle remapping": {
@@ -2958,7 +2965,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 203"
+                  "handleName": "Parameter 204"
                 }
               },
               "handle remapping": {
@@ -2995,7 +3002,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 181"
+                  "handleName": "Parameter 182"
                 }
               },
               "handle remapping": {
@@ -3023,7 +3030,7 @@
                   "colour": "0",
                   "image": "phrase.png",
                   "numFrames": 9,
-                  "handleName": "Parameter 182"
+                  "handleName": "Parameter 183"
                 }
               },
               "handle remapping": {
@@ -3060,7 +3067,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 183"
+                  "handleName": "Parameter 184"
                 }
               },
               "handle remapping": {
@@ -3097,7 +3104,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 184"
+                  "handleName": "Parameter 185"
                 }
               },
               "handle remapping": {
@@ -3134,7 +3141,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 185"
+                  "handleName": "Parameter 186"
                 }
               },
               "handle remapping": {
@@ -3171,7 +3178,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 186"
+                  "handleName": "Parameter 187"
                 }
               },
               "handle remapping": {
@@ -3208,7 +3215,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 217"
+                  "handleName": "Parameter 218"
                 }
               },
               "handle remapping": {
@@ -3245,7 +3252,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 218"
+                  "handleName": "Parameter 219"
                 }
               },
               "handle remapping": {
@@ -3282,7 +3289,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 219"
+                  "handleName": "Parameter 220"
                 }
               },
               "handle remapping": {
@@ -3319,7 +3326,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 230"
+                  "handleName": "Parameter 231"
                 }
               },
               "handle remapping": {
@@ -3347,7 +3354,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 212"
+                  "handleName": "Parameter 213"
                 }
               },
               "handle remapping": {
@@ -3384,7 +3391,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[DRONE]/Parameter 212"
+                  "handleName": "WithName[DRONE]/Parameter 213"
                 }
               },
               "handle remapping": {
@@ -3412,7 +3419,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 213"
+                  "handleName": "Parameter 214"
                 }
               },
               "handle remapping": {
@@ -3449,7 +3456,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SEQ]/Parameter 213"
+                  "handleName": "WithName[SEQ]/Parameter 214"
                 }
               },
               "handle remapping": {
@@ -3477,7 +3484,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 214"
+                  "handleName": "Parameter 215"
                 }
               },
               "handle remapping": {
@@ -3514,7 +3521,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[LEAD]/Parameter 214"
+                  "handleName": "WithName[LEAD]/Parameter 215"
                 }
               },
               "handle remapping": {
@@ -3542,7 +3549,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 215"
+                  "handleName": "Parameter 216"
                 }
               },
               "handle remapping": {
@@ -3579,7 +3586,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SEQ 2]/Parameter 215"
+                  "handleName": "WithName[SEQ 2]/Parameter 216"
                 }
               },
               "handle remapping": {
@@ -3607,7 +3614,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 216"
+                  "handleName": "Parameter 217"
                 }
               },
               "handle remapping": {
@@ -3644,7 +3651,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[ATMOS]/Parameter 216"
+                  "handleName": "WithName[ATMOS]/Parameter 217"
                 }
               },
               "handle remapping": {
@@ -4848,7 +4855,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 231"
+                  "handleName": "Parameter 232"
                 }
               },
               "handle remapping": {
@@ -4959,7 +4966,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -4996,7 +5003,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -5033,7 +5040,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 229"
+                  "handleName": "Parameter 230"
                 }
               },
               "handle remapping": {
@@ -5070,7 +5077,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 228"
+                  "handleName": "Parameter 229"
                 }
               },
               "handle remapping": {
@@ -5107,7 +5114,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[ ]/Parameter 228"
+                  "handleName": "WithName[ ]/Parameter 229"
                 }
               },
               "handle remapping": {
@@ -6764,7 +6771,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -6801,7 +6808,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -6838,7 +6845,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -6875,7 +6882,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -6912,7 +6919,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -6949,7 +6956,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -9063,7 +9070,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -9100,7 +9107,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -9137,7 +9144,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -9174,7 +9181,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -9211,7 +9218,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -9248,7 +9255,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -10024,7 +10031,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -10061,7 +10068,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -10098,7 +10105,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -10135,7 +10142,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -10172,7 +10179,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -10209,7 +10216,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -10971,7 +10978,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -11008,7 +11015,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -11045,7 +11052,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -11082,7 +11089,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -11119,7 +11126,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -11156,7 +11163,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -11937,7 +11944,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -11974,7 +11981,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -12011,7 +12018,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -12048,7 +12055,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -12085,7 +12092,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -12122,7 +12129,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -12874,7 +12881,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -12911,7 +12918,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -12948,7 +12955,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -12985,7 +12992,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -13022,7 +13029,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -13059,7 +13066,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -15659,7 +15666,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -15696,7 +15703,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -15733,7 +15740,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -15770,7 +15777,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -15807,7 +15814,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -15844,7 +15851,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -16394,7 +16401,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -16431,7 +16438,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -16468,7 +16475,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -16505,7 +16512,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -16542,7 +16549,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -16579,7 +16586,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -17360,7 +17367,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -17397,7 +17404,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -17434,7 +17441,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -17471,7 +17478,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -17508,7 +17515,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -17545,7 +17552,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -18157,6 +18164,35 @@
               "version": 2,
               "componentData": {
                 "version": 1,
+                "name": "Export chords",
+                "type": "toggle",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 177"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "663 234 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
                 "name": "status caption Piece",
                 "type": "Label",
                 "data": {
@@ -18248,7 +18284,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -18285,7 +18321,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -18322,7 +18358,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -18359,7 +18395,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -18396,7 +18432,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -18433,7 +18469,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -18447,6 +18483,80 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "1183 24 90 38"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "export status",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ff19c6e0",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Parameter 233"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "678 364 583 40"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "export hint",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 18.0
+                    },
+                    "colour": "ff8a8a8c",
+                    "justification": "left verticallyCentred",
+                    "case": "Upper Case"
+                  },
+                  "type": "Name",
+                  "handleName": "WithName[New files: load in the browser]/Parameter 233"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "678 404 583 30"
               }
             }
           ]

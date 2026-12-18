@@ -131,7 +131,7 @@ def caption(name, text, handle, bounds, colour=TEXT, height=20, centred=True):
                                  "handleName": "WithName[%s]/%s" % (text, handle)}, bounds)
 
 
-ONE_SHOT = re.compile(r"^(Forget|Next chord|New chords|Shake all|Reset piece|Nudge .+|Shake .+)$")
+ONE_SHOT = re.compile(r"^(Forget|Next chord|New chords|Shake all|Reset piece|Nudge .+|Shake .+|Export chords)$")
 
 
 # LAYERS: a column a layer, as PERFORM's keys and the layers' buttons held: Mute and Solo (switches), Nudge and
@@ -203,7 +203,10 @@ DISPLAY = ([("d_pad", "Pad"), ("d_chord", "Chord"), ("d_hold", "Hold status"), (
            + [("d_drift%d" % i, "Filter drift %d" % i) for i in range(1, 6)]
            + [("d_density", "Density drift"), ("d_step", "Step playing"), ("d_ext", "Clock"),
               ("d_source", "Harmony source"), ("d_solo", "Solo status"), ("d_log1hot", "Log line 1 hot"),
-              ("d_tempo", "Tempo text")])
+              ("d_tempo", "Tempo text"), ("d_export", "Export status")])
+# Display parameters added at the end since the link baseline (tests/link_null.sh runs this script on its parameters,
+# which end before them): absent, they are left out, and so is what shows them.
+OPTIONAL_DISPLAY = {"d_export"}
 
 
 def parameter_maps(plist):
@@ -218,6 +221,9 @@ def parameter_maps(plist):
             controls[p["name"]] = p["index"]
     display = {}
     for k, (pid, name) in enumerate(DISPLAY):
+        if pid in OPTIONAL_DISPLAY and pad + k not in by_index and all(
+                q in OPTIONAL_DISPLAY for q, _ in DISPLAY[k:]):
+            break
         if by_index.get(pad + k) != name:
             sys.exit("gen_skin: parameter %d should be %s (%r) but is %r; update DISPLAY"
                      % (pad + k, pid, name, by_index.get(pad + k)))
@@ -397,9 +403,31 @@ def sky_qlinks(c):
 
 # Parameters only some builds have (src/tp_features.h): in a build without one, its ui.json control is an empty
 # slot, so the skin is the one before it, byte for byte (tests/link_null.sh).
+# CHORDS: Export chords' result, under its button (rows 3 and 4 are free): "Saved TP Phaedra 1", or why not; and under
+# it, in grey, the hint the result has no room for: the MPC reads its Progressions folder only at start-up.
+EXPORT_STATUS_H = 40
+EXPORT_STATUS_INSET = 15   # (in line with the control's own name and value)
+EXPORT_HINT = "New files: load in the browser"   # (a caption, upper case; the guide says where: MPC Documents > ...)
+
+
+def export_status(chords, handle):
+    """The status label under the Export chords control, from its column to the page's right edge (a Value label of
+    the display parameter `handle`); nothing if the page has no Export chords."""
+    ctl = next((c for c in chords if c["componentData"]["name"] == "Export chords"), None)
+    if ctl is None:
+        return []
+    x = int(ctl["bounds"]["bounds"].split()[0]) + EXPORT_STATUS_INSET
+    right = max(sum(int(v) for v in c["bounds"]["bounds"].split()[0:3:2]) for c in chords)
+    return [entry("export status", "Label", {"version": 1, "textStyle": text_style(24, "SemiBold", ACCENT),
+                                             "type": "Value", "handleName": handle},
+                  "%d %d %d %d" % (x, NEW_ROWS[2], right - x, EXPORT_STATUS_H)),
+            caption("export hint", EXPORT_HINT, handle, "%d %d %d 30" % (x, NEW_ROWS[2] + EXPORT_STATUS_H, right - x),
+                    MUTED, 18, False)]
+
+
 # The layers' outs are in every build of this tree; only the link baseline's parameter list lacks them, which
 # tests/link_null.sh runs this script on, to show that they are all that the skin gained.
-OPTIONAL = {"Link"} | {"%s out" % n for n in LAYER_OUTS}
+OPTIONAL = {"Link", "Export chords"} | {"%s out" % n for n in LAYER_OUTS}
 
 
 def ui_for(plist, ui_path, tmpdir):
@@ -451,6 +479,10 @@ def main():
         names = [t["tabName"] for t in tabs]
         pat = tabs[names.index("PATTERN")]["componentDefinition"]["componentsData"]
         pat[:] = [c for c in pat if not c["componentData"]["name"].startswith("status")] + pattern_steps(p) + status_line(index_of)
+        if "d_export" in disp:
+            chords = tabs[names.index("CHORDS")]["componentDefinition"]["componentsData"]
+            chords.extend(export_status([c for c in chords if not c["componentData"]["name"].startswith("status")],
+                                        "Parameter %d" % disp["d_export"]))
         layers = layers_tab(p, tabs[0]["componentDefinition"], index_of)
         layers["componentDefinition"]["componentsData"].extend(status_line(index_of))
         # SKY uses gen_ui's overlays and the choice texts of MAIN's menus, which other pages must still bring.

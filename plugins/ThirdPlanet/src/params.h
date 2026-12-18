@@ -43,9 +43,10 @@ enum class Kind
 
 // Switch codes: Hold, Lock, Play, then the five layers' mutes and solos.
 enum SwitchCode { kSwHold, kSwLock, kSwPlay, kSwMute0, kSwSolo0 = kSwMute0 + tp::app::kNumLayers };
-// Action codes: the five, then each layer's nudge and shake (Drone, Seq, Lead, Seq 2, Space, Atmos).
+// Action codes: the five, then each layer's nudge and shake (Drone, Seq, Lead, Seq 2, Space, Atmos), then Export
+// chords (1.1: the progression to an MPC progression file, src/progression_file.h).
 enum ActionCode { kActForget, kActNext, kActNewChords, kActShakeAll, kActReset, kActNudge0,
-                  kActShake0 = kActNudge0 + tp::app::kNumNudge };
+                  kActShake0 = kActNudge0 + tp::app::kNumNudge, kActExport = kActShake0 + tp::app::kNumNudge };
 
 struct ParamDef
 {
@@ -233,6 +234,8 @@ constexpr ParamDef kParams[] = {
     {"accent11", "Accent 11", Kind::Accent, 10}, {"accent12", "Accent 12", Kind::Accent, 11},
     {"accent13", "Accent 13", Kind::Accent, 12}, {"accent14", "Accent 14", Kind::Accent, 13},
     {"accent15", "Accent 15", Kind::Accent, 14}, {"accent16", "Accent 16", Kind::Accent, 15},
+    // 1.1, appended so that no control before it moves: CHORDS' Export chords
+    {"export_chords", "Export chords", Kind::Action, kActExport},
 };
 
 constexpr int kNumControls = (int)(sizeof(kParams) / sizeof(kParams[0]));

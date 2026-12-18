@@ -10,7 +10,10 @@
 // Seq 2 out after Pad base), so the harness works in the base's index space: the base's parameter i is the build's
 // i plus the number of added parameters at or before it. They are looked up by id (kAdded: "link", absent with
 // TP_LINK=0, and the four outs; all absent in the base); the harness never writes them, so they stay at their
-// defaults (Off, Sound).
+// defaults (Off, Sound). Since 1.1's Export chords, two more are appended, not inserted: the control
+// "export_chords", last of the controls (an added control like the others), and the display parameter "d_export",
+// last of all (past the base's count; found by its name, kAddedDisplays, through effGetParamName). Neither is
+// written; nothing is exported.
 //
 // The script, about 90 s at 44100 Hz at random block sizes 1..512 (fixed-seed LCG):
 //   - pads on channels 1 and 16, notes on all 16 channels (stacks of 3-4 on channel 16, notes on channel 15);
@@ -86,7 +89,8 @@ int paramIndex(const char* id)
 
 // The parameters added since the base, by id; their indices in this build, ascending (none in the base); and the
 // base's parameter i in this build's index space and back
-const char* const kAdded[] = {"link", "drone_out", "seq_out", "lead_out", "seq2_out"};
+const char* const kAdded[] = {"link", "drone_out", "seq_out", "lead_out", "seq2_out", "export_chords", "d_export"};
+const char* const kAddedDisplays[] = {"Export status"};   // (d_export's name: the display parameters appended since)
 bool isAdded(const char* id, size_t len)
 {
     for (const char* a : kAdded)
@@ -366,9 +370,17 @@ int main(int argc, char** argv)
     fx->dispatcher(fx, effSetBlockSize, 0, kMaxBlock, nullptr, 0.0f);
     fx->dispatcher(fx, effMainsChanged, 0, 1, nullptr, 0.0f);
 
-    // the base's parameter count: this build's less the added ones (Link if compiled in, the four outs)
+    // the base's parameter count: this build's less the added ones (Link if compiled in, the four outs, Export
+    // chords) and the display parameters appended since (d_export)
     findAdded();
-    const int base = fx->numParams - (int)gAdded.size();
+    int addedDisplays = 0;
+    for (int i = tp::kNumControls; i < fx->numParams; ++i)
+    {
+        char nm[256] = {};
+        fx->dispatcher(fx, effGetParamName, i, 0, nm, 0.0f);
+        for (const char* a : kAddedDisplays) addedDisplays += std::strcmp(nm, a) == 0 ? 1 : 0;
+    }
+    const int base = fx->numParams - (int)gAdded.size() - addedDisplays;
 
     buildMidi();
     buildCues(base);
