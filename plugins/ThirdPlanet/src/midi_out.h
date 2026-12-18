@@ -66,6 +66,10 @@ private:
 // A match is the same kind (note on, note off, CC 123) and the same note. The channel is not required to match: the
 // MPC may hand a plugin its track's events on another channel than they came in on (not measured on the device).
 // When several remembered events match, one on the event's own channel goes first.
+// A note-off is an echo only if a note-on of its note was dropped before it and has had no note-off since
+// (echoOns): otherwise a pad the player holds, let go just as a layer lets go of the same note, would never be
+// released (with the track on Pads or a keyboard no echo comes back, and the memory matches the player instead).
+// What is left: a note the player presses within kEchoFrames of a layer sending the same note is not played.
 constexpr int kEchoSlots = 256;
 constexpr uint32_t kEchoFrames = 11025;   // 250 ms of audio
 enum EchoKind : uint8_t { kEchoNone, kEchoOn, kEchoOff, kEchoCc123 };
@@ -81,6 +85,8 @@ struct State
     uint32_t echoNext = 0;
     uint32_t echoLast = 0;           // when the last one was remembered
     bool echoAny = false;
+    uint8_t echoOns[128] = {};       // note-ons dropped as echoes whose note-off has not come in yet, a note
+    uint16_t echoOnsHeld = 0;        // ... their sum
 
     // shared
     Ring<1024> ring;
@@ -223,12 +229,18 @@ inline void tick(int numFrames)
 inline bool isEcho(uint32_t st, uint32_t d1, uint32_t d2)
 {
     State& s = state();
-    if (!s.echoAny) return false;
+    if (!s.echoAny && s.echoOnsHeld == 0) return false;
     const uint32_t type = st & 0xF0u, ch = st & 15u;
     const uint8_t kind = type == 0x90u && d2 != 0 ? kEchoOn
                        : type == 0x80u || type == 0x90u ? kEchoOff
                        : type == 0xB0u && d1 == 123 ? kEchoCc123 : kEchoNone;
-    if (kind == kEchoNone) return false;
+    if (kind == kEchoNone || d1 > 127u) return false;
+    if (kind == kEchoOff)
+    {   // (only the note-off of a dropped note-on can be an echo; it uses that note-on up, echo or not)
+        if (s.echoOns[d1] == 0) return false;
+        --s.echoOns[d1], --s.echoOnsHeld;
+    }
+    if (!s.echoAny) return false;
     int found = -1;
     for (int k = 0; k < kEchoSlots; ++k)   // the oldest first
     {
@@ -241,6 +253,7 @@ inline bool isEcho(uint32_t st, uint32_t d1, uint32_t d2)
     }
     if (found < 0) return false;
     s.echo[found].kind = kEchoNone;
+    if (kind == kEchoOn && s.echoOns[d1] < 255) ++s.echoOns[d1], ++s.echoOnsHeld;
     return true;
 }
 
@@ -263,6 +276,8 @@ inline void resetForTest()
         for (uint8_t& n : s.on[l]) n = 0;
     }
     for (State::Echo& x : s.echo) x = State::Echo{};
+    for (uint8_t& n : s.echoOns) n = 0;
+    s.echoOnsHeld = 0;
     s.frames = s.echoNext = s.echoLast = 0;
     s.echoAny = false;
     s.allOff.store(0);

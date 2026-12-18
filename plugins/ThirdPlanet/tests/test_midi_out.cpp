@@ -12,7 +12,8 @@
 //   5. a project load (a power-on of the engine) lets go of every note before the new ones;
 //   6. the engine's owner removed with another instance left, and the last instance removed: every note let go;
 //   7. the feedback guard: everything sent, fed back as the track's MIDI in, changes neither the audio nor the Pad
-//      text; a note of the player's is played.
+//      text; a note of the player's is played; with nothing fed back (the track on Pads), a pad let go just as a
+//      layer lets go of the same note is released, and plays again.
 //   c++ -std=c++17 -O2 -I plugins/ThirdPlanet/src -I deps/mpc-plugin-sdk/framework \
 //       plugins/ThirdPlanet/tests/test_midi_out.cpp plugins/ThirdPlanet/src/app_unit.cpp \
 //       plugins/ThirdPlanet/src/engine_unit.cpp plugins/ThirdPlanet/src/power.cpp plugins/ThirdPlanet/src/sky.cpp \
@@ -500,6 +501,28 @@ void feedback()
     run(*p, 0.3);
     block(*p, {{0x90, (int)note, 100}});
     CHECK(p->getInt(kDispPad) == (int)note + 1, "a note sent 300 ms ago is still taken for an echo (Pad %d)", p->getInt(kDispPad));
+    p.reset();
+    wire();
+
+    // No echo comes back (the track's Input Port on Pads): the player holds the effect pad on note 60 while a layer
+    // plays note 60 too, and lets go just after the layer does. The pad must be released, and act again.
+    // (The layer's notes are put in here by hand, as the engine would send them: the Lead on Both is silent this early.)
+    auto q = make();
+    q->set(idx("lead_out"), (float)kBoth);
+    run(*q, 1.0, nullptr, false);
+    const int fx = 60 - 36 - 16;   // (Pad base 36: the effects from 52)
+    fromEngine(0x92, 60, 90);
+    run(*q, 0.3, nullptr, false);
+    block(*q, {{0x90, 60, 100}});
+    CHECK(tp::app::effectsHeld() == 1u << fx, "the pad on note 60 does not hold its effect (effects %#x)", tp::app::effectsHeld());
+    fromEngine(0x82, 60, 0);
+    block(*q, {{0x80, 60, 0}});
+    CHECK(tp::app::effectsHeld() == 0, "the pad let go with the layer's note stays held (effects %#x)", tp::app::effectsHeld());
+    run(*q, 0.3, nullptr, false);
+    block(*q, {{0x90, 60, 100}});
+    CHECK(tp::app::effectsHeld() == 1u << fx, "the pad does not act again (effects %#x)", tp::app::effectsHeld());
+    block(*q, {{0x80, 60, 0}});
+    CHECK(tp::app::effectsHeld() == 0, "the pad's second release (effects %#x)", tp::app::effectsHeld());
 }
 
 } // namespace

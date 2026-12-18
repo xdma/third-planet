@@ -6,7 +6,8 @@
 //   2. the ring: order kept, a full ring refuses (counted, and every note asked to be let go);
 //   3. a layer back on Sound: a note-off for each of its notes still on, then CC 123; the engine's CC 123 the same;
 //   4. the feedback guard: an event sent is dropped once when it comes back within 250 ms, on any channel; not
-//      after that, not twice, and nothing is dropped with nothing sent;
+//      after that, not twice, and nothing is dropped with nothing sent; a note-off is dropped only after its note-on
+//      was (with no echo coming back, the player's release of a note a layer also lets go is never lost);
 //   5. the port against a fake ALSA sequencer: the client "Third Planet", the port "Out" (read + subscribe read),
 //      each event as ALSA's note-on, note-off or controller event with its channel, direct to the subscribers;
 //      a busy sequencer (-EAGAIN) loses nothing and keeps the order; a failed send closes the client and a new one
@@ -261,6 +262,41 @@ void echo()
     tick(20000);
     fromEngine(0x91, 80, 100);
     CHECK(!isEcho(0x91, 80, 100), "a note not sent is taken for an echo");
+
+    // no echo comes back (the track on Pads or a keyboard): the memory must not eat the player's releases
+    resetForTest();
+    setMode(1, kBoth);
+    fromEngine(0x91, 50, 100);
+    tick(256);
+    fromEngine(0x81, 50, 0);   // the layer lets go of 50 just as the player lets go of a pad on 50, pressed long ago
+    CHECK(!isEcho(0x80, 50, 0), "the player's release is taken for the echo of the layer's note-off: the pad would stay held");
+    CHECK(!isEcho(0x90, 50, 0), "... as a note-on of velocity 0 too");
+    tick(20000);
+    // what is left: a press within 250 ms of the layer's own note-on of that note is dropped; its release then
+    // counts for it, dropped or not, and the next press and release are the player's again
+    fromEngine(0x91, 50, 100);
+    CHECK(isEcho(0x90, 50, 100), "a press of the note just sent is played (the guard would let an echo through)");
+    tick(20000);
+    CHECK(!isEcho(0x80, 50, 0), "the release of a dropped press, long after: dropped with nothing sent lately");
+    fromEngine(0x81, 50, 0);
+    CHECK(!isEcho(0x80, 50, 0), "a release with no dropped press before it is taken for an echo");
+    fromEngine(0x91, 51, 100);
+    CHECK(isEcho(0x90, 51, 100), "the echo of a note-on");
+    fromEngine(0x81, 51, 0);
+    CHECK(isEcho(0x80, 51, 0) && !isEcho(0x80, 51, 0), "after a dropped note-on, its note-off's echo: not dropped exactly once");
+    // a note a layer holds long (the Drone), echoes coming back: the player taps the same note meanwhile
+    setMode(0, kBoth);
+    fromEngine(0x90, 48, 70);
+    CHECK(isEcho(0x90, 48, 70), "the Drone's echo");
+    tick(88200);
+    CHECK(!isEcho(0x90, 48, 100) && !isEcho(0x80, 48, 0), "the player's tap of a note the Drone holds is not played whole");
+    tick(88200);
+    fromEngine(0x80, 48, 0);
+    CHECK(!isEcho(0x80, 48, 0), "(the Drone's own note-off comes back to a note no one holds: let through, it does nothing)");
+    CHECK(state().echoOnsHeld == 0, "%d dropped note-ons still wait for their note-offs", (int)state().echoOnsHeld);
+    setMode(0, kSound), setMode(1, kSound);
+    drain();
+    tick(20000);
 
     // more than the memory holds: the newest kEchoSlots are remembered
     setMode(0, kMidi);

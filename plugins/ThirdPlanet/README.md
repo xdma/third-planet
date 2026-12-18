@@ -103,9 +103,10 @@ one at level 0, sends nothing. All four are on the PLAY page; the Drone's, the L
 on their own pages (the SEQ page is full).
 
 To route a layer: on another track, set Input Port to "Third Planet Out", Input Channel to the layer's channel
-and MIDI Monitor to In. Set the Third Planet track's own Input Port to Pads or your keyboard: on All Ports it
-would receive its own notes (it ignores those it sent in the last quarter second, but a set port is cleaner).
-Only notes go out, with CC 123 when a layer stops; no clock.
+and MIDI Monitor to In. Set the Third Planet track's own Input Port to Pads or your keyboard, so it does not
+hear its own port. (On All Ports it would: it drops a note that comes in within a quarter second of sending
+the same note. That also means a pad pressed in that quarter second, on the very note a layer just sent, is not
+played, whatever the Input Port.) Only notes go out, with CC 123 when a layer stops; no clock.
 
 **Saving.** The MPC project keeps the FM-1's own save, every piece as it was left, together with the
 knob values. When a project loads, the FM-1 starts as from power-on with that save, and then the knob
