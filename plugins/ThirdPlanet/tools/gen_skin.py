@@ -455,7 +455,7 @@ def sky_qlinks(c):
 EXPORT_STATUS_H = 40
 EXPORT_STATUS_INSET = 15   # (in line with the control's own name and value)
 EXPORT_STATUS_Y = NEW_ROWS[1] + SLOT_H + QLINK_BOTTOM_GAP + 4   # (row 3, below the Q-Link rectangle of rows 1-2)
-EXPORT_HINT = "New files: load in the browser"   # (a caption, upper case; the guide says where: MPC Documents > ...)
+EXPORT_HINT = "New files show after a restart"   # (a caption, upper case; the MPC reads Progressions only at start-up)
 
 
 def export_status(chords, handle):

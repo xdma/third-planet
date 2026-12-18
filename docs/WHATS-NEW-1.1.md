@@ -59,10 +59,9 @@ each pad. Now a progression you like becomes the MPC's own: play the same chords
 instrument, record a bass line or a pad part over them, or keep the chords of a piece for a later project.
 
 **How.** Let the piece play until you like its chords (or write them yourself on the CHORDS page), then tap
-Export chords. The MPC reads its progressions only when it starts, so to use the new one now, open the browser,
-go to MPC Documents, Progressions, Third Planet and load the file. Then, on any track, open Pad Perform, choose
-Progressions, and pick "TP Phaedra 1". After the next restart all your exported progressions are in the list by
-themselves.
+Export chords. The MPC reads its progressions when it starts, so restart it (save your project first). Then, on
+any track, open Pad Perform, choose Progressions, open the list, and pick "TP Phaedra 1" under Other. Set Pad
+Perform's key to the piece's Root to play the chords as Third Planet played them; any other key transposes them.
 
 ## A clearer screen
 

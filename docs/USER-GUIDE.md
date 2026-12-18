@@ -497,10 +497,11 @@ puts one chord on each pad.
   name is also the progression's name in the MPC's list.
 - The line under the button says what happened: "Saved TP Phaedra 1", or "Export failed: no MPC Documents"
   (no internal drive was found) or "Export failed: could not write". The grey line below it is a reminder:
-  "New files: load in the browser" (next point).
-- The MPC reads its Progressions folder only when it starts. To use the new file at once, open the browser,
-  go to MPC Documents > Progressions > Third Planet and load the file. (Or restart the MPC: then all the saved
-  files are in the list.) Then, in Pad Perform, choose **Progressions** and pick it by name.
+  "New files show after a restart" (next point).
+- The MPC reads its Progressions folder only when it starts, and loading the file in the browser does not add it.
+  Save your project and restart the MPC: then, in Pad Perform, choose **Progressions**, open the list, and pick
+  the file by name under **Other**. Pad Perform plays a progression in the key set beside it: set that key to the
+  piece's Root to hear the chords as Third Planet played them (any other key transposes them).
 - The progression is a snapshot: later changes to the slots, or the walk's new chords, are not in it. Press
   again for a new one.
 
