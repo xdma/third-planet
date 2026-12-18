@@ -52,6 +52,7 @@ ASSETS = {
     "btn_on.png": (120, 44, 1),
     "btn_off.png": (120, 44, 1),
     "cursor.png": (58, 6, 2),        # PATTERN step cursor: off, on
+    "signal.png": (64, 30, 8),       # LAYERS: the MIDI signal, an animated loop (gen_skin.MIDI_SIGNAL)
 }
 # (SKY's background is SKY_BG's pieces around the outer orbit pad, below.)
 BACKGROUNDS = ("bg_deck.png", "bg_chords.png", "bg_setup.png", "bg_plain.png")
@@ -63,6 +64,12 @@ TAB_BACKGROUND = {
     "PATTERN": "bg_plain.png", "DRONE": "bg_plain.png", "SEQ": "bg_plain.png", "SEQ 2": "bg_plain.png",
     "LEAD": "bg_plain.png", "ATMOS": "bg_plain.png", "SPACE": "bg_plain.png",
 }
+
+# The MIDI signal: wave fronts going out to the right from the middle of the left edge, in the cyan of the LAYERS
+# page's titles (gen_skin.ACCENT, the SDK kit's accent) that it stands beside.
+SIGNAL = (0x19, 0xC6, 0xE0, 255)
+SIGNAL_FRONTS = 3                    # wave fronts in a frame; one front's spacing is crossed in a whole loop
+SIGNAL_HALF_ANGLE = 42.0             # degrees either side of the horizontal
 
 RING_FRAMES_PER_STATE = 33           # 0..32 dots
 RING_DOTS = 32

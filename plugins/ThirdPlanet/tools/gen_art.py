@@ -308,6 +308,29 @@ def cursor(c, f):
         c.round_rect(0, 0, c.w, c.h, c.h / 2, L.CREAM)
 
 
+def signal(c, f):
+    """Frame f of the MIDI signal loop: SIGNAL_FRONTS arcs centred on the middle of the left edge, each a front's
+    spacing further out per loop (so frame 0 follows the last one seamlessly), fading in at the source and out at
+    the right edge."""
+    frames = L.ASSETS["signal.png"][2]
+    cx, cy = 0.0, c.h / 2
+    spacing = c.w / float(L.SIGNAL_FRONTS)
+    radii = [spacing * (k + f / float(frames)) for k in range(L.SIGNAL_FRONTS)]
+    half = math.radians(L.SIGNAL_HALF_ANGLE)
+    width = 2.4
+
+    def cov(x, y):
+        d = math.hypot(x - cx, y - cy)
+        ang = abs(math.atan2(y - cy, x - cx))
+        edge = _clamp((half - ang) / math.radians(8.0))
+        best = 0.0
+        for r in radii:
+            fade = _clamp(r / 10.0) * _clamp((c.w - r) / (0.45 * c.w))
+            best = max(best, _clamp(width / 2 + 0.5 - abs(d - r)) * fade)
+        return best * edge
+    c.cover(0, 0, c.w, c.h, cov, L.SIGNAL)
+
+
 # ---- Backgrounds ----
 
 
@@ -452,7 +475,7 @@ BACKGROUND_DRAW = {"bg_deck.png": bg_deck, "bg_chords.png": bg_chords,
                    "bg_setup.png": bg_setup, "bg_plain.png": bg_plain}
 STRIP_DRAW = {"ring.png": ring_frame, "planet.png": planet_frame, "phrase.png": phrase_frame,
               "star.png": star_frame, "puck.png": puck, "disc.png": disc, "btn_on.png": btn_on,
-              "btn_off.png": btn_off, "cursor.png": cursor}
+              "btn_off.png": btn_off, "cursor.png": cursor, "signal.png": signal}
 
 
 def generate(out_dir):

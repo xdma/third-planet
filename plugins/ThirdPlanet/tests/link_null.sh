@@ -36,10 +36,10 @@
 #   - the skin on (b) can no longer equal the skin on the base's parameters byte for byte: the parameters after
 #     Pad base moved up by four, and the outs have controls. The check is now: the same image files; and TUI.json
 #     and Q-Links.json equal once (b)'s parameter numbers are put back into the base's and everything bound to an
-#     out is taken away (the outs' controls on PLAY, DRONE, LEAD and SEQ 2, their words on LAYERS, their menu texts,
-#     their Q-Links); the widget definitions are compared as a set (the generator lists them in the order the
-#     pages first use them, and the three-way switch is now first used on PLAY). The base's parameters go through
-#     this tree's gen_skin.py, which leaves an absent out's slot empty (OPTIONAL there).
+#     out is taken away (the outs' controls on PLAY, DRONE, LEAD and SEQ 2, their words and MIDI signals on LAYERS,
+#     their menu texts, their Q-Links); the widget definitions are compared as a set (the generator lists them in
+#     the order the pages first use them, and the three-way switch is now first used on PLAY). The base's
+#     parameters go through this tree's gen_skin.py, which leaves an absent out's slot empty (OPTIONAL there).
 # Since 1.1 (Export chords), two more parameters, both appended: the control "Export chords" (id export_chords, last
 # of the controls) and the display parameter "Export status" (d_export, last of all). Each is left out the same way:
 #   - the harness counts export_chords as added (by id, as the outs) and d_export as a display past the base's (by

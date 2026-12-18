@@ -204,6 +204,33 @@ class SkinTest(unittest.TestCase):
         self.assertEqual(by["log 1 hot"]["componentData"]["data"]["textStyle"]["colour"], L.argb(L.ACCENT))
         self.assertEqual(by["log 1"]["componentData"]["data"]["textStyle"]["colour"], L.argb(L.CREAM))
 
+    def test_midi_signal(self):
+        """LAYERS: each note layer's signal is an animated strip shown only while its out is MIDI or Both and Play is
+        on, right of its title and clear of the next column; no other page has it."""
+        layers = self.tabs["LAYERS"]["componentDefinition"]["componentsData"]
+        sig = [c for c in layers if c["componentData"]["name"].startswith("signal ")]
+        if not gen_skin.MIDI_SIGNAL:
+            self.assertEqual(sig, [])
+            return
+        play = "Parameter %d" % self.controls["Play"]
+        self.assertEqual(len(sig), 2 * len(gen_skin.LAYER_OUTS))
+        for c in sig:
+            layer, _, choice = c["componentData"]["name"][len("signal "):].rpartition(" ")
+            out = "Parameter %d" % self.controls["%s out" % layer]
+            data = c["componentData"]["data"]
+            self.assertEqual((data["imageType"], data["animated"], data["handleName"]), ("FilmStrip", True, out))
+            k = ("Sound", "MIDI", "Both").index(choice)
+            self.assertIn(k, (1, 2))
+            self.assertEqual(c["bounds"]["additionalInvalidatingHandles"],
+                             ["IndexedEnabling/%d/3/%s" % (k, out), "IndexedEnabling/1/2/%s" % play])
+            col = [n for _, n in gen_skin.LAYERS].index(layer)
+            x = rect(c)[0]
+            self.assertGreater(x, gen_skin.LAYER_X0 + col * gen_skin.LAYER_DX)
+            self.assertLessEqual(x + rect(c)[2], gen_skin.LAYER_X0 + (col + 1) * gen_skin.LAYER_DX - 40)
+        for name, t in self.tabs.items():
+            if name != "LAYERS":
+                self.assertNotIn("signal.png", json.dumps(t), name)
+
     def test_names_unique(self):
         """R19: no two parameters share a name (d_next is "Next", the one-shot "Next chord")."""
         names = [p["name"] for p in self.plist]

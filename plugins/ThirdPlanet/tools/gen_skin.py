@@ -148,6 +148,29 @@ LAYER_OUTS = ("Drone", "Seq", "Lead", "Seq 2")   # the note layers: each has an 
 # button is 44 px high), the caption under each.
 LAYER_BUTTON = ("seg2_on.png", "seg2_off.png", 120, 56)
 
+# The MIDI signal (v1.1 design 5): while Play is on, a note layer whose out is MIDI or Both shows a small animated
+# signal going out to the right of its name, so the page says which layers are playing other instruments. The frames
+# cycle by themselves (an animated film strip, SDK 1.2; no parameter traffic); the MPC's frame rate and the screen
+# thread's cost are to be measured on the device, so it is one switch: False leaves the signal out of the skin.
+MIDI_SIGNAL = True
+SIGNAL_DX = 92    # from the column's x: just right of the (centred) title text, well clear of the next column
+
+
+def midi_signal(pname, out, play, x, y):
+    """The signal of one layer: one picture per out choice it shows for (MIDI, Both), each hidden unless the out is
+    at that choice and Play is on (any invalid handle hides; IndexedEnabling as gen_ui writes visibleWhen)."""
+    w, h, frames = L.ASSETS["signal.png"]
+    out_choices = ("Sound", "MIDI", "Both")
+    comps = []
+    for k in (1, 2):
+        e = entry("signal %s %s" % (pname, out_choices[k]), "Image",
+                  {"version": 2, "imageType": "FilmStrip", "colour": "0", "image": "signal.png", "numFrames": frames,
+                   "handleName": out, "animated": True}, "%d %d %d %d" % (x, y, w, h))
+        e["bounds"]["version"] = 2
+        e["bounds"]["additionalInvalidatingHandles"] = ["IndexedEnabling/%d/%d/%s" % (k, len(out_choices), out),
+                                                        "IndexedEnabling/1/2/%s" % play]
+        comps.append(e)
+    return comps
 
 
 def layers_tab(p, template, have):
@@ -157,6 +180,8 @@ def layers_tab(p, template, have):
         rows = ["Mute", "Solo", "Nudge", "Shake"] if pname != "Space" else ["Nudge", "Shake"]
         first = p("%s %s" % (rows[0], pname))
         comps.append(caption("layer " + pname, title, first, "%d %d 120 30" % (x, LAYER_Y0 - 40), ACCENT, 24))
+        if MIDI_SIGNAL and pname in LAYER_OUTS and "%s out" % pname in have:
+            comps += midi_signal(pname, p("%s out" % pname), p("Play"), x + SIGNAL_DX, LAYER_Y0 - 40)
         for r, what in enumerate(rows if pname != "Space" else [None, None] + rows):
             if what is None:
                 continue
