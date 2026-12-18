@@ -289,6 +289,11 @@ SKY_OVERLAYS = ("knob overlay", "knob overlay bipolar", "menu overlay")
 SKY_CELL = {"knob overlay": "sky knob", "knob overlay bipolar": "sky knob bipolar", "menu overlay": "sky menu"}
 
 
+def sky_cell_kind(i):
+    """The component definition of strip cell i: its overlay's, at its width (the cells differ in width)."""
+    return "%s %d" % (SKY_CELL[SKY_STRIP[i][2]], L.STRIP_CELL_WS[i])
+
+
 def sky_qlink(i):
     """The Q-Link (1..16) of strip cell i: group g on knob row g from the top."""
     g, k = divmod(i, 4)
@@ -331,22 +336,27 @@ def image(name, file, rect, frames=None, handle=None):
 
 def sky_cell_definitions():
     """The strip's value cell (Kolo's value label): a tap focuses its Q-Link bank, a double tap or Enter opens the
-    overlay, the data wheel changes it. The name label lies under it, outside the component."""
+    overlay, the data wheel changes it. The name label lies under it, outside the component. One definition per
+    overlay and cell width used."""
     defs = []
-    w, h = L.CELL_W, L.STRIP_VALUE_Y + L.STRIP_VALUE_H - L.STRIP_NAME_Y
+    h = L.STRIP_VALUE_Y + L.STRIP_VALUE_H - L.STRIP_NAME_Y
     vy = L.STRIP_VALUE_Y - L.STRIP_NAME_Y
-    for overlay in SKY_OVERLAYS:
+    kinds = {}
+    for i, (_, _, overlay) in enumerate(SKY_STRIP):
+        kinds.setdefault(sky_cell_kind(i), (overlay, L.STRIP_CELL_WS[i]))
+    for key, (overlay, w) in kinds.items():
         actions = [{"version": 1, "onAction": on, "handler": handler, "handleName": "Data", "additionalData": extra}
                    for on, handler, extra in (("Mouse Down", "Q-Link", ""), ("Double Click", "Show Overlay", overlay),
                                               ("Enter Pressed", "Show Overlay", overlay))]
         focus = entry("focus", "Focus", {"version": 1, "backgroundColour": "14" + CREAM[2:], "outlineColour": RED,
                                          "backgroundInset": 2.0, "outlineThickness": 1.0}, "0 0 %d %d" % (w, h))
         focus["bounds"]["whenVisible"] = "WhenFocussed"
-        value = entry("value", "Label", {"version": 1, "textStyle": style(22, "SemiBold", CREAM, CENTRED),
+        value = entry("value", "Label", {"version": 1,
+                                         "textStyle": style(L.STRIP_VALUE_SIZE, "SemiBold", CREAM, CENTRED),
                                          "type": "Value", "handleName": "Data"},
                       "0 %d %d %d" % (vy, w, L.STRIP_VALUE_H))
         clear = {"version": 1, "colour": "00000000", "image": ""}
-        defs.append({"key": SKY_CELL[overlay], "value": {
+        defs.append({"key": key, "value": {
             "version": 2, "actions": actions, "backgroundData": {"version": 1, "focussed": clear, "unfocussed": clear},
             "ignoreMousePresses": False, "disableCoarseDataWheel": False, "componentsData": [focus, value]}})
     return defs
@@ -396,9 +406,9 @@ def sky_tab(c, d):
     # The bottom strip: each name under its cell (a label drawn over a control takes its touches).
     for i, (title, pname, overlay) in enumerate(SKY_STRIP):
         comps.append(text("strip %s name" % title.lower(), "Name", "WithName[%s]/%s" % (title, P(c[pname])),
-                          L.STRIP_NAMES[i], style(15, "SemiBold", DIM, CENTRED)))
+                          L.STRIP_NAMES[i], style(L.STRIP_NAME_SIZE, "SemiBold", DIM, CENTRED)))
     for i, (title, pname, overlay) in enumerate(SKY_STRIP):
-        cell = entry("strip " + title.lower(), SKY_CELL[overlay], {"version": 1, "handleName": "Data"},
+        cell = entry("strip " + title.lower(), sky_cell_kind(i), {"version": 1, "handleName": "Data"},
                      L.rect_str(sky_cell_rect(i)), "Yes")
         cell["handle remapping"]["map"] = [{"key": "Data", "value": P(c[pname])}]
         cell["bounds"]["showWhenDataModelInvalid"] = "Hide"

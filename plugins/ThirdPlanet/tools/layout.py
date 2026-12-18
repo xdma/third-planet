@@ -180,23 +180,31 @@ PLANET_NAMES = ("DRONE", "SEQ", "LEAD", "SEQ 2", "ATMOS")
 PLANETS = [(1052, 72 + 94 * i, 64, 64) for i in range(5)]
 PLANET_LABELS = [(1124, 72 + 94 * i + 20, 130, 24) for i in range(5)]
 
-# Bottom strip: MAIN's 16 values in 4 groups of 4 (one per Q-Link bank).
-STRIP_RULE_Y = 552
-CELL_W, GROUP_GAP, STRIP_X0 = 72, 32, 16
-STRIP_NAME_Y, STRIP_NAME_H = 556, 20
-STRIP_VALUE_Y, STRIP_VALUE_H = 576, 44
+# Bottom strip: MAIN's 16 values in 4 groups of 4 (one per Q-Link bank). Names 22 px, values 28 px (gen_skin), each
+# cell as wide as its longest value needs with room to spare (Titillium Web SemiBold at 28 px: "Open 100" 76 px,
+# "64 bars" 59, "Sakura Rain" 94, "Pent min" 71), so Filter, Drift, Piece and Mode are wider. The rule sits just
+# below the black area around the orbits (it reaches y 538), so it is not cut.
+STRIP_RULE_Y = 540
+STRIP_NAME_SIZE, STRIP_VALUE_SIZE = 22, 28
+STRIP_CELL_WS = (90, 70, 70, 74,     # Filter, Evolve, Motion, Drift
+                 72, 72, 72, 72,     # Energy, Wet, Sweep, Volume
+                 72, 72, 72, 72,     # Drone, Seq, Lead, Seq 2
+                 108, 64, 56, 84)    # Piece, Tempo, Root, Mode
+GROUP_GAP, STRIP_X0 = 20, 14
+STRIP_NAME_Y, STRIP_NAME_H = 544, 26
+STRIP_VALUE_Y, STRIP_VALUE_H = 570, 48
 
 
 def strip_cell(i):
     """x of value cell i (0..15)."""
-    g, k = divmod(i, 4)
-    return STRIP_X0 + g * (4 * CELL_W + GROUP_GAP) + k * CELL_W
+    g = i // 4
+    return STRIP_X0 + g * GROUP_GAP + sum(STRIP_CELL_WS[:i])
 
 
-STRIP_NAMES = [(strip_cell(i), STRIP_NAME_Y, CELL_W, STRIP_NAME_H) for i in range(16)]
-STRIP_VALUES = [(strip_cell(i), STRIP_VALUE_Y, CELL_W, STRIP_VALUE_H) for i in range(16)]
-STRIP_GROUPS = [(strip_cell(4 * g), STRIP_NAME_Y, 4 * CELL_W, STRIP_VALUE_Y + STRIP_VALUE_H - STRIP_NAME_Y)
-                for g in range(4)]
+STRIP_NAMES = [(strip_cell(i), STRIP_NAME_Y, STRIP_CELL_WS[i], STRIP_NAME_H) for i in range(16)]
+STRIP_VALUES = [(strip_cell(i), STRIP_VALUE_Y, STRIP_CELL_WS[i], STRIP_VALUE_H) for i in range(16)]
+STRIP_GROUPS = [(strip_cell(4 * g), STRIP_NAME_Y, sum(STRIP_CELL_WS[4 * g:4 * g + 4]),
+                 STRIP_VALUE_Y + STRIP_VALUE_H - STRIP_NAME_Y) for g in range(4)]
 
 # Where SKY's live widgets go: bg_sky leaves these pure black (no field star, line or caption under them).
 SKY_LIVE_RECTS = (SLOT_STARS + SLOT_LABELS + PLANETS + PLANET_LABELS + LOG_LINES + STRIP_NAMES + STRIP_VALUES

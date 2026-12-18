@@ -1426,117 +1426,7 @@
           }
         },
         {
-          "key": "sky knob",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              },
-              {
-                "version": 1,
-                "onAction": "Double Click",
-                "handler": "Show Overlay",
-                "handleName": "Data",
-                "additionalData": "knob overlay"
-              },
-              {
-                "version": 1,
-                "onAction": "Enter Pressed",
-                "handler": "Show Overlay",
-                "handleName": "Data",
-                "additionalData": "knob overlay"
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "00000000",
-                "image": ""
-              },
-              "unfocussed": {
-                "version": 1,
-                "colour": "00000000",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "focus",
-                  "type": "Focus",
-                  "data": {
-                    "version": 1,
-                    "backgroundColour": "14efe6d2",
-                    "outlineColour": "ffe2553f",
-                    "backgroundInset": 2.0,
-                    "outlineThickness": 1.0
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "WhenFocussed",
-                  "boundsType": "Absolute",
-                  "bounds": "0 0 72 64"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "value",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Titillium Web",
-                        "style": "SemiBold",
-                        "height": 22.0
-                      },
-                      "colour": "ffefe6d2",
-                      "justification": "horizontallyCentred verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "0 20 72 44"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "key": "sky knob bipolar",
+          "key": "sky knob bipolar 90",
           "value": {
             "version": 2,
             "actions": [
@@ -1602,7 +1492,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 72 64"
+                  "bounds": "0 0 90 74"
                 }
               },
               {
@@ -1619,7 +1509,7 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 22.0
+                        "height": 28.0
                       },
                       "colour": "ffefe6d2",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -1639,14 +1529,124 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 20 72 44"
+                  "bounds": "0 26 90 48"
                 }
               }
             ]
           }
         },
         {
-          "key": "sky menu",
+          "key": "sky knob 70",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 70 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 70 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky menu 74",
           "value": {
             "version": 2,
             "actions": [
@@ -1712,7 +1712,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 72 64"
+                  "bounds": "0 0 74 74"
                 }
               },
               {
@@ -1729,7 +1729,7 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 22.0
+                        "height": 28.0
                       },
                       "colour": "ffefe6d2",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -1749,7 +1749,667 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 20 72 44"
+                  "bounds": "0 26 74 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky knob bipolar 72",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay bipolar"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay bipolar"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 72 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 72 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky knob 72",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 72 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 72 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky menu 108",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 108 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 108 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky knob 64",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 64 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 64 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky menu 56",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 56 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 56 48"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "sky menu 84",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "14efe6d2",
+                    "outlineColour": "ffe2553f",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 84 74"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "SemiBold",
+                        "height": 28.0
+                      },
+                      "colour": "ffefe6d2",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 26 84 48"
                 }
               }
             ]
@@ -3681,7 +4341,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3701,7 +4361,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "16 556 72 20"
+                "bounds": "14 544 90 26"
               }
             },
             {
@@ -3718,7 +4378,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3738,7 +4398,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "88 556 72 20"
+                "bounds": "104 544 70 26"
               }
             },
             {
@@ -3755,7 +4415,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3775,7 +4435,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "160 556 72 20"
+                "bounds": "174 544 70 26"
               }
             },
             {
@@ -3792,7 +4452,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3812,7 +4472,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "232 556 72 20"
+                "bounds": "244 544 74 26"
               }
             },
             {
@@ -3829,7 +4489,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3849,7 +4509,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "336 556 72 20"
+                "bounds": "338 544 72 26"
               }
             },
             {
@@ -3866,7 +4526,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3886,7 +4546,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "408 556 72 20"
+                "bounds": "410 544 72 26"
               }
             },
             {
@@ -3903,7 +4563,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3923,7 +4583,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "480 556 72 20"
+                "bounds": "482 544 72 26"
               }
             },
             {
@@ -3940,7 +4600,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3960,7 +4620,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "552 556 72 20"
+                "bounds": "554 544 72 26"
               }
             },
             {
@@ -3977,7 +4637,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -3997,7 +4657,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "656 556 72 20"
+                "bounds": "646 544 72 26"
               }
             },
             {
@@ -4014,7 +4674,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4034,7 +4694,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "728 556 72 20"
+                "bounds": "718 544 72 26"
               }
             },
             {
@@ -4051,7 +4711,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4071,7 +4731,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "800 556 72 20"
+                "bounds": "790 544 72 26"
               }
             },
             {
@@ -4088,7 +4748,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4108,7 +4768,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "872 556 72 20"
+                "bounds": "862 544 72 26"
               }
             },
             {
@@ -4125,7 +4785,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4145,7 +4805,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "976 556 72 20"
+                "bounds": "954 544 108 26"
               }
             },
             {
@@ -4162,7 +4822,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4182,7 +4842,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1048 556 72 20"
+                "bounds": "1062 544 64 26"
               }
             },
             {
@@ -4199,7 +4859,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4219,7 +4879,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1120 556 72 20"
+                "bounds": "1126 544 56 26"
               }
             },
             {
@@ -4236,7 +4896,7 @@
                       "version": 1,
                       "name": "Titillium Web",
                       "style": "SemiBold",
-                      "height": 15.0
+                      "height": 22.0
                     },
                     "colour": "ff80796b",
                     "justification": "horizontallyCentred verticallyCentred",
@@ -4256,7 +4916,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1192 556 72 20"
+                "bounds": "1182 544 84 26"
               }
             },
             {
@@ -4264,7 +4924,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip filter",
-                "type": "sky knob bipolar",
+                "type": "sky knob bipolar 90",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4285,7 +4945,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "16 556 72 64"
+                "bounds": "14 544 90 74"
               }
             },
             {
@@ -4293,7 +4953,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip evolve",
-                "type": "sky knob",
+                "type": "sky knob 70",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4314,7 +4974,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "88 556 72 64"
+                "bounds": "104 544 70 74"
               }
             },
             {
@@ -4322,7 +4982,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip motion",
-                "type": "sky knob",
+                "type": "sky knob 70",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4343,7 +5003,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "160 556 72 64"
+                "bounds": "174 544 70 74"
               }
             },
             {
@@ -4351,7 +5011,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip drift",
-                "type": "sky menu",
+                "type": "sky menu 74",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4372,7 +5032,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "232 556 72 64"
+                "bounds": "244 544 74 74"
               }
             },
             {
@@ -4380,7 +5040,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip energy",
-                "type": "sky knob bipolar",
+                "type": "sky knob bipolar 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4401,7 +5061,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "336 556 72 64"
+                "bounds": "338 544 72 74"
               }
             },
             {
@@ -4409,7 +5069,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip wet",
-                "type": "sky knob bipolar",
+                "type": "sky knob bipolar 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4430,7 +5090,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "408 556 72 64"
+                "bounds": "410 544 72 74"
               }
             },
             {
@@ -4438,7 +5098,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip sweep",
-                "type": "sky knob",
+                "type": "sky knob 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4459,7 +5119,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "480 556 72 64"
+                "bounds": "482 544 72 74"
               }
             },
             {
@@ -4467,7 +5127,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip volume",
-                "type": "sky knob",
+                "type": "sky knob 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4488,7 +5148,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "552 556 72 64"
+                "bounds": "554 544 72 74"
               }
             },
             {
@@ -4496,7 +5156,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip drone",
-                "type": "sky knob",
+                "type": "sky knob 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4517,7 +5177,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "656 556 72 64"
+                "bounds": "646 544 72 74"
               }
             },
             {
@@ -4525,7 +5185,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip seq",
-                "type": "sky knob",
+                "type": "sky knob 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4546,7 +5206,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "728 556 72 64"
+                "bounds": "718 544 72 74"
               }
             },
             {
@@ -4554,7 +5214,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip lead",
-                "type": "sky knob",
+                "type": "sky knob 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4575,7 +5235,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "800 556 72 64"
+                "bounds": "790 544 72 74"
               }
             },
             {
@@ -4583,7 +5243,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip seq 2",
-                "type": "sky knob",
+                "type": "sky knob 72",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4604,7 +5264,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "872 556 72 64"
+                "bounds": "862 544 72 74"
               }
             },
             {
@@ -4612,7 +5272,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip piece",
-                "type": "sky menu",
+                "type": "sky menu 108",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4633,7 +5293,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "976 556 72 64"
+                "bounds": "954 544 108 74"
               }
             },
             {
@@ -4641,7 +5301,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip tempo",
-                "type": "sky knob",
+                "type": "sky knob 64",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4662,7 +5322,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1048 556 72 64"
+                "bounds": "1062 544 64 74"
               }
             },
             {
@@ -4670,7 +5330,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip root",
-                "type": "sky menu",
+                "type": "sky menu 56",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4691,7 +5351,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1120 556 72 64"
+                "bounds": "1126 544 56 74"
               }
             },
             {
@@ -4699,7 +5359,7 @@
               "componentData": {
                 "version": 1,
                 "name": "strip mode",
-                "type": "sky menu",
+                "type": "sky menu 84",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4720,7 +5380,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1192 556 72 64"
+                "bounds": "1182 544 84 74"
               }
             },
             {
@@ -5133,10 +5793,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "12 552 296 72",
-          "332 552 296 72",
-          "652 552 296 72",
-          "972 552 296 72"
+          "10 540 312 82",
+          "334 540 296 82",
+          "642 540 296 82",
+          "950 540 320 82"
         ]
       },
       {

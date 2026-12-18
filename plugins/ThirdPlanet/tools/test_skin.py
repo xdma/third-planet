@@ -187,6 +187,62 @@ class SkinTest(unittest.TestCase):
             if kind == "choice":
                 self.assertIn("Parameter %d" % idx, {e["key"] for e in self.pd["replacementStrings"]}, name)
 
+    def test_strip_geometry(self):
+        """The strip is readable (names 22 px, values 28 px) and its cells follow layout: each cell is its name and
+        value rects, its definition (focus outline, value label) is the cell's width, the groups' Q-Link rectangles
+        do not touch, and the strip lies below the orbits' black area and on the screen."""
+        cells = [c for c in self.sky if c["componentData"]["type"] in self.defs]
+        names = [c for c in self.sky if c["componentData"]["name"].startswith("strip ")
+                 and c["componentData"]["name"].endswith(" name")]
+        self.assertEqual(len(names), 16)
+        for i, (c, n) in enumerate(zip(cells, names)):
+            self.assertEqual(rect(n), L.STRIP_NAMES[i])
+            self.assertEqual(n["componentData"]["data"]["textStyle"]["font"]["height"], L.STRIP_NAME_SIZE)
+            x, y, w, h = rect(c)
+            self.assertEqual((x, y, w), L.STRIP_NAMES[i][:3])
+            self.assertEqual(y + h, L.STRIP_VALUES[i][1] + L.STRIP_VALUES[i][3])
+            parts = {p["componentData"]["type"]: p for p in self.defs[c["componentData"]["type"]]["componentsData"]}
+            self.assertEqual(rect(parts["Focus"]), (0, 0, w, h))
+            self.assertEqual(rect(parts["Label"]), (0, L.STRIP_VALUE_Y - y, w, L.STRIP_VALUE_H))
+            self.assertEqual(parts["Label"]["componentData"]["data"]["textStyle"]["font"]["height"],
+                             L.STRIP_VALUE_SIZE)
+        self.assertGreaterEqual(L.STRIP_NAME_SIZE, 22)
+        self.assertGreaterEqual(L.STRIP_VALUE_SIZE, 26)
+        bounds = [tuple(int(v) for v in b.split()) for b in self.tabs["SKY"]["qlinkBoundsData"]]
+        for a, b in zip(bounds, bounds[1:]):
+            self.assertLess(a[0] + a[2], b[0])
+        self.assertGreaterEqual(bounds[0][0], 0)
+        self.assertLessEqual(bounds[-1][0] + bounds[-1][2], L.SCREEN_W)
+        self.assertLessEqual(bounds[0][1] + bounds[0][3], L.SCREEN_H)
+        self.assertGreater(L.STRIP_RULE_Y, L.SKY_CY + L.BLACK_RY)      # the rule is not cut by the black area
+        self.assertGreater(L.STRIP_NAME_Y, L.ORBIT_OUTER[1] + L.ORBIT_OUTER[3])
+        for r in (L.LOG_LINES[-1], L.PLANETS[-1], L.PLANET_LABELS[-1]):
+            self.assertLess(r[1] + r[3], L.STRIP_RULE_Y)
+
+    # The longest value each strip cell can show (src/ThirdPlanet.cpp label(); the choices come from params.json).
+    LONGEST = {"Filter": ["Open 100", "Shut 100"], "Evolve": ["100"], "Motion": ["100"], "Energy": ["-50", "+50"],
+               "Wet": ["-100", "+100"], "Sweep": ["100"], "Volume": ["200%"], "Drone": ["100"], "Sequence": ["100"],
+               "Lead": ["100"], "Sequence 2": ["100"], "Tempo": ["160"]}
+
+    def test_strip_texts_fit(self):
+        """Every name and every value a strip cell can show fits its cell with 4 px to spare each side, measured in
+        the SDK's Titillium Web at a JUCE-style height (ascent + descent), as preview_ui.py draws it."""
+        try:
+            from PIL import ImageFont
+        except ImportError:
+            self.skipTest("Pillow is not installed")
+        path = os.path.join(HERE, "..", "..", "..", "deps", "mpc-plugin-sdk", "tools", "fonts",
+                            "TitilliumWeb-SemiBold.ttf")
+        font = ImageFont.truetype(path, 1000)
+        asc, desc = font.getmetrics()
+        width = lambda t, h: font.getlength(t) * h / (asc + desc)
+        for i, (title, pname, _) in enumerate(gen_skin.SKY_STRIP):
+            w = L.STRIP_CELL_WS[i]
+            self.assertLessEqual(width(title, L.STRIP_NAME_SIZE), w - 8, title)
+            choices = next(p["choices"] for p in self.plist if p["index"] == self.controls[pname])
+            for v in choices or self.LONGEST[pname]:
+                self.assertLessEqual(width(v, L.STRIP_VALUE_SIZE), w - 8, (pname, v))
+
     def test_header_and_hot_log(self):
         """R17, R18, R20: the header binds d_tempo (not Tempo or d_ext) and d_solo; the hot log label sits on line 1,
         in the accent, after the cream one."""
@@ -267,7 +323,7 @@ class SkinTest(unittest.TestCase):
         """SKY's text uses the three MPC fonts and the palette's cream, dim and one accent (or transparent)."""
         colours = {L.argb(L.CREAM), L.argb(L.DIM), L.argb(L.ACCENT)}
         texts = [c["componentData"]["data"]["textStyle"] for c in self.of_type("Label")]
-        for k in set(gen_skin.SKY_CELL.values()):
+        for k in {gen_skin.sky_cell_kind(i) for i in range(16)}:
             texts += [w["componentData"]["data"]["textStyle"] for w in self.defs[k]["componentsData"]
                       if w["componentData"]["type"] == "Label"]
         for st in texts:
