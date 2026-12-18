@@ -202,11 +202,13 @@ class GenArtTest(unittest.TestCase):
         self.assertTrue(any(any(r[3::4]) for r in self.frame_rows("cursor.png", 1)))
 
     def test_signal_still(self):
-        """The MIDI signal is one still picture (an animated strip does not run on MPC OS 3.11): the source dot and
-        each of its three arcs are drawn, opaque on the horizontal, and the corners are clear."""
+        """The MIDI signal is one still picture in every frame of its strip (MPC OS 3.11 never advances an animated
+        strip): the source dot and each of its three arcs are drawn, opaque on the horizontal, and the corners are
+        clear."""
         w, h, frames = layout.ASSETS["signal.png"]
-        self.assertEqual(frames, 1)
         rows = self.frame_rows("signal.png", 0)
+        for f in range(1, frames):
+            self.assertEqual(self.frame_rows("signal.png", f), rows, f)
         sx, _ = layout.SIGNAL_SOURCE
         self.assertEqual(pixel(rows, sx, h // 2), layout.SIGNAL)
         for r in layout.SIGNAL_RADII:

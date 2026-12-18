@@ -149,25 +149,26 @@ LAYER_OUTS = ("Drone", "Seq", "Lead", "Seq 2")   # the note layers: each has an 
 LAYER_BUTTON = ("seg2_on.png", "seg2_off.png", 120, 56)
 
 # The MIDI signal (v1.1 design 5): while Play is on, a note layer whose out is MIDI or Both shows a small still
-# signal going out to the right of its name, so the page says which layers are playing other instruments. (It was an
-# animated film strip, SDK 1.2, but on MPC OS 3.11 its frame was measured never to change, so it is one picture.) One
-# switch: False leaves the signal out of the skin.
+# signal going out to the right of its name, so the page says which layers are playing other instruments. One switch:
+# False leaves the signal out of the skin.
 MIDI_SIGNAL = True
 SIGNAL_DX = 92    # from the column's x: just right of the (centred) title text, well clear of the next column
 
 
 def midi_signal(pname, out, play, x, y):
-    """The signal of one layer: one Regular picture per out choice it shows for (MIDI, Both), each hidden unless the
-    out is at that choice and Play is on (any invalid handle hides; IndexedEnabling, as gen_ui writes a picture's
-    visibleWhen). y is the middle of the title's line."""
-    w, h, _ = L.ASSETS["signal.png"]
+    """The signal of one layer: one picture per out choice it shows for (MIDI, Both), each hidden unless the out is at
+    that choice and Play is on (IndexedEnabling). Written in the one form measured to be drawn on MPC OS 3.11 (an
+    8-frame 64 x 30 "animated" film strip naming the out in its handleName; its frame never advances there, so the
+    frames are all the same still picture). Pictures of other sizes and frame counts, Regular ones included, were
+    measured not to be drawn on this page. y is the middle of the title's line."""
+    w, h, frames = L.ASSETS["signal.png"]
     out_choices = ("Sound", "MIDI", "Both")
     comps = []
     for k in (1, 2):
         e = entry("signal %s %s" % (pname, out_choices[k]), "Image",
-                  {"version": 2, "imageType": "Regular", "colour": "0", "image": "signal.png"},
+                  {"version": 2, "imageType": "FilmStrip", "colour": "0", "image": "signal.png", "numFrames": frames,
+                   "handleName": out, "animated": True},
                   "%d %d %d %d" % (x, y - h // 2, w, h))
-        e["handle remapping"]["map"] = [{"key": "Data", "value": out}]
         e["bounds"]["version"] = 2
         e["bounds"]["additionalInvalidatingHandles"] = ["IndexedEnabling/%d/%d/%s" % (k, len(out_choices), out),
                                                         "IndexedEnabling/1/2/%s" % play]

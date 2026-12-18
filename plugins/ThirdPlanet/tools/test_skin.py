@@ -296,8 +296,8 @@ class SkinTest(unittest.TestCase):
         self.assertEqual(by["log 1"]["componentData"]["data"]["textStyle"]["colour"], L.argb(L.CREAM))
 
     def test_midi_signal(self):
-        """LAYERS: each note layer's signal is a still Regular picture (an animated strip does not run on MPC OS 3.11)
-        shown only while its out is MIDI or Both and Play is on, right of its title and clear of the next column; no
+        """LAYERS: each note layer's signal is written in the form measured to be drawn on MPC OS 3.11 (an animated
+        film strip of layout's frames naming its out as handle), shown only while its out is MIDI or Both and Play is on, right of its title and clear of the next column; no
         other page has it."""
         layers = self.tabs["LAYERS"]["componentDefinition"]["componentsData"]
         sig = [c for c in layers if c["componentData"]["name"].startswith("signal ")]
@@ -310,10 +310,10 @@ class SkinTest(unittest.TestCase):
             layer, _, choice = c["componentData"]["name"][len("signal "):].rpartition(" ")
             out = "Parameter %d" % self.controls["%s out" % layer]
             data = c["componentData"]["data"]
-            self.assertEqual(data["imageType"], "Regular")
-            for key in ("animated", "numFrames", "handleName"):
-                self.assertNotIn(key, data)
-            self.assertEqual(c["handle remapping"]["map"], [{"key": "Data", "value": out}])
+            self.assertEqual(data["imageType"], "FilmStrip")
+            self.assertEqual(data["numFrames"], L.ASSETS["signal.png"][2])
+            self.assertEqual(data["handleName"], out)
+            self.assertIs(data["animated"], True)
             k = ("Sound", "MIDI", "Both").index(choice)
             self.assertIn(k, (1, 2))
             self.assertEqual(c["bounds"]["additionalInvalidatingHandles"],

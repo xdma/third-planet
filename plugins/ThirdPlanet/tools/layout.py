@@ -52,7 +52,7 @@ ASSETS = {
     "btn_on.png": (120, 44, 1),
     "btn_off.png": (120, 44, 1),
     "cursor.png": (58, 6, 2),        # PATTERN step cursor: off, on
-    "signal.png": (34, 36, 1),       # LAYERS: the MIDI signal, a still icon (gen_skin.MIDI_SIGNAL)
+    "signal.png": (64, 30, 8),       # LAYERS: the MIDI signal, a still icon in 8 equal frames (gen_skin.midi_signal)
 }
 # (SKY's background is SKY_BG's pieces around the outer orbit pad, below.)
 BACKGROUNDS = ("bg_deck.png", "bg_chords.png", "bg_setup.png", "bg_plain.png")
@@ -66,11 +66,11 @@ TAB_BACKGROUND = {
 }
 
 # The MIDI signal: a source dot at the middle of the left edge and three arcs going out to the right, in the cyan of
-# the LAYERS page's titles (gen_skin.ACCENT, the SDK kit's accent) that it stands beside. A still picture: an
-# animated film strip (SDK 1.2) was measured not to advance on MPC OS 3.11.
+# the LAYERS page's titles (gen_skin.ACCENT, the SDK kit's accent) that it stands beside. A still picture, drawn into
+# every frame of the 8-frame strip that MPC OS 3.11 was measured to draw (it never advances its frames).
 SIGNAL = (0x19, 0xC6, 0xE0, 255)
 SIGNAL_SOURCE = (4.0, 2.6)           # the dot: x of its centre, radius
-SIGNAL_RADII = (10.0, 18.0, 26.0)    # the arcs, around the dot
+SIGNAL_RADII = (8.0, 15.0, 22.0)     # the arcs, around the dot
 SIGNAL_HALF_ANGLE = 40.0             # degrees either side of the horizontal
 
 RING_FRAMES_PER_STATE = 33           # 0..32 dots
