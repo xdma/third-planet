@@ -989,14 +989,14 @@
                 "onAction": "Double Click",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               },
               {
                 "version": 1,
                 "onAction": "Enter Pressed",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               }
             ],
             "backgroundData": {
@@ -1273,6 +1273,7 @@
                   "name": "overlay",
                   "type": "KnobOverlay",
                   "data": {
+                    "version": 2,
                     "version": 1,
                     "actions": [
                       {
@@ -1334,6 +1335,7 @@
                   "name": "overlay",
                   "type": "KnobOverlay",
                   "data": {
+                    "version": 2,
                     "version": 1,
                     "actions": [
                       {
@@ -1395,6 +1397,7 @@
                   "name": "overlay",
                   "type": "MenuOverlay",
                   "data": {
+                    "version": 1,
                     "version": 1,
                     "actions": [
                       {
@@ -1662,14 +1665,14 @@
                 "onAction": "Double Click",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               },
               {
                 "version": 1,
                 "onAction": "Enter Pressed",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               }
             ],
             "backgroundData": {
@@ -1992,14 +1995,14 @@
                 "onAction": "Double Click",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               },
               {
                 "version": 1,
                 "onAction": "Enter Pressed",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               }
             ],
             "backgroundData": {
@@ -2212,14 +2215,14 @@
                 "onAction": "Double Click",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               },
               {
                 "version": 1,
                 "onAction": "Enter Pressed",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               }
             ],
             "backgroundData": {
@@ -2322,14 +2325,14 @@
                 "onAction": "Double Click",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               },
               {
                 "version": 1,
                 "onAction": "Enter Pressed",
                 "handler": "Show Overlay",
                 "handleName": "Data",
-                "additionalData": "menu overlay"
+                "additionalData": "knob overlay"
               }
             ],
             "backgroundData": {

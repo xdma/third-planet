@@ -593,10 +593,52 @@ def main():
         if os.path.isdir(OUT):
             shutil.rmtree(OUT)
         shutil.copytree(tmp, OUT)
+        no_menu_overlays(defs)
         with open(os.path.join(OUT, "TUI.json"), "w") as f:
-            json.dump(tui, f, indent=2)
+            f.write(restore_overlay_versions(json.dumps(tui, indent=2), os.path.join(tmp, "TUI.json")))
             f.write("\n")
     print("gen_skin: wrote %s (%d pages)" % (OUT, len(tui["pageData"]["tabs"])))
+
+def no_menu_overlays(defs):
+    """Open the knob overlay where gen_ui opens the menu overlay. Measured on MPC OS 3.10 and 3.11: a menu overlay
+    on a VST2 parameter opens with one blank row, even with replacementStrings for it (Akai's own skins never use
+    those; their menus list the entries their native parameters carry). The knob overlay shows the choice's name
+    and steps through the choices with the wheel or a drag."""
+    n = 0
+    for d in defs:
+        for a in d["value"].get("actions", []):
+            if a.get("handler") == "Show Overlay" and a.get("additionalData", "").endswith("menu overlay"):
+                a["additionalData"] = a["additionalData"][:-len("menu overlay")] + "knob overlay"
+                n += 1
+    if n == 0:
+        sys.exit("gen_skin: no control opens the menu overlay any more; remove no_menu_overlays()")
+
+
+OVERLAY_HEAD = re.compile(r'("type": "(\w+Overlay)",\s*"data": \{\s*)((?:"version": \d+,\s*)+)')
+
+
+def restore_overlay_versions(text, gen_ui_tui):
+    """Put back the duplicate "version" keys of the overlay widgets' data (the widget's own version, then its
+    overlay base's), as gen_ui writes them and as Akai's own skins carry them; json.load keeps only the last one.
+    The pairs are read from gen_ui's own TUI.json, per overlay type."""
+    heads = {}
+    for m in OVERLAY_HEAD.finditer(open(gen_ui_tui).read()):
+        versions = re.findall(r'"version": (\d+)', m.group(3))
+        if heads.setdefault(m.group(2), versions) != versions:
+            sys.exit("gen_skin: gen_ui writes two version headers for %s" % m.group(2))
+
+    def fix(m):
+        versions = heads.get(m.group(2))
+        if versions is None:
+            sys.exit("gen_skin: no version header from gen_ui for %s" % m.group(2))
+        indent = re.search(r'\n([ ]*)$', m.group(1)).group(1)
+        return m.group(1) + "".join('"version": %s,\n%s' % (v, indent) for v in versions)
+
+    out, n = OVERLAY_HEAD.subn(fix, text)
+    if n == 0:
+        sys.exit("gen_skin: no overlay widget in TUI.json")
+    return out
+
 
 if __name__ == "__main__":
     main()

@@ -66,6 +66,20 @@ makes it read as a night sky, while the orbits stay black and the text stays cle
 Both (PLAY page, or the layer's own page) and let the piece play: the signal shows beside that layer's name on
 LAYERS, and goes away when you stop or set the out back to Sound.
 
+## Choices you can see
+
+**What.** A double tap on a value that is a choice, not a number (a piece, a root note, a mode, a voice, a time
+division), now opens the big round value window with the choice's name in it: turn the DATA wheel or drag to step
+through the choices. Until now it opened a list with a header and nothing in it.
+
+**Why.** The empty list had been there since 1.0, in every plugin built with this kit. We measured it on the MPC:
+the MPC's list window fills itself from the entries Akai's own instruments carry, and has nothing to list for a
+plugin's parameter, even with the choices' names in the skin. The round window does show those names, so a choice now
+opens the same window a number does.
+
+**How.** Double-tap Piece, Root, Mode or Drift on SKY (or tap a voice or time on a layer's page), turn the wheel, and
+tap outside the window to close it.
+
 ## Under the hood
 
 - Built with the MPC Plugin SDK 1.2: on the MPC's screen, buttons are bigger and text is lighter.

@@ -57,6 +57,22 @@ class SkinTest(unittest.TestCase):
     def of_type(self, kind):
         return [c for c in self.sky if c["componentData"]["type"] == kind]
 
+    def test_overlay_version_pairs(self):
+        # An overlay widget's data carries two "version" keys (the widget's, then its overlay base's), as gen_ui and
+        # Akai's own skins write them. json.load would drop the first, so check the raw text.
+        text = open(os.path.join(SKINS, "TUI.json")).read()
+        heads = gen_skin.OVERLAY_HEAD.findall(text)
+        self.assertTrue(heads)
+        types = {t for _, t, _ in heads}
+        self.assertTrue({"MenuOverlay", "KnobOverlay"} <= types, types)
+        for _, t, versions in heads:
+            self.assertEqual(len(re.findall(r'"version"', versions)), 2, t)
+
+    def test_no_menu_overlay_opened(self):
+        for d in self.pd["componentDefinitions"]["localComponentDefinitions"]:
+            for a in d["value"].get("actions", []):
+                self.assertFalse(a.get("additionalData", "").endswith("menu overlay"), d["key"])
+
     def test_tab_order(self):
         names = [t["tabName"] for t in self.pd["tabs"]]
         self.assertEqual(names[:3], ["SKY", "PLAY", "LAYERS"])
@@ -183,7 +199,8 @@ class SkinTest(unittest.TestCase):
             overlay = self.defs[c["componentData"]["type"]]["actions"][1]["additionalData"]
             self.assertIn(overlay, self.defs, name)
             kind = next(p["kind"] for p in self.plist if p["index"] == idx)
-            self.assertEqual(overlay == "menu overlay", kind == "choice", name)
+            # No control opens the menu overlay: on the MPC it lists nothing for a VST2 parameter (no_menu_overlays).
+            self.assertNotEqual(overlay, "menu overlay", name)
             if kind == "choice":
                 self.assertIn("Parameter %d" % idx, {e["key"] for e in self.pd["replacementStrings"]}, name)
 
