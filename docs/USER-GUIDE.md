@@ -157,8 +157,8 @@ The plugin has eleven pages (tabs), in this order:
 | Page | What is on it |
 | --- | --- |
 | SKY | The star chart (what is playing now) and the 16 main controls |
-| PLAY | Hold, Lock, Play, the one-shots, Keys, Pad base, Sync |
-| LAYERS | Mute, Solo, Nudge and Shake for each layer |
+| PLAY | Hold, Lock, Play, the one-shots, Keys, Pad base, Sync, the four layers' outs |
+| LAYERS | Mute, Solo, Nudge and Shake for each layer; where each note layer sounds |
 | DRONE | The Drone's sound, movement and voice |
 | SEQ | The Sequence's pattern, sound, repeats, voice and movement |
 | LEAD | The Lead's playing, sound, voice and movement |
@@ -278,6 +278,7 @@ piece** returns them to 0.
 | Keys | Pads, Lead | Pads *(global)* | Pads: notes from Pad base play the three pad banks (section 2). Lead: every note plays the Lead. A pad held while this changes is let go. |
 | Pad base | 0–88 | 36 *(global)* | The first note of the pad banks. The banks take the 40 notes from here up. Change it for another pad layout or a controller. A pad held while this changes is let go. |
 | Sync | Off / On (switch) | Off *(global)* | Off: the piece keeps its own tempo and plays all the time. On: it follows the MPC's tempo and transport (section 5). |
+| Drone out, Seq out, Lead out, Seq 2 out | Sound, MIDI, Both | Sound *(global)* | Where the layer sounds. Sound: its own voice. MIDI: its notes go to the MIDI port "Third Planet Out" and its own voice is silent. Both: both. See "Playing other instruments" in section 5. |
 
 The PLAY page also has a **Link** slot. Link exists only in builds made with Harmony Link enabled; in the
 standard build that slot is empty. See [HARMONY-LINK.md](HARMONY-LINK.md).
@@ -296,6 +297,9 @@ the MPC's parameter list does: "Mute Drone" is the Mute button in the DRONE colu
 | Shake Drone, Shake Seq, Shake Lead, Shake Seq 2, Shake Space, Shake Atmos | one-shot | A bigger change: a new voice (Space: a new Echo time; Atmos: a new type) and bigger steps on all of the layer's values below. |
 
 Defaults: every switch Off. Mutes and solos are kept across piece changes.
+
+Under the DRONE, SEQ, LEAD and SEQ 2 columns, **OUT** shows where the layer sounds: Sound, MIDI or Both. It is
+a readout; set it on the PLAY page.
 
 What a nudge or shake can change:
 
@@ -327,6 +331,7 @@ Shakes never pick the FM voices, the Piano or the Lead's Choir; choose those wit
 | Drone rate | 0–100 | 25 | Move rate. |
 | Drone intro | 0–64 bars | 0 | Move intro. |
 | Drone voice | Organ, Strings, Horn, Saws, Glass, Choir | Organ | The Drone's voice. |
+| Drone out | Sound, MIDI, Both | Sound *(global)* | Where the Drone sounds (the same control as on the PLAY page). |
 
 ### SEQ
 
@@ -349,7 +354,8 @@ Shakes never pick the FM voices, the Piano or the Lead's Choir; choose those wit
 | Seq rate | 0–100 | 30 | Move rate. |
 | Seq intro | 0–64 bars | 32 | Move intro. |
 
-The Sequence's Move width is **Sweep** on the SKY page.
+The Sequence's Move width is **Sweep** on the SKY page. Its out, **Seq out**, is on the PLAY page (this page is
+full).
 
 ### LEAD
 
@@ -368,6 +374,7 @@ The Sequence's Move width is **Sweep** on the SKY page.
 | Lead rate | 0–100 | 30 | Move rate. |
 | Lead intro | 0–64 bars | 0 | Move intro. |
 | Lead voice | Odyssey, Mini, Flute, Theremin, Synthi, FM Lead, FM Reed, FM Brass, Choir, Piano | Odyssey | The Lead's voice. |
+| Lead out | Sound, MIDI, Both | Sound *(global)* | Where the Lead sounds (the same control as on the PLAY page). |
 
 When the Lead starts playing in a piece, and how it keeps its ideas, are set by **Lead in** and **Memory** on
 the SPACE page.
@@ -388,6 +395,7 @@ the SPACE page.
 | Seq2 time | 0–100 | 50 | Move time. |
 | Seq2 rate | 0–100 | 30 | Move rate. |
 | Seq2 intro | 0–64 bars | 0 | Move intro. |
+| Seq 2 out | Sound, MIDI, Both | Sound *(global)* | Where Sequence 2 sounds (the same control as on the PLAY page). |
 
 Sequence 2's level is **Sequence 2** on the SKY page.
 
@@ -486,6 +494,46 @@ once when you edit it.
   piece's bar 1 lines up with a bar of your sequence. While Sync is on, the tempo shows "EXT".
 - Turning Sync off while the MPC is stopped starts the piece again on its own tempo.
 
+### Playing other instruments (MIDI out per layer)
+
+Each of the four note layers can play another instrument instead of, or together with, its own voice. While
+Third Planet is loaded, the MPC has a MIDI input port named **Third Planet Out**. The layers send on fixed
+channels:
+
+| Layer | Control | MIDI channel | What it sends |
+| --- | --- | --- | --- |
+| Drone | Drone out | 1 | The chord's notes, held until the next chord (velocity 70). |
+| Sequence | Seq out | 2 | Its notes, with their accents as velocity, its repeats included. |
+| Lead | Lead out | 3 | Its phrases and what you play on the Lead pads (velocity 90). |
+| Sequence 2 | Seq 2 out | 4 | Its notes, with their accents as velocity. |
+
+Set a layer's out to **MIDI** to hear only the other instrument, or to **Both** to layer the two. On MIDI the
+layer's own voice is silent, its reverb and echo too. The notes, their timing and the piece are the same
+whatever the out says. Mute and the layer's level still decide whether it plays: a muted layer, or one at level
+0, sends nothing.
+
+To route a layer to an instrument:
+
+1. Add a track with the instrument you want (a plugin, a drum kit, a MIDI track for outboard gear).
+2. In that track's settings, set **Input Port** to "Third Planet Out" and **Input Channel** to the layer's
+   channel (1 Drone, 2 Sequence, 3 Lead, 4 Sequence 2).
+3. Set the track's **MIDI Monitor** to **In**, so it plays what comes in while another track is selected.
+4. On the Third Planet track, set **Input Port** to **Pads** or to your keyboard instead of All Ports.
+5. On Third Planet's PLAY page, set the layer's out to MIDI or Both.
+
+About step 4: a track on All Ports also listens to "Third Planet Out", so Third Planet would receive its own
+notes as pad presses. It recognises a note it sent within the last quarter of a second and ignores it, so
+nothing goes wrong if you forget; but the same note played by you in that quarter second is ignored too, so a
+set port is better.
+
+Record-arm a track to record what a layer plays: the notes arrive with their channels. Only notes are sent
+(and CC 123, all notes off, when a layer stops or goes back to Sound): no clock and no transport, because the
+MPC is the clock. Notes still sounding are let go when a layer goes back to Sound, when Play goes off, when a
+project loads and when Third Planet is removed.
+
+The outs are saved with the MPC project, like Sync and Keys. A change of out takes effect from the layer's
+next note: a Drone chord already sounding is not sent after the fact.
+
 ### Saving with the project
 
 The MPC project keeps Third Planet's full state: every piece as you left it, plus the knob values. When the
@@ -505,7 +553,8 @@ Planet plays", until the first is removed. Then it takes over with its own setti
   instead.
 - Its pages and PERFORM as modes, and its button gestures (taps, holds and combinations). On the MPC every
   gesture is a screen control or a pad.
-- MIDI out. The MPC does not pass MIDI out of a plugin.
+- MIDI clock and transport out. The MPC is the clock. The layers' notes do go out: see "Playing other
+  instruments" above.
 - The button and key lights, and the Lights setting.
 - The FM-1's own save gesture and Save knob. The MPC project saves instead.
 - The knobs' centre notch and acceleration, because the MPC's knobs are absolute.

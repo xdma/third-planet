@@ -68,12 +68,12 @@ The screen has eleven pages:
 | Page | What is on it |
 | --- | --- |
 | SKY | The star chart: the chord, the section, the next chord, the log, a planet per layer; along the bottom Filter, Evolve, Motion, Drift; Energy, Wet, Sweep, Volume; the four layer levels; Piece, Tempo, Root, Mode |
-| PLAY | Hold, Lock, Play, Forget; Next chord, New chords, Shake all, Reset piece; Keys, Pad base, Sync |
-| LAYERS | A column each for Drone, Seq, Lead, Seq 2 and Atmos: Mute, Solo, Nudge, Shake. Space: Nudge, Shake |
-| DRONE | Pedal, Reso, Phaser, Attack; Colour, Release, Reverb, Echo; Width, Time, Rate, Intro; its voice |
+| PLAY | Hold, Lock, Play, Forget; Next chord, New chords, Shake all, Reset piece; Keys, Pad base, Sync; Drone out, Seq out, Lead out, Seq 2 out |
+| LAYERS | A column each for Drone, Seq, Lead, Seq 2 and Atmos: Mute, Solo, Nudge, Shake. Space: Nudge, Shake. Under the four note layers, where each one sounds (OUT) |
+| DRONE | Pedal, Reso, Phaser, Attack; Colour, Release, Reverb, Echo; Width, Time, Rate, Intro; its voice, Drone out |
 | SEQ | Density, Octave, Length, Grid; Cutoff, Decay, Reverb, Echo; Repeat A/B and their times; its voice, Time, Rate, Intro |
-| LEAD | Phrases, Octave, Glide, Vibrato; Tone, Attack, Reverb, Echo; Width, Time, Rate, Intro; its voice |
-| SEQ 2 | Chance, Octave, Length, voice; Cutoff, Decay, Reverb, Echo; Width, Time, Rate, Intro |
+| LEAD | Phrases, Octave, Glide, Vibrato; Tone, Attack, Reverb, Echo; Width, Time, Rate, Intro; its voice, Lead out |
+| SEQ 2 | Chance, Octave, Length, voice; Cutoff, Decay, Reverb, Echo; Width, Time, Rate, Intro; Seq 2 out |
 | PATTERN | Lane, Accent, Lane chance, Pattern; the lane's 16 steps; their 16 accents (an accent turns its step on) |
 | ATMOS | Density, Spread, Drift, Air; Colour, Ring, Reverb, Echo; Width, Time, Rate, Intro; its type and level |
 | SPACE | Echo, Echo time, Feedback, Reverb; Blur, Tone, Width, Plate size; Lead in, Bridge, Arc, Memory; Transpose, Tune |
@@ -87,6 +87,26 @@ The FM-1's centre notch and knob acceleration are left out, because the MPC's kn
 Third Planet follows the MPC's tempo and transport, the way the FM-1 follows MIDI clock. The MPC's Play
 starts the piece from the top, and Stop rests it.
 
+**MIDI out per layer.** The Drone, the Sequence, the Lead and Sequence 2 can each play another instrument.
+While Third Planet is loaded the MPC has a MIDI input port named **Third Planet Out**. Each layer has an out:
+
+| Parameter | Values | Default | MIDI channel |
+| --- | --- | --- | --- |
+| Drone out | Sound, MIDI, Both | Sound | 1 |
+| Seq out | Sound, MIDI, Both | Sound | 2 |
+| Lead out | Sound, MIDI, Both | Sound | 3 |
+| Seq 2 out | Sound, MIDI, Both | Sound | 4 |
+
+Sound: the layer's own voice, as before. MIDI: its notes go to the port and its own voice is silent (its reverb
+and echo too). Both: both. The notes, their timing and the piece are the same in all three. A muted layer, or
+one at level 0, sends nothing. All four are on the PLAY page; the Drone's, the Lead's and Sequence 2's are also
+on their own pages (the SEQ page is full).
+
+To route a layer: on another track, set Input Port to "Third Planet Out", Input Channel to the layer's channel
+and MIDI Monitor to In. Set the Third Planet track's own Input Port to Pads or your keyboard: on All Ports it
+would receive its own notes (it ignores those it sent in the last quarter second, but a set port is cleaner).
+Only notes go out, with CC 123 when a layer stops; no clock.
+
 **Saving.** The MPC project keeps the FM-1's own save, every piece as it was left, together with the
 knob values. When a project loads, the FM-1 starts as from power-on with that save, and then the knob
 values are applied. The switches the FM-1 never saves (Hold, Lock, Play, the mutes and solos) come back
@@ -96,9 +116,9 @@ from the MPC project too; one-shots never act from a load.
 status line says so, until the first is removed; then it takes over with its own settings.
 
 **Not on the MPC:** the FM-1's screen (its pictures and help cards; the status line shows the main
-facts instead), its pages and PERFORM as modes, the panel's gesture timing (taps and holds), MIDI out
-(the MPC discards plugin MIDI out), the button lights, and the FM-1's own save gesture (GLO held). The
-MPC project saves instead.
+facts instead), its pages and PERFORM as modes, the panel's gesture timing (taps and holds), MIDI clock
+out (the MPC is the clock; the notes go out per layer, above), the button lights, and the FM-1's own save
+gesture (GLO held). The MPC project saves instead.
 
 ## Licence and credits
 
