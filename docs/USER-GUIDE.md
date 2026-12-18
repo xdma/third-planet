@@ -546,11 +546,12 @@ To route a layer to an instrument:
 5. On Third Planet's PLAY page, set the layer's out to MIDI or Both.
 
 About step 4: a track on All Ports also listens to "Third Planet Out", so Third Planet would receive its own
-notes as pad presses. It guards against that: a note that comes in within a quarter of a second of a layer
-sending the same note is taken for its own and not played, so nothing runs away if you forget the step. The
-guard has a price, with any Input Port: if you press a pad in that quarter second whose note number a layer has
-just sent (the layers play notes in the pads' range), the press is not played. Press again. Releases are never
-lost.
+notes as pad presses. It guards against that: a note that comes back within 60 ms of a layer sending it, on the
+layer's channel and with the velocity it was sent with, is taken for its own and not played, so nothing runs
+away if you forget the step. The MPC hands its own port's notes back within a block or two, unchanged, so the
+guard needs no more than that. Your own playing is not affected: the pads and a keyboard play on their own
+channel with their own velocity, and a key you repeat quickly while a layer plays the same note is played every
+time. Releases are never lost, and the MPC's all-notes-off is always obeyed.
 
 Record-arm a track to record what a layer plays: the notes arrive with their channels. Only notes are sent
 (and CC 123, all notes off, when a layer stops or goes back to Sound): no clock and no transport, because the

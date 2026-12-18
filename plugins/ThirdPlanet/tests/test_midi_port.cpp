@@ -5,9 +5,11 @@
 //      5..16 and every other message are dropped;
 //   2. the ring: order kept, a full ring refuses (counted, and every note asked to be let go);
 //   3. a layer back on Sound: a note-off for each of its notes still on, then CC 123; the engine's CC 123 the same;
-//   4. the feedback guard: an event sent is dropped once when it comes back within 250 ms, on any channel; not
-//      after that, not twice, and nothing is dropped with nothing sent; a note-off is dropped only after its note-on
-//      was (with no echo coming back, the player's release of a note a layer also lets go is never lost);
+//   4. the feedback guard: a note sent is dropped once when it comes back within 60 ms on its channel with its
+//      velocity; not after that, not twice, not on another channel or with another velocity (the player's repeated
+//      key), and nothing is dropped with nothing sent; CC 123 never; a note-off is dropped only after its note-on
+//      was (with no echo coming back, the player's release of a note a layer also lets go is never lost), and a
+//      power-on or the owner's removal forgets the note-ons dropped;
 //   5. the port against a fake ALSA sequencer: the client "Third Planet", the port "Out" (read + subscribe read),
 //      each event as ALSA's note-on, note-off or controller event with its channel, direct to the subscribers;
 //      a busy sequencer (-EAGAIN) loses nothing and keeps the order; a failed send closes the client and a new one
@@ -221,44 +223,64 @@ void echo()
     setMode(2, kBoth);
     fromEngine(0x92, 60, 90);
     tick(256);
-    CHECK(!isEcho(0x90, 61, 90), "another note is taken for the echo");
-    CHECK(!isEcho(0x80, 60, 0), "the note's off is taken for the echo of its on");
+    CHECK(!isEcho(0x92, 61, 90), "another note is taken for the echo");
+    CHECK(!isEcho(0x82, 60, 0), "the note's off is taken for the echo of its on");
+    CHECK(!isEcho(0x92, 60, 100), "the note with another velocity is taken for the echo");
+    CHECK(!isEcho(0x90, 60, 90) && !isEcho(0x9A, 60, 90), "the note on another channel is taken for the echo");
     CHECK(isEcho(0x92, 60, 90), "the note's echo is not recognised");
     CHECK(!isEcho(0x92, 60, 90), "the echo is dropped twice");
     fromEngine(0x82, 60, 0);
     tick(256);
-    CHECK(isEcho(0x90, 60, 0), "the off's echo, as a note-on of velocity 0 on channel 1, is not recognised");
+    CHECK(!isEcho(0x80, 60, 0), "the off's echo is taken on another channel");
+    CHECK(isEcho(0x92, 60, 0), "the off's echo, as a note-on of velocity 0, is not recognised");
+    fromEngine(0x92, 61, 90);
+    CHECK(isEcho(0x92, 61, 90), "the echo of a note-on");
+    fromEngine(0x82, 61, 0);
+    CHECK(isEcho(0x82, 61, 64), "the off's echo with a release velocity is not recognised");
 
-    // on another channel (the MPC may hand it over on the track's), and with another velocity
-    fromEngine(0x92, 62, 90);
-    CHECK(isEcho(0x9A, 62, 127), "the echo on another channel is not recognised");
+    // the player's own repeated key (Keys: Lead, the Lead on MIDI or Both sends the note the player plays): the Lead
+    // sends on its channel with its velocity, the player's notes come on theirs: never an echo
+    for (int i = 0; i < 10; ++i)
+    {
+        CHECK(!isEcho(0x90, 64, 100), "press %d of the player's repeated key is taken for an echo", i);
+        fromEngine(0x92, 64, 90);
+        tick(256);
+        CHECK(!isEcho(0x80, 64, 0), "release %d of the player's repeated key is taken for an echo", i);
+        fromEngine(0x82, 64, 0);
+        tick(256);
+    }
+    tick(kEchoFrames + 1);
 
-    // 250 ms: within, an echo; after, a note of the player's
+    // the window: kEchoFrames (60 ms); within, an echo; after, a note of the player's
     fromEngine(0x92, 64, 90);
-    tick(11025);
-    CHECK(isEcho(0x92, 64, 90), "an echo after 250 ms exactly is not recognised");
+    tick((int)kEchoFrames);
+    CHECK(isEcho(0x92, 64, 90), "an echo after kEchoFrames exactly is not recognised");
     fromEngine(0x92, 65, 90);
-    tick(11026);
-    CHECK(!isEcho(0x92, 65, 90), "a note 250 ms and a sample later is taken for an echo");
+    tick((int)kEchoFrames + 1);
+    CHECK(!isEcho(0x92, 65, 90), "a note kEchoFrames and a sample later is taken for an echo");
+    CHECK(kEchoFrames * 1000 / 44100 == 60, "the window is %u ms, not 60", kEchoFrames * 1000 / 44100);
+    while (isEcho(0x82, 64, 0) || isEcho(0x82, 65, 0)) {}
 
-    // the same note sent twice: two echoes, not three; its own channel's first
+    // the same note from two layers: an echo each, on its own channel, not three
     setMode(1, kBoth);
     fromEngine(0x91, 70, 100), fromEngine(0x92, 70, 90);
-    CHECK(isEcho(0x92, 70, 90) && isEcho(0x91, 70, 100) && !isEcho(0x91, 70, 100), "two notes sent: not exactly two echoes");
-    fromEngine(0x91, 71, 100), fromEngine(0x92, 71, 90);
-    CHECK(isEcho(0x92, 71, 90), "the Lead's echo");
-    CHECK(state().echo[(state().echoNext - 2) % kEchoSlots].kind == kEchoOn, "the Lead's echo took the Sequence's memory");
-    CHECK(isEcho(0x91, 71, 100), "the Sequence's echo");
+    CHECK(isEcho(0x92, 70, 90) && isEcho(0x91, 70, 100) && !isEcho(0x91, 70, 100) && !isEcho(0x92, 70, 90),
+          "two notes sent: not exactly two echoes");
 
-    // CC 123 (it would let go of every pad held)
+    // CC 123 is never an echo (the host's all-notes-off must never be lost; letting go twice does nothing); the
+    // note-offs sent with it are
     fromEngine(0xB2, 123, 0);
-    CHECK(isEcho(0xB0, 123, 0) && !isEcho(0xB0, 123, 0), "CC 123: not exactly one echo");
-    CHECK(isEcho(0x80, 62, 0) && isEcho(0x82, 71, 0), "the note-offs sent with CC 123 are not remembered");
+    CHECK(!isEcho(0xB2, 123, 0) && !isEcho(0xB0, 123, 0), "CC 123 is taken for an echo");
+    CHECK(isEcho(0x82, 70, 0), "the note-off sent with CC 123 is not remembered");
     CHECK(!isEcho(0xB0, 120, 0) && !isEcho(0xB0, 7, 0) && !isEcho(0xE0, 0, 64), "another message is taken for an echo");
+    // channels 5..16: nothing is sent there
+    fromEngine(0x91, 72, 100);
+    CHECK(!isEcho(0x95, 72, 100) && !isEcho(0x9F, 72, 100), "a note on channel 6 or 16 is taken for an echo");
+    CHECK(isEcho(0x91, 72, 100), "the Sequence's echo");
 
     // what a layer on Sound does not send is not remembered
     setMode(1, kSound), setMode(2, kSound);
-    while (isEcho(0x80, 70, 0) || isEcho(0x80, 71, 0) || isEcho(0xB0, 123, 0)) {}
+    while (isEcho(0x81, 70, 0) || isEcho(0x81, 72, 0)) {}
     tick(20000);
     fromEngine(0x91, 80, 100);
     CHECK(!isEcho(0x91, 80, 100), "a note not sent is taken for an echo");
@@ -269,21 +291,22 @@ void echo()
     fromEngine(0x91, 50, 100);
     tick(256);
     fromEngine(0x81, 50, 0);   // the layer lets go of 50 just as the player lets go of a pad on 50, pressed long ago
-    CHECK(!isEcho(0x80, 50, 0), "the player's release is taken for the echo of the layer's note-off: the pad would stay held");
-    CHECK(!isEcho(0x90, 50, 0), "... as a note-on of velocity 0 too");
+    CHECK(!isEcho(0x81, 50, 0), "the player's release is taken for the echo of the layer's note-off: the pad would stay held");
+    CHECK(!isEcho(0x91, 50, 0), "... as a note-on of velocity 0 too");
     tick(20000);
-    // what is left: a press within 250 ms of the layer's own note-on of that note is dropped; its release then
-    // counts for it, dropped or not, and the next press and release are the player's again
+    // what is left: a press on the channel, note and velocity a layer sent within kEchoFrames is dropped; its release
+    // then counts for it, dropped or not, and the next press and release are the player's again
     fromEngine(0x91, 50, 100);
-    CHECK(isEcho(0x90, 50, 100), "a press of the note just sent is played (the guard would let an echo through)");
+    CHECK(isEcho(0x91, 50, 100), "a press of the note just sent is played (the guard would let an echo through)");
     tick(20000);
-    CHECK(!isEcho(0x80, 50, 0), "the release of a dropped press, long after: dropped with nothing sent lately");
+    CHECK(!isEcho(0x81, 50, 0), "the release of a dropped press, long after: dropped with nothing sent lately");
     fromEngine(0x81, 50, 0);
-    CHECK(!isEcho(0x80, 50, 0), "a release with no dropped press before it is taken for an echo");
+    CHECK(!isEcho(0x81, 50, 0), "a release with no dropped press before it is taken for an echo");
     fromEngine(0x91, 51, 100);
-    CHECK(isEcho(0x90, 51, 100), "the echo of a note-on");
+    CHECK(isEcho(0x91, 51, 100), "the echo of a note-on");
     fromEngine(0x81, 51, 0);
-    CHECK(isEcho(0x80, 51, 0) && !isEcho(0x80, 51, 0), "after a dropped note-on, its note-off's echo: not dropped exactly once");
+    CHECK(!isEcho(0x80, 51, 0), "a release on another channel uses up the dropped note-on's");
+    CHECK(isEcho(0x81, 51, 0) && !isEcho(0x81, 51, 0), "after a dropped note-on, its note-off's echo: not dropped exactly once");
     // a note a layer holds long (the Drone), echoes coming back: the player taps the same note meanwhile
     setMode(0, kBoth);
     fromEngine(0x90, 48, 70);
@@ -294,6 +317,25 @@ void echo()
     fromEngine(0x80, 48, 0);
     CHECK(!isEcho(0x80, 48, 0), "(the Drone's own note-off comes back to a note no one holds: let through, it does nothing)");
     CHECK(state().echoOnsHeld == 0, "%d dropped note-ons still wait for their note-offs", (int)state().echoOnsHeld);
+
+    // a power-on (a project load) and the owner's removal forget the dropped note-ons: a note-off coming in after it
+    // is the player's; what was sent just before is still taken for its echo (it may be on its way)
+    for (int how = 0; how < 2; ++how)
+    {
+        setMode(0, kBoth);
+        fromEngine(0x90, 52, 70);
+        CHECK(isEcho(0x90, 52, 70) && state().echoOnsHeld == 1, "(%d) the Drone's echo", how);
+        fromEngine(0x90, 53, 70);
+        if (how == 0) powerOn();
+        else ownerGone();
+        CHECK(state().echoOnsHeld == 0, "(%d) the dropped note-ons are not forgotten", how);
+        CHECK(!isEcho(0x80, 52, 0), "(%d) a release after a power-on is taken for an echo", how);
+        CHECK(isEcho(0x90, 53, 70), "(%d) the echo of a note sent just before is played", how);
+        // (the power-on's own note-off is remembered; the owner's removal sends none, the port lets go unremembered)
+        CHECK(isEcho(0x80, 53, 0) == (how == 0), "(%d) the echo of the note-off let go with it", how);
+        drain();
+        tick(20000);
+    }
     setMode(0, kSound), setMode(1, kSound);
     drain();
     tick(20000);

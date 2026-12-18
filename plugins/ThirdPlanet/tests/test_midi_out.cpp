@@ -13,7 +13,10 @@
 //   6. the engine's owner removed with another instance left, and the last instance removed: every note let go;
 //   7. the feedback guard: everything sent, fed back as the track's MIDI in, changes neither the audio nor the Pad
 //      text; a note of the player's is played; with nothing fed back (the track on Pads), a pad let go just as a
-//      layer lets go of the same note is released, and plays again.
+//      layer lets go of the same note is released, and plays again; with project loads while echoes come back, the
+//      same;
+//   8. the player's own notes, nothing fed back: a key repeated every 60..400 ms on Keys Lead with the Lead on MIDI
+//      or Both, and random pads with the layers sending, are all played; the host's CC 123 is never an echo.
 //   c++ -std=c++17 -O2 -I plugins/ThirdPlanet/src -I deps/mpc-plugin-sdk/framework \
 //       plugins/ThirdPlanet/tests/test_midi_out.cpp plugins/ThirdPlanet/src/app_unit.cpp \
 //       plugins/ThirdPlanet/src/engine_unit.cpp plugins/ThirdPlanet/src/power.cpp plugins/ThirdPlanet/src/sky.cpp \
@@ -438,7 +441,8 @@ void removal()
 
 // `secs` of play with every layer on Both and Keys as given; with `feedback`, everything the port sent comes back
 // as MIDI in, a block or two later (the track on All Ports). Returns the audio; `pad`: whether the Pad text moved.
-std::vector<float> echoRun(int keys, bool feedback, double secs, bool* pad, size_t* fed)
+// `loads`: a project load (the state just saved) every 7 s, so echoes are on their way at a power-on.
+std::vector<float> echoRun(int keys, bool feedback, double secs, bool* pad, size_t* fed, bool loads = false)
 {
     std::vector<float> audio;
     auto p = make();
@@ -449,6 +453,11 @@ std::vector<float> echoRun(int keys, bool feedback, double secs, bool* pad, size
     std::vector<Ev> in;
     for (long k = 0; k * kBlock < (long)(secs * 44100.0); ++k)
     {
+        if (loads && k > 0 && k % (7 * 44100 / kBlock) == 0)
+        {
+            const std::vector<uint8_t> st = p->internalSaveState();
+            CHECK(p->internalLoadState(st.data(), st.size()), "state did not load");
+        }
         block(*p, in, &audio);   // (no hand here: the Pad text must stay as it is)
         in.clear();
         if (p->getInt(kDispPad) != 0) *pad = true;
@@ -483,7 +492,16 @@ void feedback()
         CHECK(!pad0 && !pad1, "Keys %d: the Pad text moved (%d without feedback, %d with)", keys, (int)pad0, (int)pad1);
         CHECK(plain == echoed, "Keys %d: the instrument plays its own notes back", keys);
     }
-    // the guard is what does it: the same note 250 ms and more after it was sent is the player's
+    {   // project loads while the echoes come back: what was sent before a load is still not played after it
+        bool pad0 = false, pad1 = false;
+        size_t fed0 = 0, fed1 = 0;
+        const std::vector<float> plain = echoRun(1, false, 30.0, &pad0, &fed0, true);
+        const std::vector<float> echoed = echoRun(1, true, 30.0, &pad1, &fed1, true);
+        CHECK(fed1 > 50, "with loads: only %zu events came back", fed1);
+        CHECK(!pad0 && !pad1, "with loads: the Pad text moved (%d without feedback, %d with)", (int)pad0, (int)pad1);
+        CHECK(plain == echoed, "with loads: the instrument plays its own notes back");
+    }
+    // the guard is what does it: the same note, channel and velocity past the window (60 ms) is the player's
     auto p = make();
     setOuts(*p, kBoth);
     p->set(idx("keymode"), 1.0f);
@@ -494,13 +512,13 @@ void feedback()
         const Evs more = wire();
         got.insert(got.end(), more.begin(), more.end());
     }
-    uint32_t note = 0;
+    uint32_t note = 0, st = 0, vel = 0;
     for (uint32_t e : got)
-        if ((statusOf(e) & 0xF0u) == 0x90u) note = d1Of(e);
+        if ((statusOf(e) & 0xF0u) == 0x90u) note = d1Of(e), st = statusOf(e), vel = d2Of(e);
     CHECK(note != 0, "no note sent");
-    run(*p, 0.3);
-    block(*p, {{0x90, (int)note, 100}});
-    CHECK(p->getInt(kDispPad) == (int)note + 1, "a note sent 300 ms ago is still taken for an echo (Pad %d)", p->getInt(kDispPad));
+    run(*p, 0.07, nullptr, false);
+    block(*p, {{(int)st, (int)note, (int)vel}});
+    CHECK(p->getInt(kDispPad) == (int)note + 1, "a note sent 70 ms ago is still taken for an echo (Pad %d)", p->getInt(kDispPad));
     p.reset();
     wire();
 
@@ -525,6 +543,84 @@ void feedback()
     CHECK(tp::app::effectsHeld() == 0, "the pad's second release (effects %#x)", tp::app::effectsHeld());
 }
 
+// The player's own notes, nothing fed back: the guard must not take them for echoes. (Until 1.1's review it matched on
+// the note alone for 250 ms: on Keys Lead, with the Lead on MIDI or Both, a key pressed again within 250 ms was
+// dropped every second time, because the Lead had just sent that note; on Pads, 4-7 % of presses were lost.)
+void playersNotes()
+{
+    std::printf("8. the player's notes are never taken for echoes\n");
+    for (int outMode : {kMidi, kBoth})
+        for (int gapMs : {60, 120, 200, 400})
+        {
+            auto p = make();
+            p->set(idx("keymode"), 1.0f);
+            p->set(idx("lead_out"), (float)outMode);
+            run(*p, 3.0, nullptr, false);
+            wire();
+            const int gap = gapMs * 44100 / 1000 / kBlock;
+            int presses = 0, dropped = 0;
+            for (int k = 0; k < 40 * gap; ++k)
+            {
+                std::vector<Ev> in;
+                if (k % gap == 0) in.push_back({0x90, 60, 100}), ++presses;
+                if (k % gap == gap / 2) in.push_back({0x80, 60, 0});
+                const int e0 = state().echoOnsHeld;
+                block(*p, in);
+                if (state().echoOnsHeld > e0) ++dropped;
+                if (k % gap == 0 && p->getInt(kDispPad) != 61) ++dropped;
+            }
+            const Evs got = wire();
+            CHECK(dropped == 0, "Keys Lead, Lead out %d, the same key every %d ms: %d of %d presses dropped", outMode,
+                  gapMs, dropped, presses);
+            CHECK(count(got, 0x90u, 2) >= presses, "Keys Lead, Lead out %d, every %d ms: %d presses, the Lead sent %d",
+                  outMode, gapMs, presses, count(got, 0x90u, 2));
+            p.reset();
+            wire();
+        }
+    // Pads: random presses over the three banks, a press every 250 ms, with one layer and with every layer sending
+    for (int which = 0; which < 2; ++which)
+    {
+        auto p = make();
+        if (which == 0) p->set(idx("seq_out"), (float)kMidi);
+        else setOuts(*p, kBoth);
+        run(*p, 20.0, nullptr, false);
+        wire();
+        unsigned seed = 12345;
+        auto rnd = [&]() { seed = seed * 1664525u + 1013904223u; return seed >> 8; };
+        const int base = p->getInt(idx("pad_base"));
+        int presses = 0, dropped = 0, held = -1;
+        for (long k = 0; k * kBlock < 120L * 44100; ++k)
+        {
+            std::vector<Ev> in;
+            if (k % 86 == 0) held = base + (int)(rnd() % 40), in.push_back({0x90, held, 100}), ++presses;
+            if (k % 86 == 30 && held >= 0) in.push_back({0x80, held, 0});
+            const int e0 = state().echoOnsHeld;
+            block(*p, in);
+            if (state().echoOnsHeld > e0) ++dropped;
+        }
+        const Evs got = wire();
+        CHECK(count(got, 0x90u) > 100, "Pads, %s: only %d notes sent (the test needs them)", which ? "every out Both" : "Seq out MIDI",
+              count(got, 0x90u));
+        CHECK(dropped == 0, "Pads, %s: %d of %d presses dropped as echoes", which ? "every out Both" : "Seq out MIDI", dropped, presses);
+        p.reset();
+        wire();
+    }
+    // the host's all-notes-off just after a layer's own CC 123 (Play off) still lets go of the pads held
+    auto p = make();
+    setOuts(*p, kMidi);
+    run(*p, 5.0, nullptr, false);
+    const int fx = 60 - 36 - 16;   // (Pad base 36: the effects from 52)
+    block(*p, {{0x90, 60, 100}});
+    CHECK(tp::app::effectsHeld() == 1u << fx, "the pad on note 60 does not hold its effect (effects %#x)", tp::app::effectsHeld());
+    p->set(idx("play"), 0.0f);
+    block(*p);
+    block(*p, {{0xB0, 123, 0}});
+    CHECK(tp::app::effectsHeld() == 0, "the host's CC 123 after the layers' own is taken for an echo (effects %#x)",
+          tp::app::effectsHeld());
+    p.reset();
+    wire();
+}
+
 } // namespace
 
 int main()
@@ -537,6 +633,7 @@ int main()
     load();
     removal();
     feedback();
+    playersNotes();
     CHECK(tp::midiout::users() == 0 && fake.opens.load() == fake.closes.load(), "%d users, %d opens, %d closes at the end",
           tp::midiout::users(), fake.opens.load(), fake.closes.load());
     CHECK(state().dropped.load() == 0, "%u events dropped at the ring", state().dropped.load());

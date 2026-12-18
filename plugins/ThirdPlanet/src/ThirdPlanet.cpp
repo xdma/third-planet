@@ -677,7 +677,7 @@ private:
     // The FM-1 from power-on, with this instance's project (or the recipes).
     void boot()
     {
-        tp::midiout::flushAll();   // (a power-on forgets the notes the engine had sent: let go here)
+        tp::midiout::powerOn();   // (a power-on forgets the notes the engine had sent: let go here; the echo guard's too)
         tp::app::storeWrite(ownLen_ > 0 ? ownBlob_ : nullptr, ownLen_ > 0 ? ownLen_ : -1);
         tp::app::boot();
         pos_ = tp::kChunk;

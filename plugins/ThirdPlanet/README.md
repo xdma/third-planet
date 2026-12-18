@@ -104,9 +104,9 @@ on their own pages (the SEQ page is full).
 
 To route a layer: on another track, set Input Port to "Third Planet Out", Input Channel to the layer's channel
 and MIDI Monitor to In. Set the Third Planet track's own Input Port to Pads or your keyboard, so it does not
-hear its own port. (On All Ports it would: it drops a note that comes in within a quarter second of sending
-the same note. That also means a pad pressed in that quarter second, on the very note a layer just sent, is not
-played, whatever the Input Port.) Only notes go out, with CC 123 when a layer stops; no clock.
+hear its own port. (On All Ports it would: it drops a note that comes back within 60 ms of sending it, on the
+same channel with the same velocity, so a layer's own notes are not played again. Your pads and keys are played
+as they are.) Only notes go out, with CC 123 when a layer stops; no clock.
 
 **Export chords.** On the CHORDS page, Export chords saves the slots' chords (gaps left out; in Loop, the slots
 that play) as an MPC progression file (MPC OS 3.11): `MPC Documents/Progressions/Third Planet/TP <piece> <n>.progression`

@@ -61,18 +61,24 @@ private:
 };
 
 // The feedback guard. The Third Planet track listens to All Ports by default, so the notes it sends come back as
-// its own MIDI in. Every event sent is remembered for kEchoFrames; an event coming in that matches one is its echo:
+// its own MIDI in. Every note sent is remembered for kEchoFrames; a note coming in that matches one is its echo:
 // dropped, and the memory of it with it (so each is dropped once).
-// A match is the same kind (note on, note off, CC 123) and the same note. The channel is not required to match: the
-// MPC may hand a plugin its track's events on another channel than they came in on (not measured on the device).
-// When several remembered events match, one on the event's own channel goes first.
-// A note-off is an echo only if a note-on of its note was dropped before it and has had no note-off since
-// (echoOns): otherwise a pad the player holds, let go just as a layer lets go of the same note, would never be
-// released (with the track on Pads or a keyboard no echo comes back, and the memory matches the player instead).
-// What is left: a note the player presses within kEchoFrames of a layer sending the same note is not played.
+// A note-on matches on its channel, note and velocity: the MPC hands a track's input on with the channel and the
+// velocity it came in with, and the layers send on channels 1..4 with the engine's velocities (Drone 70, Lead 90,
+// the sequences their accents), so a player's note matches only if it has all three. A note-off (or a note-on of
+// velocity 0) matches on channel and note, whatever its velocity, and only if a note-on of that channel and note
+// was dropped before it and has had no note-off since (echoOns): otherwise a pad the player holds, let go just as a
+// layer lets go of the same note, would never be released (with the track on Pads or a keyboard no echo comes
+// back, and the memory matches the player instead).
+// kEchoFrames: the MPC routes a note sent back within a block or two; 60 ms holds that with room to spare. (Until
+// 1.1's review it was 250 ms on kind and note only, which dropped a repeated key of the player's whenever the Lead
+// sent that note: every second press on Keys Lead, 4-7 % of pad presses.)
+// CC 123 is never taken for an echo: what it does here (releaseHeld) is idempotent, and the host's own all-notes-off
+// must never be lost.
+// What is left: a note-on of the player's on the channel, note and velocity a layer sent within kEchoFrames.
 constexpr int kEchoSlots = 256;
-constexpr uint32_t kEchoFrames = 11025;   // 250 ms of audio
-enum EchoKind : uint8_t { kEchoNone, kEchoOn, kEchoOff, kEchoCc123 };
+constexpr uint32_t kEchoFrames = 2646;   // 60 ms at 44.1 kHz (55 ms at 48 kHz)
+enum EchoKind : uint8_t { kEchoNone, kEchoOn, kEchoOff };
 
 struct State
 {
@@ -81,12 +87,12 @@ struct State
     uint8_t on[kLayers][128] = {};   // each note's note-ons sent and not yet let go
     uint16_t held[kLayers] = {};     // ... their sum, a layer
     uint32_t frames = 0;             // the audio's clock (tick())
-    struct Echo { uint32_t at; uint8_t kind, channel, note; } echo[kEchoSlots] = {};
+    struct Echo { uint32_t at; uint8_t kind, channel, note, velocity; } echo[kEchoSlots] = {};
     uint32_t echoNext = 0;
     uint32_t echoLast = 0;           // when the last one was remembered
     bool echoAny = false;
-    uint8_t echoOns[128] = {};       // note-ons dropped as echoes whose note-off has not come in yet, a note
-    uint16_t echoOnsHeld = 0;        // ... their sum
+    uint8_t echoOns[kLayers][128] = {};   // note-ons dropped as echoes whose note-off has not come in yet, a note
+    uint16_t echoOnsHeld = 0;             // ... their sum
 
     // shared
     Ring<1024> ring;
@@ -106,13 +112,14 @@ inline void requestAllOff() { state().allOff.fetch_add(1, std::memory_order_rele
 
 namespace detail {
 
-inline void remember(State& s, uint8_t kind, uint32_t channel, uint32_t note)
+inline void remember(State& s, uint8_t kind, uint32_t channel, uint32_t note, uint32_t velocity)
 {
     State::Echo& e = s.echo[s.echoNext++ % kEchoSlots];
     e.at = s.frames;
     e.kind = kind;
     e.channel = (uint8_t)channel;
     e.note = (uint8_t)note;
+    e.velocity = (uint8_t)velocity;
     s.echoLast = s.frames;
     s.echoAny = true;
 }
@@ -126,7 +133,17 @@ inline void send(State& s, uint32_t st, uint32_t d1, uint32_t d2)
         return;
     }
     const uint32_t type = st & 0xF0u;
-    remember(s, type == 0x90u ? kEchoOn : type == 0x80u ? kEchoOff : kEchoCc123, st & 15u, d1);
+    if (type == 0x90u || type == 0x80u) remember(s, type == 0x90u ? kEchoOn : kEchoOff, st & 15u, d1, d2);
+}
+
+// The dropped note-ons waiting for their note-offs forgotten (a power-on, the owner's removal: a note-off that
+// comes in now is the player's). What was sent stays remembered: its echoes may still be on their way, and they are
+// forgotten kEchoFrames after it was sent anyway.
+inline void forgetEchoOns(State& s)
+{
+    for (auto& ch : s.echoOns)
+        for (uint8_t& n : ch) n = 0;
+    s.echoOnsHeld = 0;
 }
 
 } // namespace detail
@@ -163,6 +180,14 @@ inline void flushAll()
     for (int l = 0; l < kLayers; ++l) flush(l);
 }
 
+// A power-on of the engine (a project load): every layer's notes let go (flushAll), and the feedback guard's
+// dropped note-ons forgotten.
+inline void powerOn()
+{
+    flushAll();
+    detail::forgetEchoOns(state());
+}
+
 // A layer's out. Back to Sound: its notes are let go first (the engine's own note-offs come later, and are for a
 // layer that no longer sends).
 inline void setMode(int layer, int mode)
@@ -188,6 +213,7 @@ inline void ownerGone()
         s.held[l] = 0;
         for (uint8_t& n : s.on[l]) n = 0;
     }
+    detail::forgetEchoOns(s);
     s.active.store(false, std::memory_order_release);
     requestAllOff();
 }
@@ -231,30 +257,24 @@ inline bool isEcho(uint32_t st, uint32_t d1, uint32_t d2)
     State& s = state();
     if (!s.echoAny && s.echoOnsHeld == 0) return false;
     const uint32_t type = st & 0xF0u, ch = st & 15u;
-    const uint8_t kind = type == 0x90u && d2 != 0 ? kEchoOn
-                       : type == 0x80u || type == 0x90u ? kEchoOff
-                       : type == 0xB0u && d1 == 123 ? kEchoCc123 : kEchoNone;
-    if (kind == kEchoNone || d1 > 127u) return false;
+    if ((type != 0x90u && type != 0x80u) || ch >= (uint32_t)kLayers || d1 > 127u) return false;   // (never sent)
+    const uint8_t kind = type == 0x90u && d2 != 0 ? kEchoOn : kEchoOff;
     if (kind == kEchoOff)
     {   // (only the note-off of a dropped note-on can be an echo; it uses that note-on up, echo or not)
-        if (s.echoOns[d1] == 0) return false;
-        --s.echoOns[d1], --s.echoOnsHeld;
+        if (s.echoOns[ch][d1] == 0) return false;
+        --s.echoOns[ch][d1], --s.echoOnsHeld;
     }
     if (!s.echoAny) return false;
-    int found = -1;
     for (int k = 0; k < kEchoSlots; ++k)   // the oldest first
     {
-        const int i = (int)((s.echoNext + (uint32_t)k) % kEchoSlots);
-        const State::Echo& e = s.echo[i];
-        if (e.kind != kind || s.frames - e.at > kEchoFrames) continue;
-        if (kind != kEchoCc123 && e.note != d1) continue;
-        if (e.channel == ch) { found = i; break; }
-        if (found < 0) found = i;
+        State::Echo& e = s.echo[(s.echoNext + (uint32_t)k) % kEchoSlots];
+        if (e.kind != kind || e.channel != ch || e.note != d1 || s.frames - e.at > kEchoFrames) continue;
+        if (kind == kEchoOn && e.velocity != d2) continue;
+        e.kind = kEchoNone;
+        if (kind == kEchoOn && s.echoOns[ch][d1] < 255) ++s.echoOns[ch][d1], ++s.echoOnsHeld;
+        return true;
     }
-    if (found < 0) return false;
-    s.echo[found].kind = kEchoNone;
-    if (kind == kEchoOn && s.echoOns[d1] < 255) ++s.echoOns[d1], ++s.echoOnsHeld;
-    return true;
+    return false;
 }
 
 // ---- the port's thread ----
@@ -276,8 +296,7 @@ inline void resetForTest()
         for (uint8_t& n : s.on[l]) n = 0;
     }
     for (State::Echo& x : s.echo) x = State::Echo{};
-    for (uint8_t& n : s.echoOns) n = 0;
-    s.echoOnsHeld = 0;
+    detail::forgetEchoOns(s);
     s.frames = s.echoNext = s.echoLast = 0;
     s.echoAny = false;
     s.allOff.store(0);
