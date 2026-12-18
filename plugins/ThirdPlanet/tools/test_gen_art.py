@@ -200,14 +200,21 @@ class GenArtTest(unittest.TestCase):
         self.assertTrue(all(not any(r[3::4]) for r in self.frame_rows("cursor.png", 0)))
         self.assertTrue(any(any(r[3::4]) for r in self.frame_rows("cursor.png", 1)))
 
-    def test_signal_frames(self):
-        """The MIDI signal: every frame draws something, no two frames are the same, and it is small decoded."""
+    def test_signal_still(self):
+        """The MIDI signal is one still picture (an animated strip does not run on MPC OS 3.11): the source dot and
+        each of its three arcs are drawn, opaque on the horizontal, and the corners are clear."""
         w, h, frames = layout.ASSETS["signal.png"]
-        seen = [b"".join(self.frame_rows("signal.png", f)) for f in range(frames)]
-        for f, rows in enumerate(seen):
-            self.assertTrue(any(rows[3::4]), f)
-        self.assertEqual(len(set(seen)), frames)
-        self.assertLess(w * h * 4 * frames, 100 * 1000)
+        self.assertEqual(frames, 1)
+        rows = self.frame_rows("signal.png", 0)
+        sx, _ = layout.SIGNAL_SOURCE
+        self.assertEqual(pixel(rows, sx, h // 2), layout.SIGNAL)
+        for r in layout.SIGNAL_RADII:
+            self.assertLess(sx + r, w)
+            self.assertEqual(pixel(rows, sx + r, h // 2), layout.SIGNAL, r)
+            a = math.radians(layout.SIGNAL_HALF_ANGLE - 10)
+            self.assertGreater(pixel(rows, sx + r * math.cos(a), h / 2 - r * math.sin(a))[3], 128, r)
+        for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+            self.assertEqual(pixel(rows, x, y)[3], 0, (x, y))
 
     def test_total_size(self):
         total = sum(os.path.getsize(os.path.join(self.out, n)) for n in layout.ASSETS)

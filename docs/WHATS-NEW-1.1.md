@@ -50,12 +50,12 @@ bigger square pads, spread across the whole width, with bigger numbers under the
 Solo, Nudge and Shake buttons are taller, and a muted or soloed layer lights its whole button. Small captions all
 over the plugin are larger: the line at the top of every page, the names under the buttons, the steps' numbers, a
 layer's OUT word. And on the LAYERS page, while the piece plays, a layer that sends its notes out over MIDI shows a
-small signal next to its name: waves that keep going out to the right.
+small signal next to its name: a dot with three waves going out to the right.
 
 **Why.** MPC OS 3.11 and the new plugin kit check every screen against the MPC's own rules: text you can read at
 arm's length, buttons big enough for a finger. Third Planet's steps had become squashed in the update, and some
 text was too small to read on the device; now it all meets those rules. The signal answers a question the new
-MIDI out raises: which layers are playing other instruments right now? It moves only when something is really
+MIDI out raises: which layers are playing other instruments right now? It shows only when something is really
 going out, so it never just decorates.
 
 **How.** Nothing to set: the pages look this way after the update. To see the signal, set a layer's out to MIDI or

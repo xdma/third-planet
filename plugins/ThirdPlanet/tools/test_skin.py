@@ -205,8 +205,9 @@ class SkinTest(unittest.TestCase):
         self.assertEqual(by["log 1"]["componentData"]["data"]["textStyle"]["colour"], L.argb(L.CREAM))
 
     def test_midi_signal(self):
-        """LAYERS: each note layer's signal is an animated strip shown only while its out is MIDI or Both and Play is
-        on, right of its title and clear of the next column; no other page has it."""
+        """LAYERS: each note layer's signal is a still Regular picture (an animated strip does not run on MPC OS 3.11)
+        shown only while its out is MIDI or Both and Play is on, right of its title and clear of the next column; no
+        other page has it."""
         layers = self.tabs["LAYERS"]["componentDefinition"]["componentsData"]
         sig = [c for c in layers if c["componentData"]["name"].startswith("signal ")]
         if not gen_skin.MIDI_SIGNAL:
@@ -218,7 +219,10 @@ class SkinTest(unittest.TestCase):
             layer, _, choice = c["componentData"]["name"][len("signal "):].rpartition(" ")
             out = "Parameter %d" % self.controls["%s out" % layer]
             data = c["componentData"]["data"]
-            self.assertEqual((data["imageType"], data["animated"], data["handleName"]), ("FilmStrip", True, out))
+            self.assertEqual(data["imageType"], "Regular")
+            for key in ("animated", "numFrames", "handleName"):
+                self.assertNotIn(key, data)
+            self.assertEqual(c["handle remapping"]["map"], [{"key": "Data", "value": out}])
             k = ("Sound", "MIDI", "Both").index(choice)
             self.assertIn(k, (1, 2))
             self.assertEqual(c["bounds"]["additionalInvalidatingHandles"],
@@ -227,6 +231,8 @@ class SkinTest(unittest.TestCase):
             x = rect(c)[0]
             self.assertGreater(x, gen_skin.LAYER_X0 + col * gen_skin.LAYER_DX)
             self.assertLessEqual(x + rect(c)[2], gen_skin.LAYER_X0 + (col + 1) * gen_skin.LAYER_DX - 40)
+            self.assertGreater(rect(c)[1], L.STATUS_RULE_Y)                          # below the status line's rule
+            self.assertLessEqual(rect(c)[1] + rect(c)[3], gen_skin.LAYER_Y0)          # above the first button
         for name, t in self.tabs.items():
             if name != "LAYERS":
                 self.assertNotIn("signal.png", json.dumps(t), name)

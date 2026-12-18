@@ -309,26 +309,19 @@ def cursor(c, f):
 
 
 def signal(c, f):
-    """Frame f of the MIDI signal loop: SIGNAL_FRONTS arcs centred on the middle of the left edge, each a front's
-    spacing further out per loop (so frame 0 follows the last one seamlessly), fading in at the source and out at
-    the right edge."""
-    frames = L.ASSETS["signal.png"][2]
-    cx, cy = 0.0, c.h / 2
-    spacing = c.w / float(L.SIGNAL_FRONTS)
-    radii = [spacing * (k + f / float(frames)) for k in range(L.SIGNAL_FRONTS)]
+    """The MIDI signal, a still icon: a dot at the middle of the left edge and SIGNAL_RADII arcs around it, opening to
+    the right, with soft ends."""
+    sx, r0 = L.SIGNAL_SOURCE
+    cy = c.h / 2
     half = math.radians(L.SIGNAL_HALF_ANGLE)
     width = 2.4
 
     def cov(x, y):
-        d = math.hypot(x - cx, y - cy)
-        ang = abs(math.atan2(y - cy, x - cx))
-        edge = _clamp((half - ang) / math.radians(8.0))
-        best = 0.0
-        for r in radii:
-            fade = _clamp(r / 10.0) * _clamp((c.w - r) / (0.45 * c.w))
-            best = max(best, _clamp(width / 2 + 0.5 - abs(d - r)) * fade)
-        return best * edge
+        d = math.hypot(x - sx, y - cy)
+        edge = _clamp((half - abs(math.atan2(y - cy, x - sx))) / math.radians(8.0))
+        return max(_clamp(width / 2 + 0.5 - abs(d - r)) for r in L.SIGNAL_RADII) * edge
     c.cover(0, 0, c.w, c.h, cov, L.SIGNAL)
+    c.dot(sx, cy, r0, L.SIGNAL)
 
 
 # ---- Backgrounds ----
