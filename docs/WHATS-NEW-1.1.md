@@ -45,7 +45,22 @@ themselves.
 
 ## A clearer screen
 
-*In progress.*
+**What.** The touch screen is easier to read and to hit. On the PATTERN page the sixteen steps and accents are
+bigger square pads, spread across the whole width, with bigger numbers under them. On the LAYERS page the Mute,
+Solo, Nudge and Shake buttons are taller, and a muted or soloed layer lights its whole button. Small captions all
+over the plugin are larger: the line at the top of every page, the names under the buttons, the steps' numbers, a
+layer's OUT word. And on the LAYERS page, while the piece plays, a layer that sends its notes out over MIDI shows a
+small signal next to its name: waves that keep going out to the right.
+
+**Why.** MPC OS 3.11 and the new plugin kit check every screen against the MPC's own rules: text you can read at
+arm's length, buttons big enough for a finger. Third Planet's steps had become squashed in the update, and some
+text was too small to read on the device; now it all meets those rules. The signal answers a question the new
+MIDI out raises: which layers are playing other instruments right now? It moves only when something is really
+going out, so it never just decorates.
+
+**How.** Nothing to set: the pages look this way after the update. To see the signal, set a layer's out to MIDI or
+Both (PLAY page, or the layer's own page) and let the piece play: the signal shows beside that layer's name on
+LAYERS, and goes away when you stop or set the out back to Sound.
 
 ## Under the hood
 
