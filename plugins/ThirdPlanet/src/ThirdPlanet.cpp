@@ -1388,9 +1388,9 @@ private:
     }
 
     // What the app changed by itself (a piece, Evolve, a shake, the engine's macros) back to the MPC.
-    // The walk goes over walk_, the controls of 1.0 in their order (Link and the layers' outs, added since and never
-    // mirrored, are not in it), so which change goes out in which block is as it was before they were inserted
-    // (tests/link_null.sh compares the notifications block for block).
+    // The walk goes over walk_, the controls of 1.0 in their order (Link, inserted after Sync, and the layers' outs and
+    // Export chords, appended, are added since and never mirrored, so they are not in it): which change goes out in
+    // which block is as it was before them (tests/link_null.sh compares the notifications block for block).
     void mirror(int budget)
     {
         using namespace tp;

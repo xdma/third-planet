@@ -6,14 +6,13 @@
 // notifications). It uses only base-era API: VSTPluginMain, processReplacing, dispatcher, setParameter,
 // getParameter, tp::kParams (indices found by id) and the host callback.
 //
-// The parameters added since the base are inserted, not appended (Link after Sync; Drone out, Seq out, Lead out and
-// Seq 2 out after Pad base), so the harness works in the base's index space: the base's parameter i is the build's
-// i plus the number of added parameters at or before it. They are looked up by id (kAdded: "link", absent with
-// TP_LINK=0, and the four outs; all absent in the base); the harness never writes them, so they stay at their
-// defaults (Off, Sound). Since 1.1's Export chords, two more are appended, not inserted: the control
-// "export_chords", last of the controls (an added control like the others), and the display parameter "d_export",
-// last of all (past the base's count; found by its name, kAddedDisplays, through effGetParamName). Neither is
-// written; nothing is exported.
+// Link is inserted after Sync (TP_LINK=1 only), so the harness works in the base's index space: the base's parameter
+// i is the build's i plus the number of added parameters at or before it. The parameters 1.1 added are appended
+// after the base's last control (Accent 16), so no control of 1.0 moves: Drone out, Seq out, Lead out, Seq 2 out
+// and Export chords, then the display parameter "d_export", last of all (past the base's count; found by its name,
+// kAddedDisplays, through effGetParamName). The controls are looked up by id (kAdded: "link", absent with
+// TP_LINK=0, the four outs and "export_chords"; all absent in the base); the harness never writes them, so they
+// stay at their defaults (Off, Sound, Off). Nothing is exported.
 //
 // The script, about 90 s at 44100 Hz at random block sizes 1..512 (fixed-seed LCG):
 //   - pads on channels 1 and 16, notes on all 16 channels (stacks of 3-4 on channel 16, notes on channel 15);

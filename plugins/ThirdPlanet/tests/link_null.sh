@@ -6,8 +6,8 @@
 # tests/link_null.cpp (this tree's file, unchanged) plays one deterministic 90 s script into the plugin through its
 # VST entry and records the audio, the saved project, the host notifications and the final parameter values, over
 # the base's parameters. The parameters added since are left out by their ids, exactly these: "link" (inserted
-# after Sync, TP_LINK=1 only) and "drone_out", "seq_out", "lead_out", "seq2_out" (inserted after Pad base, in every
-# build). The script never writes them. It is built three ways:
+# after Sync, TP_LINK=1 only) and "drone_out", "seq_out", "lead_out", "seq2_out" (appended after the base's last
+# control, Accent 16, in every build). The script never writes them. It is built three ways:
 #   (a) the link baseline at d31f2a8 (git archive): tp-screen, the Sync start on the bar line (T-1745) and Sync
 #       across a loop jump (T-1757);
 #   (b) this tree with TP_LINK=0 (compiled out);
@@ -23,18 +23,22 @@
 #   - no build notifies the host about a parameter outside the base's (with Link Off and the outs on Sound, Link
 #     and the outs stay silent);
 #   - the real plugin built three ways (SDK build.py, native): params.json (b) = (a) plus exactly the four outs
-#     (choices Sound, MIDI, Both; default Sound), right after "Pad base", and (c) = (b) plus exactly the parameter
-#     "Link", right after "Sync"; every other parameter identical (its index higher by the ones added before it);
+#     (choices Sound, MIDI, Both; default Sound), right after the base's last control (Accent 16), so no control of
+#     the base moves (Third Planet 1.0 is public: the MPC keeps automation and Q-Link assignments by index), and
+#     (c) = (b) plus exactly the parameter "Link", right after "Sync"; every other parameter identical (its index
+#     higher by the ones added before it);
 #   - gen_skin.py run on (b)'s params.json, in a copy of the project, writes the skins/ it writes on the base's
 #     params.json plus the outs' controls and nothing else (see below), and the committed skins/ is that skin.
 #
 # Since 1.1 (MIDI out per layer), what changed in this proof and why:
 #   - the saved project is compared without the four outs' entries (by id, as "link" always was): the base cannot
 #     have them. Everything else in it, the FM-1's project blob included (where the engine's own MIDI switch,
-#     P_MIDI, is saved: it must stay off), is compared byte for byte as before;
+#     P_MIDI, is saved: on, the FM-1's default, as in the base; with every layer on Sound the plugin leaves it as
+#     it is), is compared byte for byte as before;
 #   - params.json (b) can no longer equal (a): it is (a) plus the four outs, checked parameter by parameter;
-#   - the skin on (b) can no longer equal the skin on the base's parameters byte for byte: the parameters after
-#     Pad base moved up by four, and the outs have controls. The check is now: the same image files; and TUI.json
+#   - the skin on (b) can no longer equal the skin on the base's parameters byte for byte: the outs have controls
+#     (and, until they were appended at the review of 1.1, the parameters after Pad base moved up by four). The
+#     check is now: the same image files; and TUI.json
 #     and Q-Links.json equal once (b)'s parameter numbers are put back into the base's and everything bound to an
 #     out is taken away (the outs' controls on PLAY, DRONE, LEAD and SEQ 2, their words and MIDI signals on LAYERS,
 #     their menu texts, their Q-Links); the widget definitions are compared as a set (the generator lists them in
@@ -351,12 +355,16 @@ def without(x, k):
     """x without its parameter k, the later ones' indices one lower."""
     return dict(x, params=[dict(p, index=p["index"] - 1) if i > k and isinstance(p.get("index"), int) else p
                            for i, p in enumerate(x["params"]) if i != k])
-# (b) = (a) + the four outs, right after Pad base
+# (b) = (a) + the four outs, appended after the base's last control (so no control of the base moves), right before
+# Export chords
 OUTS = ["Drone out", "Seq out", "Lead out", "Seq 2 out"]
 names = [p.get("name") for p in b["params"]]
-k = names.index("Pad base") + 1 if "Pad base" in names else -1
-if k < 1 or names[k:k + 4] != OUTS or any(names.count(n) != 1 for n in OUTS):
-    print("FAIL: params.json (b): the four outs are not exactly once each, in order, right after Pad base: %r" % names[max(k, 0):k + 5]); ok = False
+an = [p.get("name") for p in a["params"]]
+k = an.index("Pad") if "Pad" in an else -1   # (the base's controls: all before its first display parameter, Pad)
+if k < 1 or an[k - 1] != "Accent 16" or names[:k] != an[:k] or names[k:k + 4] != OUTS or \
+        names[k + 4:k + 5] != ["Export chords"] or any(names.count(n) != 1 for n in OUTS):
+    print("FAIL: params.json (b): the four outs are not exactly once each, in order, after the base's controls (to "
+          "Accent 16, unmoved) and right before Export chords: %r" % names[max(k - 1, 0):k + 5]); ok = False
 else:
     want = {"label": "", "display": "Sound", "default": 0.0, "automatable": True, "kind": "choice", "choices": ["Sound", "MIDI", "Both"]}
     for j, n in enumerate(OUTS):
@@ -391,7 +399,7 @@ else:
     rest = dict(rest, version=a.get("version"))
     d = diff(a, rest, "(b)")
     if d: print("FAIL: params.json (b) without the outs and Export chords vs (a): " + d); ok = False
-    elif ok: print("params.json (b) = (a) + %s at %d..%d (after Pad base), + Export chords (last control) and Export status "
+    elif ok: print("params.json (b) = (a) + %s at %d..%d (after Accent 16), + Export chords (last control) and Export status "
                    "(last): %d + 6 parameters" % (", ".join(OUTS), k, k + 3, len(a["params"])))
 a = b   # (c) against (b): Link is all that TP_LINK=1 adds
 names = [p.get("name") for p in c["params"]]

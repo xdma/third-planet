@@ -9,6 +9,8 @@
 //
 // Order: the first 16 are the default Q-Links (the Nachtfahrt and Perform knobs, the key, the levels),
 // then each FM-1 page in panel order. Parameter 0 is Volume (the host nudges parameter 0 on every load).
+// What 1.1 added comes after the last control of 1.0 (Accent 16), so every 1.0 control keeps its index: Third
+// Planet 1.0 is public, and the MPC keeps a project's automation and Q-Link assignments by index.
 #pragma once
 
 #include "app_api.h"
@@ -84,10 +86,6 @@ constexpr ParamDef kParams[] = {
 #endif
     {"keymode", "Keys", Kind::KeyMode, 0},
     {"pad_base", "Pad base", Kind::PadBase, 0},
-    {"drone_out", "Drone out", Kind::LayerOut, 0},
-    {"seq_out", "Seq out", Kind::LayerOut, 1},
-    {"lead_out", "Lead out", Kind::LayerOut, 2},
-    {"seq2_out", "Seq 2 out", Kind::LayerOut, 3},
     {"lvl_atmos", "Atmosphere", Kind::Knob, P_CRACKLE},
     {"tune", nullptr, Kind::Knob, P_TUNE},
     // Drone (ENV)
@@ -234,7 +232,12 @@ constexpr ParamDef kParams[] = {
     {"accent11", "Accent 11", Kind::Accent, 10}, {"accent12", "Accent 12", Kind::Accent, 11},
     {"accent13", "Accent 13", Kind::Accent, 12}, {"accent14", "Accent 14", Kind::Accent, 13},
     {"accent15", "Accent 15", Kind::Accent, 14}, {"accent16", "Accent 16", Kind::Accent, 15},
-    // 1.1, appended so that no control before it moves: CHORDS' Export chords
+    // 1.1, appended after the last control of 1.0 so that none of 1.0's moves (the MPC keeps automation and Q-Link
+    // assignments by index): the layers' outs, then CHORDS' Export chords
+    {"drone_out", "Drone out", Kind::LayerOut, 0},
+    {"seq_out", "Seq out", Kind::LayerOut, 1},
+    {"lead_out", "Lead out", Kind::LayerOut, 2},
+    {"seq2_out", "Seq 2 out", Kind::LayerOut, 3},
     {"export_chords", "Export chords", Kind::Action, kActExport},
 };
 
