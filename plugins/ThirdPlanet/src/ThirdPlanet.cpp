@@ -16,6 +16,9 @@
 //                                     Next chord, New chords, Shake all, Reset, the nudges and shakes as
 //                                     one-shots (src/params.h)
 //   Sync                              the MPC's tempo and transport, sent to the FM-1 as MIDI clock
+//   Drone out .. Seq 2 out            where a note layer sounds: Sound, MIDI (its notes to the sequencer port
+//                                     "Third Planet Out", channels 1..4, its own voice silent) or Both
+//                                     (src/midi_out.h, src/midi_port.h)
 //   Link                              Harmony Link (TP_LINK, src/tp_features.h): on, the audio thread captures the
 //                                     plan and the hand's events into linkRing_ (src/link_capture.h), and the
 //                                     link's own thread sends them to the computer (src/link_worker.h)
@@ -42,6 +45,8 @@
 
 #include "app_api.h"
 #include "engine.h"
+#include "midi_out.h"
+#include "midi_port.h"
 #include "params.h"
 #include "sky.h"
 #if TP_LINK
@@ -156,6 +161,8 @@ constexpr int kFixFrames = 4410;   // a status value the MPC wrote over is corre
 constexpr uint32_t kSwitchSettle = 2;   // chunks a switch keeps the MPC's value after a write (Hold, Play: a block late)
 
 const char* const kKeyModes[] = {"Pads", "Lead"};
+const char* const kLayerOuts[] = {"Sound", "MIDI", "Both"};   // (tp::midiout::Mode)
+constexpr float kOutGainStep = 1.0f / 16.0f;   // a layer's voice fades out and in over 16 chunks (93 ms)
 const char* const kOffOn[] = {"Off", "On"};
 const char* const kNoteName[] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
 
@@ -178,6 +185,7 @@ void label(const tp::ParamDef& d, int v, char* buf, size_t n)
         case tp::Kind::Link: std::snprintf(buf, n, "%s", kOffOn[v ? 1 : 0]); return;
         case tp::Kind::KeyMode: std::snprintf(buf, n, "%s", kKeyModes[v ? 1 : 0]); return;
         case tp::Kind::PadBase: std::snprintf(buf, n, "%d", v); return;
+        case tp::Kind::LayerOut: std::snprintf(buf, n, "%s", kLayerOuts[v == 1 || v == 2 ? v : 0]); return;
         case tp::Kind::Switch:
         case tp::Kind::Action:
         case tp::Kind::Step:
@@ -233,6 +241,7 @@ int rangeHi(const tp::ParamDef& d)
         case tp::Kind::Link: return 1;
         case tp::Kind::KeyMode: return 1;
         case tp::Kind::PadBase: return 128 - kPadSpan;
+        case tp::Kind::LayerOut: return 2;
         case tp::Kind::ChordRoot: return 11;
         case tp::Kind::Switch:
         case tp::Kind::Action:
@@ -406,6 +415,8 @@ public:
             if (tp::kParams[i].kind == tp::Kind::Link) idxLink_ = i;
             if (tp::kParams[i].kind == tp::Kind::KeyMode) idxKeyMode_ = i;
             if (tp::kParams[i].kind == tp::Kind::PadBase) idxPadBase_ = i;
+            if (tp::kParams[i].kind == tp::Kind::LayerOut) idxOut_[tp::kParams[i].code] = i;
+            if (tp::kParams[i].kind != tp::Kind::Link && tp::kParams[i].kind != tp::Kind::LayerOut) walk_[numWalk_++] = i;
             appVal_[i].store(INT_MIN, std::memory_order_relaxed);
             dirty_[i].store(false, std::memory_order_relaxed);
         }
@@ -423,6 +434,7 @@ public:
             for (std::atomic<uint32_t>& w : line) w.store(0, std::memory_order_relaxed);
         forgetHeld();
         displayReset_.store(true, std::memory_order_relaxed);
+        tp::midiout::acquire();   // the MIDI out port and its thread: with the process's first instance
 #if TP_LINK
         // Harmony Link's thread, made here and joined in the destructor, never from the audio thread (applyParams()
         // and even prepare() can run there). It idles until the audio thread says Link is on (linkWant()).
@@ -436,6 +448,10 @@ public:
 #if TP_LINK
         linkWorker_.stop();   // (BYE, if the link was on)
 #endif
+        // The engine goes with its owner: the notes its layers sent to the port are let go (by the port's thread:
+        // this is not the audio thread). The last instance's release() ends the port, which lets go of them too.
+        if (lease_.owns(this)) tp::midiout::ownerGone();
+        tp::midiout::release();
         lease_.release(this);
     }
 
@@ -574,6 +590,8 @@ public:
         if (booting) boot();
 
         applyParams();
+        layerOuts(booting);
+        tp::midiout::tick(ctx.numFrames);
         if (booting)
         {   // (the switches a load brought back were set through the hand's setters: not the hand's, not logged)
             tp::app::Event drop[tp::app::kNumEvents];
@@ -625,6 +643,7 @@ private:
     // The FM-1 from power-on, with this instance's project (or the recipes).
     void boot()
     {
+        tp::midiout::flushAll();   // (a power-on forgets the notes the engine had sent: let go here)
         tp::app::storeWrite(ownLen_ > 0 ? ownBlob_ : nullptr, ownLen_ > 0 ? ownLen_ : -1);
         tp::app::boot();
         pos_ = tp::kChunk;
@@ -651,8 +670,8 @@ private:
             settle_[i] = 0;
             const tp::ParamDef& d = tp::kParams[i];
             if (d.kind == tp::Kind::Master || d.kind == tp::Kind::Sync || d.kind == tp::Kind::Link ||
-                d.kind == tp::Kind::KeyMode || d.kind == tp::Kind::PadBase)
-                continue;   // (Volume, Sync, Link, Keys, Pad base: the plugin's own, kept as they are)
+                d.kind == tp::Kind::KeyMode || d.kind == tp::Kind::PadBase || d.kind == tp::Kind::LayerOut)
+                continue;   // (Volume, Sync, Link, Keys, Pad base, the layers' outs: the plugin's own, kept as they are)
             // (the steps, accents and the root are the app's, saved in its project; the one-shots go back to Off and
             // never fire from a load: mirror() sends every one of them from the app. The switches are the FM-1's
             // state it never saves, so they come back from the MPC with the macros)
@@ -697,6 +716,7 @@ private:
                 case Kind::Link: break;   // (read once a block in watch(): the link's thread is never started from here)
                 case Kind::KeyMode:
                 case Kind::PadBase: releaseHeld(); break;   // (read where used; a pad held now meant something else)
+                case Kind::LayerOut: break;   // (read once a block: layerOuts())
                 case Kind::Switch:
 #if TP_LINK
                     if (d.code == kSwHold) linkHold_ = kLinkHoldNone;   // (the hand's hold now, whoever set it before)
@@ -763,6 +783,26 @@ private:
         settle_[i] = chunks_ + kSwitchSettle;
     }
 
+    // The layers' outs, once a block before anything plays (src/midi_out.h). Each layer's mode goes to the filter of
+    // the engine's MIDI out (a layer back on Sound has its notes let go there); a layer on MIDI has its own voice
+    // faded out (render()). The engine sends its notes only while its own MIDI switch is on (the FM-1's Setup page,
+    // P_MIDI: on from the factory and saved in the project; no control of Third Planet's turns it off): it is made
+    // sure of while any layer's out is MIDI or Both, and otherwise left as the project has it, as in 1.0. `snap`:
+    // after a power-on, the voices at their level at once (no fade through a project's first notes).
+    void layerOuts(bool snap)
+    {
+        bool any = false;
+        for (int l = 0; l < tp::midiout::kLayers; ++l)
+        {
+            const int m = getInt(idxOut_[l]);
+            tp::midiout::setMode(l, m);
+            any = any || m != tp::midiout::kSound;
+            outTarget_[l] = m == tp::midiout::kMidi ? 0.0f : 1.0f;
+            if (snap) outGain_[l] = outTarget_[l];
+        }
+        if (any) tp::app::setMidiOut(true);
+    }
+
     // MIDI notes: the pads' banks (Keys: Pads), or the FM-1's MIDI in. What a note does is fixed when it goes down
     // (padAct_), so its release ends that, whatever Keys or Pad base say by then.
     enum : int8_t { kNoAct = -2, kLeadMidi = -1 };   // padAct_: nothing held, the Lead by MIDI, else a bank's pad
@@ -773,6 +813,8 @@ private:
         for (int i = 0; i < ctx.numMidiEvents; ++i)
         {
             const mpc::MidiEvent& e = ctx.midi[i];
+            // (a layer's notes sent to "Third Planet Out" come back when this track listens to All Ports: not played)
+            if (tp::midiout::isEcho(e.data[0], e.data[1], e.data[2])) continue;
             if (e.isAllNotesOff()) { releaseHeld(); continue; }
             if (!e.isNoteOn() && !e.isNoteOff()) continue;
             const int n = e.note() & 127;
@@ -905,6 +947,13 @@ private:
         {
             if (pos_ >= tp::kChunk)
             {
+                for (int l = 0; l < tp::midiout::kLayers; ++l)   // (on Sound and Both: 1.0f, exactly as upstream)
+                {
+                    const float d = outTarget_[l] - outGain_[l];
+                    outGain_[l] = d > kOutGainStep ? outGain_[l] + kOutGainStep
+                                : d < -kOutGainStep ? outGain_[l] - kOutGainStep : outTarget_[l];
+                    tp_layer_gain[l] = outGain_[l];
+                }
                 while (!tp::app::stepMs(buf_)) {}
                 pos_ = 0;
                 ++chunks_;
@@ -1296,13 +1345,17 @@ private:
     }
 
     // What the app changed by itself (a piece, Evolve, a shake, the engine's macros) back to the MPC.
+    // The walk goes over walk_, the controls of 1.0 in their order (Link and the layers' outs, added since and never
+    // mirrored, are not in it), so which change goes out in which block is as it was before they were inserted
+    // (tests/link_null.sh compares the notifications block for block).
     void mirror(int budget)
     {
         using namespace tp;
         int sent = 0;
-        for (int k = 0; k < kNumControls && sent < budget; ++k)
+        for (int k = 0; k < numWalk_ && sent < budget; ++k)
         {
-            const int i = (mirrorFrom_ + k) % kNumControls;
+            const int w = (mirrorFrom_ + k) % numWalk_;
+            const int i = walk_[w];
             const ParamDef& d = kParams[i];
             int v;
             switch (d.kind)
@@ -1325,7 +1378,7 @@ private:
             setNormalised(i, param(i).toNormalised((float)(isChoice(i) ? v - lo_[i] : v)));
             notifyHostParameterChanged(i);
             ++sent;
-            mirrorFrom_ = (i + 1) % kNumControls;
+            mirrorFrom_ = (w + 1) % numWalk_;
         }
     }
 
@@ -1350,7 +1403,9 @@ private:
     std::atomic<int> appVal_[tp::kNumControls];
     std::atomic<int> wanted_[tp::kNumControls];
     std::atomic<bool> dirty_[tp::kNumControls];
-    int mirrorFrom_ = 0;
+    int mirrorFrom_ = 0;                       // where mirror()'s walk goes on: an index into walk_
+    int walk_[tp::kNumControls] = {};          // the controls mirror() walks, in order
+    int numWalk_ = 0;
     uint32_t settle_[tp::kNumControls] = {};   // (a switch keeps the MPC's value till this chunk)
     int lastPad_ = 0;     // (the status line's Pad: kPad*)
     std::atomic<int> displaySent_[kNumDisplay];   // each display value as last sent (INT_MIN: never, or to send again)
@@ -1371,6 +1426,9 @@ private:
     std::atomic<uint32_t> logSeq_{0};
     std::atomic<uint32_t> logText_[kLogSlots][kLogWords];
     int idxSync_ = 0, idxKeyMode_ = 0, idxPadBase_ = 0;
+    int idxOut_[tp::midiout::kLayers] = {};          // the layers' out parameters
+    float outGain_[tp::midiout::kLayers] = {1.0f, 1.0f, 1.0f, 1.0f};     // each layer's own voice now (tp_layer_gain) ...
+    float outTarget_[tp::midiout::kLayers] = {1.0f, 1.0f, 1.0f, 1.0f};   // ... and where it goes: 0 on MIDI, else 1
     int idxLink_ = -1;   // (-1: Link compiled out, TP_LINK=0)
 #if TP_LINK
     tp::link::PlanState linkLast_{};   // Harmony Link: the plan last pushed (audio thread)

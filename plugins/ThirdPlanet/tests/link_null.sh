@@ -1,26 +1,46 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
-# Harmony Link's default-path proof: with Link Off (the default), Third Planet is the link baseline exactly.
+# The default-path proof: with Link Off and every layer's out on Sound (the defaults), Third Planet is the link
+# baseline exactly. (First written for Harmony Link; re-baselined for 1.1's MIDI out per layer, see "Since 1.1".)
 #
 # tests/link_null.cpp (this tree's file, unchanged) plays one deterministic 90 s script into the plugin through its
 # VST entry and records the audio, the saved project, the host notifications and the final parameter values, over
-# the base's parameters (Link, inserted after Sync, is left out by its id). It is built three ways:
+# the base's parameters. The parameters added since are left out by their ids, exactly these: "link" (inserted
+# after Sync, TP_LINK=1 only) and "drone_out", "seq_out", "lead_out", "seq2_out" (inserted after Pad base, in every
+# build). The script never writes them. It is built three ways:
 #   (a) the link baseline at d31f2a8 (git archive): tp-screen, the Sync start on the bar line (T-1745) and Sync
 #       across a loop jump (T-1757);
 #   (b) this tree with TP_LINK=0 (compiled out);
 #   (c) this tree with TP_LINK=1 (compiled in, Link Off).
 # The base already has T-1745, so there is no exception for plays mid-bar (some of the script's plays are):
 #   - (a) = (b) byte for byte: audio, saved project, notifications and final values;
-#   - (a) = (c) byte for byte on audio, saved project and final values, and on the display values' notifications.
-#     The controls' notifications carry the same values in the same order for every control, but not always in the
-#     same block: the plugin's mirror walk (ThirdPlanet.cpp mirror()) steps through the controls by a growing stride
-#     from where it last sent, so one more control (Link, never mirrored) shifts which control's change goes out in
-#     which block. The script reports the largest shift, in blocks;
+#   - (a) = (c) byte for byte too, since 1.1: audio, saved project, notifications and final values. (Until then the
+#     controls' notifications could come some blocks apart: the plugin's mirror walk, ThirdPlanet.cpp mirror(), steps
+#     through the controls by a growing stride from where it last sent, and an inserted control shifted it. The walk
+#     now goes over the base's controls only. The per-section report of (a) against (c) is kept: it says where a
+#     difference lies, and its largest shift must read 0 blocks);
 #   - (a) run twice gives the same bytes (the harness is deterministic);
-#   - no build notifies the host about a parameter outside the base's (with Link Off, Link stays silent);
-#   - the real plugin built three ways (SDK build.py, native): params.json (b) = (a), and (c) = (a) plus exactly the
-#     parameter "Link", right after "Sync", every other parameter identical (its index one higher after Link);
-#   - gen_skin.py run on (b)'s params.json, in a copy of the project, writes the same skins/ as on the base's params.json.
+#   - no build notifies the host about a parameter outside the base's (with Link Off and the outs on Sound, Link
+#     and the outs stay silent);
+#   - the real plugin built three ways (SDK build.py, native): params.json (b) = (a) plus exactly the four outs
+#     (choices Sound, MIDI, Both; default Sound), right after "Pad base", and (c) = (b) plus exactly the parameter
+#     "Link", right after "Sync"; every other parameter identical (its index higher by the ones added before it);
+#   - gen_skin.py run on (b)'s params.json, in a copy of the project, writes the skins/ it writes on the base's
+#     params.json plus the outs' controls and nothing else (see below), and the committed skins/ is that skin.
+#
+# Since 1.1 (MIDI out per layer), what changed in this proof and why:
+#   - the saved project is compared without the four outs' entries (by id, as "link" always was): the base cannot
+#     have them. Everything else in it, the FM-1's project blob included (where the engine's own MIDI switch,
+#     P_MIDI, is saved: it must stay off), is compared byte for byte as before;
+#   - params.json (b) can no longer equal (a): it is (a) plus the four outs, checked parameter by parameter;
+#   - the skin on (b) can no longer equal the skin on the base's parameters byte for byte: the parameters after
+#     Pad base moved up by four, and the outs have controls. The check is now: the same image files; and TUI.json
+#     and Q-Links.json equal once (b)'s parameter numbers are put back into the base's and everything bound to an
+#     out is taken away (the outs' controls on PLAY, DRONE, LEAD and SEQ 2, their words on LAYERS, their menu texts,
+#     their Q-Links); the widget definitions are compared as a set (the generator lists them in the order the
+#     pages first use them, and the three-way switch is now first used on PLAY). The base's parameters go through
+#     this tree's gen_skin.py, which leaves an absent out's slot empty (OPTIONAL there).
+# Nothing else is relaxed: audio, notifications and final values are compared exactly as before.
 # (No self-test that the proof can see Link on: Link does nothing yet. The later tasks add one.)
 # The plugin's own build/ is left with the default build (Link compiled out, = (b)), rebuilt last; the committed skins/ is
 # never touched.
@@ -47,6 +67,7 @@ harness() {   # name src [defines...]
     shift 2
     [ -f "$src/link_codec.cpp" ] && link="$src/link_codec.cpp $src/link_capture.cpp"   # (not in the base; #if TP_LINK inside)
     [ -f "$src/link_worker.cpp" ] && link="$link $src/link_alsa.cpp $src/link_worker.cpp"
+    [ -f "$src/midi_port.cpp" ] && link="$link $src/midi_port.cpp"   # (the MIDI out port: not in the base)
     c++ -std=c++17 -O2 "$@" -I"$src" -I"$FW" -o "$B/$name" "$T/tests/link_null.cpp" \
         "$src/app_unit.cpp" "$src/engine_unit.cpp" "$src/power.cpp" "$src/sky.cpp" $link
 }
@@ -62,7 +83,10 @@ run() {   # name out
 }
 run a a; run a a2; run b b; run c c
 echo "(a) $(grep '^facts' "$B/a.txt" | cut -d' ' -f2-)"
-grep -q '^facts .* params=\([0-9]*\) base_params=\1 ' "$B/c.txt" && fail "(c) has no Link parameter: TP_LINK=1 did not compile it in"
+OUTS="drone_out seq_out lead_out seq2_out"
+[ "$(sed -n 's/^added *//p' "$B/a.txt")" = "" ] || fail "(a), the base, has parameters this proof counts as added: $(grep '^added' "$B/a.txt")"
+[ "$(sed -n 's/^added *//p' "$B/b.txt")" = "$OUTS" ] || fail "(b) should add exactly '$OUTS': $(grep '^added' "$B/b.txt")"
+[ "$(sed -n 's/^added *//p' "$B/c.txt")" = "link $OUTS" ] || fail "(c) should add exactly 'link $OUTS' (TP_LINK=1 did not compile Link in?): $(grep '^added' "$B/c.txt")"
 grep -q '^midbar frame=-1 ' "$B/a.txt" && fail "the script has no play mid-bar: T-1745 is not exercised"
 
 # the first difference between two outputs, by section (the sizes come from the harness's own report)
@@ -130,6 +154,7 @@ same() {   # ref other label
 }
 same a a2 "(a) twice"
 same a b "(a) base vs (b) TP_LINK=0"
+same a c "(a) base vs (c) TP_LINK=1, Link Off, whole"
 # (a) vs (c): audio, saved project and final values byte for byte; notifications as described at the top
 python3 -I - "$B/a" "$B/c" <<'PYEOF' || status=1
 import struct, sys
@@ -169,12 +194,14 @@ else:
     n = sum(len(v) for v in pa.values())
     lag = max([abs(x[0] - y[0]) for i in pa for x, y in zip(pa[i], pc[i])] or [0])
     print("(a) vs (c): control notifications: the same values in the same order for every control (%d), "
-          "up to %d blocks apart (the mirror walk's order, see the top)" % (n, lag))
+          "%d blocks apart at most" % (n, lag))
+    if lag != 0:
+        print("FAIL: (a) vs (c): a control's notification comes in another block (the mirror walk, see the top)"); ok = False
 sys.exit(0 if ok else 1)
 PYEOF
 for r in a b c; do
     f=$(sed -n 's/^filtered_notifications=//p' "$B/$r.err")
-    [ "$f" = 0 ] || fail "($r) notified the host $f times about Link or parameters past the base's"
+    [ "$f" = 0 ] || fail "($r) notified the host $f times about Link, an out or parameters past the base's"
 done
 
 # ---- params.json, the real plugin three ways ----
@@ -200,8 +227,77 @@ if [ -f "$B/params_a.json" ] && [ -f "$B/params_b.json" ]; then
         mv "$S/skins" "$B/skins_a"
         cp "$B/params_b.json" "$S/build/params.json"
         if python3 "$S/tools/gen_skin.py" > "$B/gen_skin.log" 2>&1; then
-            if diff -r "$B/skins_a" "$S/skins" > "$B/skins.diff"; then echo "skins: gen_skin.py on (b) = on the base's parameters"
-            else fail "skins: gen_skin.py on (b) differs from it on the base's parameters:"; head -20 "$B/skins.diff"; fi
+            python3 -I - "$B/skins_a" "$S/skins" "$B/params_a.json" "$B/params_b.json" <<'SKINEOF' || status=1
+import filecmp, json, os, re, sys
+da, db, pa, pb = sys.argv[1:5]
+A, Bp = (json.load(open(p))["params"] for p in (pa, pb))
+OUTS = ["Drone out", "Seq out", "Lead out", "Seq 2 out"]
+outs = sorted(p["index"] for p in Bp if p["name"] in OUTS)
+ok = True
+def fail(msg):
+    global ok
+    print("FAIL: skins: " + msg); ok = False
+if len(outs) != 4:
+    fail("(b) has %d of the four outs" % len(outs)); sys.exit(1)
+def base(i):   # (b)'s parameter number in the base's, None for an out
+    return None if i in outs else i - sum(1 for o in outs if o < i)
+for q in Bp:   # the renumbering is the parameter lists' own: every other parameter of (b) is the base's, by name
+    k = base(q["index"])
+    if k is not None and (k >= len(A) or A[k]["name"] != q["name"]):
+        fail("(b)'s parameter %d (%s) is not the base's %s" % (q["index"], q["name"], k)); sys.exit(1)
+OUT = "Parameter OUT"
+def text(s):
+    return re.sub(r"Parameter (\d+)\b", lambda m: OUT if base(int(m.group(1))) is None else "Parameter %d" % base(int(m.group(1))), s)
+def walk(x):
+    if isinstance(x, str): return text(x)
+    if isinstance(x, list): return [walk(v) for v in x]
+    if isinstance(x, dict): return {k: walk(v) for k, v in x.items()}
+    return x
+def bound(x):   # anything in it bound to an out
+    return OUT in json.dumps(x)
+# the image files: the same set, the same bytes
+fa, fb = (sorted(f for f in os.listdir(d) if not f.endswith(".json")) for d in (da, db))
+if fa != fb: fail("the image files differ: %s" % sorted(set(fa) ^ set(fb)))
+for f in fa:
+    if f in fb and not filecmp.cmp(os.path.join(da, f), os.path.join(db, f), shallow=False): fail("%s differs" % f)
+if sorted(f for f in os.listdir(da) if f.endswith(".json")) != sorted(f for f in os.listdir(db) if f.endswith(".json")):
+    fail("the JSON files differ")
+# TUI.json: (b) in the base's numbers, without what is bound to an out
+ta, tb = json.load(open(os.path.join(da, "TUI.json"))), walk(json.load(open(os.path.join(db, "TUI.json"))))
+if bound(ta): fail("the base's skin has something bound to an out")
+pd = tb["pageData"]
+for t in (ta, tb):   # (the widget definitions come in the order the pages first use them: radio3 now on PLAY, before CHORDS)
+    defs = t["pageData"]["componentDefinitions"]["localComponentDefinitions"]
+    if len({e["key"] for e in defs}) != len(defs): fail("a widget is defined twice")
+    defs.sort(key=lambda e: e["key"])
+n = len(pd["replacementStrings"])
+pd["replacementStrings"] = [e for e in pd["replacementStrings"] if not bound(e)]
+gone = n - len(pd["replacementStrings"])
+where = {}
+for tab in pd["tabs"]:
+    cs = tab["componentDefinition"]["componentsData"]
+    keep = [c for c in cs if not bound(c)]
+    if len(keep) != len(cs): where[tab["tabName"]] = len(cs) - len(keep)
+    tab["componentDefinition"]["componentsData"] = keep
+if bound(tb): fail("something bound to an out is left in (b)'s TUI.json outside the tabs' components and the menu texts")
+if sorted(where) != ["DRONE", "LAYERS", "LEAD", "PLAY", "SEQ 2"]: fail("the outs have controls on %s" % sorted(where))
+if ta != tb:
+    names = [t["tabName"] for t in ta["pageData"]["tabs"]]
+    diff = [n for n, x, y in zip(names, ta["pageData"]["tabs"], tb["pageData"]["tabs"]) if x != y]
+    fail("TUI.json differs beyond the outs' controls (tabs %s)" % (diff or "the same; elsewhere"))
+# Q-Links.json: an out's Q-Link is a free one in the base
+qa, qb = json.load(open(os.path.join(da, "Q-Links.json"))), json.load(open(os.path.join(db, "Q-Links.json")))
+ql = 0
+for e in qb["Screen Mode Q-Links"]["map"]:
+    for k, v in e["Q-Links"].items():
+        if v in outs: ql += 1
+        e["Q-Links"][k] = -1 if v < 0 or v in outs else base(v)
+if qa != qb: fail("Q-Links.json differs beyond the outs' Q-Links")
+if ok:
+    print("skins: gen_skin.py on (b) = on the base's parameters + the outs' controls (%s; %d menu texts, %d Q-Links), "
+          "parameters renumbered" % (", ".join("%s %d" % (k, where[k]) for k in sorted(where)), gone, ql))
+sys.exit(0 if ok else 1)
+SKINEOF
             if diff -r "$T/skins" "$S/skins" > "$B/skins_committed.diff"; then echo "skins: the committed skins/ = gen_skin.py on (b)"
             else fail "skins: the committed skins/ is stale (rerun tools/build_variant.sh off):"; head -20 "$B/skins_committed.diff"; fi
         else fail "gen_skin.py on (b) failed: see $B/gen_skin.log"; tail -5 "$B/gen_skin.log"; fi
@@ -234,12 +330,32 @@ def diff(x, y, label):
             return "parameter %d (%s) differs in %s: (a) %s, here %s" % (
                 i, p.get("name"), ", ".join(fields), {f: p.get(f) for f in fields}, {f: q.get(f) for f in fields})
     return None
-d = diff(a, b, "(b)")
-if d: print("FAIL: params.json (b) vs (a): " + d); ok = False
-else: print("params.json (b) = (a): %d parameters" % len(a["params"]))
+def without(x, k):
+    """x without its parameter k, the later ones' indices one lower."""
+    return dict(x, params=[dict(p, index=p["index"] - 1) if i > k and isinstance(p.get("index"), int) else p
+                           for i, p in enumerate(x["params"]) if i != k])
+# (b) = (a) + the four outs, right after Pad base
+OUTS = ["Drone out", "Seq out", "Lead out", "Seq 2 out"]
+names = [p.get("name") for p in b["params"]]
+k = names.index("Pad base") + 1 if "Pad base" in names else -1
+if k < 1 or names[k:k + 4] != OUTS or any(names.count(n) != 1 for n in OUTS):
+    print("FAIL: params.json (b): the four outs are not exactly once each, in order, right after Pad base: %r" % names[max(k, 0):k + 5]); ok = False
+else:
+    want = {"label": "", "display": "Sound", "default": 0.0, "automatable": True, "kind": "choice", "choices": ["Sound", "MIDI", "Both"]}
+    for j, n in enumerate(OUTS):
+        p = b["params"][k + j]
+        got = {f: p.get(f) for f in want}
+        if got != want or p.get("index") != k + j:
+            print("FAIL: params.json (b): %s is %r at index %r" % (n, got, p.get("index"))); ok = False
+    rest = b
+    for _ in OUTS: rest = without(rest, k)
+    d = diff(a, rest, "(b)")
+    if d: print("FAIL: params.json (b) without the outs vs (a): " + d); ok = False
+    elif ok: print("params.json (b) = (a) + %s at %d..%d (after Pad base): %d + 4 parameters" % (", ".join(OUTS), k, k + 3, len(a["params"])))
+a = b   # (c) against (b): Link is all that TP_LINK=1 adds
 names = [p.get("name") for p in c["params"]]
 if names.count("Link") != 1:
-    print("FAIL: params.json (c) has %d parameters named Link, not exactly 1 (%d parameters, (a) %d)" % (
+    print("FAIL: params.json (c) has %d parameters named Link, not exactly 1 (%d parameters, (b) %d)" % (
         names.count("Link"), len(names), len(a["params"]))); ok = False
 else:
     k = names.index("Link")
@@ -247,12 +363,10 @@ else:
         print("FAIL: params.json (c): Link is parameter %d, after %r, not right after Sync" % (k, names[k - 1] if k else None)); ok = False
     if c["params"][k].get("index") != k:
         print("FAIL: params.json (c): Link's index is %r, not %d" % (c["params"][k].get("index"), k)); ok = False
-    rest = [dict(p, index=p["index"] - 1) if i > k and isinstance(p.get("index"), int) else p
-            for i, p in enumerate(c["params"]) if i != k]
-    d = diff(a, dict(c, params=rest), "(c)")
-    if d: print("FAIL: params.json (c) without Link vs (a): " + d); ok = False
+    d = diff(a, without(c, k), "(c)")
+    if d: print("FAIL: params.json (c) without Link vs (b): " + d); ok = False
     elif ok:
-        print("params.json (c) = (a) + Link at %d (after Sync): %r" % (k, {f: v for f, v in c["params"][k].items() if f != "index"}))
+        print("params.json (c) = (b) + Link at %d (after Sync): %r" % (k, {f: v for f, v in c["params"][k].items() if f != "index"}))
 sys.exit(0 if ok else 1)
 EOF
 fi

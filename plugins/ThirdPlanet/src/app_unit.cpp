@@ -263,6 +263,11 @@ void knob(int code, int v)
     ui.turn_t = plat_ms();
 }
 int knobValue(int code) { return knob_get(code); }
+void setMidiOut(bool on)   // (the plugin's own doing, from the layers' outs: not a turn of the hand's)
+{
+    if ((proj.par[P_MIDI] != 0) == on) return;
+    knob_set(P_MIDI, on ? 1 : 0);
+}
 void voice(int p, int v)   // ALGO on a layer's page, set to a value rather than stepped (it wraps on the FM-1)
 {
     if (proj.par[p] == v) return;   // (set_voice would send the same voice again)

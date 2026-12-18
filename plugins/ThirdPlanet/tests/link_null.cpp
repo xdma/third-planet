@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Harmony Link's default-path proof (tests/link_null.sh): one deterministic script played into the plugin through
+// The default-path proof (tests/link_null.sh): one deterministic script played into the plugin through
 // its VST entry only, recorded to one file. The same file compiles unchanged against the link baseline (d31f2a8, no
-// Link) and against this tree with TP_LINK=0 and 1; with Link left Off, all three must write the same audio, saved
-// project and final values (link_null.sh says what it asks of the notifications). It uses
-// only base-era API: VSTPluginMain, processReplacing, dispatcher, setParameter, getParameter, tp::kParams (indices
-// found by id) and the host callback.
+// Link, no MIDI out) and against this tree with TP_LINK=0 and 1; with Link left Off and every layer's out left on
+// Sound, all three must write the same audio, saved project and final values (link_null.sh says what it asks of the
+// notifications). It uses only base-era API: VSTPluginMain, processReplacing, dispatcher, setParameter,
+// getParameter, tp::kParams (indices found by id) and the host callback.
 //
-// Link is a parameter inserted after Sync, not appended, so the harness works in the base's index space: the base's
-// parameter i is the build's i, or i + 1 from Link on. Link is looked up by its id "link" (absent in the base and
-// with TP_LINK=0); the harness never writes it.
+// The parameters added since the base are inserted, not appended (Link after Sync; Drone out, Seq out, Lead out and
+// Seq 2 out after Pad base), so the harness works in the base's index space: the base's parameter i is the build's
+// i plus the number of added parameters at or before it. They are looked up by id (kAdded: "link", absent with
+// TP_LINK=0, and the four outs; all absent in the base); the harness never writes them, so they stay at their
+// defaults (Off, Sound).
 //
 // The script, about 90 s at 44100 Hz at random block sizes 1..512 (fixed-seed LCG):
 //   - pads on channels 1 and 16, notes on all 16 channels (stacks of 3-4 on channel 16, notes on channel 15);
@@ -25,17 +27,20 @@
 //   audio          float32 stereo interleaved, every frame
 //   state          the mid-run save, then the final save, each normalised to the base's parameters: the
 //                  framework's chunk ("MPCP", version, count, per parameter id/plain/normalised, then the extra
-//                  blob, Third Planet's "TP1" project) re-written without the entry "link", then the extra
+//                  blob, Third Planet's "TP1" project) re-written without the added parameters' entries (kAdded,
+//                  by id: exactly those, nothing else is skipped), then the extra
 //   notifications  every audioMasterAutomate for a base parameter: int32 block, int32 base index, float32 value
 //                  (12 bytes each)
 //   values         getParameter of every base parameter at the end (float32 each)
 // stdout: "sections audio=A state=S notify=N values=V state_mid=M" (byte counts; M: the mid-run save's share of S),
 // "midbar frame=F block=K" (the first start mid-bar, -1 none: the script must exercise T-1745), "base_controls C"
-// (the base's control count: base indices from C on are display values), then a few facts for the log. Beside the output, <out>.blocks: every block's size (uint32), for the report only.
-// stderr: notifications filtered out (about Link, or past the base's count; with Link Off there should be none).
+// (the base's control count: base indices from C on are display values), "added <ids>" (the added parameters this
+// build has, in index order), then a few facts for the log. Beside the output, <out>.blocks: every block's size (uint32), for the report only.
+// stderr: notifications filtered out (about an added parameter, or past the base's count; with Link Off and the
+// outs on Sound there should be none).
 //   c++ -std=c++17 -O2 -I <src> -I deps/mpc-plugin-sdk/framework plugins/ThirdPlanet/tests/link_null.cpp \
 //       <src>/app_unit.cpp <src>/engine_unit.cpp <src>/power.cpp <src>/sky.cpp [<src>/link_codec.cpp <src>/link_capture.cpp
-//       <src>/link_alsa.cpp <src>/link_worker.cpp]
+//       <src>/link_alsa.cpp <src>/link_worker.cpp <src>/midi_port.cpp]
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -79,15 +84,37 @@ int paramIndex(const char* id)
     std::exit(2);
 }
 
-// Link's index in this build (-1: none), and the base's parameter i in this build's index space and back
-int gLink = -1;
-void findLink()
+// The parameters added since the base, by id; their indices in this build, ascending (none in the base); and the
+// base's parameter i in this build's index space and back
+const char* const kAdded[] = {"link", "drone_out", "seq_out", "lead_out", "seq2_out"};
+bool isAdded(const char* id, size_t len)
+{
+    for (const char* a : kAdded)
+        if (std::strlen(a) == len && std::memcmp(a, id, len) == 0) return true;
+    return false;
+}
+std::vector<int> gAdded;
+void findAdded()
 {
     for (int i = 0; i < tp::kNumControls; ++i)
-        if (!std::strcmp(tp::kParams[i].id, "link")) gLink = i;
+        if (isAdded(tp::kParams[i].id, std::strlen(tp::kParams[i].id))) gAdded.push_back(i);
 }
-int toBuild(int i) { return gLink >= 0 && i >= gLink ? i + 1 : i; }
-int toBase(int j) { return gLink < 0 || j < gLink ? j : j == gLink ? -1 : j - 1; }
+int toBuild(int i)
+{
+    for (int a : gAdded)
+        if (i >= a) ++i;
+    return i;
+}
+int toBase(int j)
+{
+    int before = 0;
+    for (int a : gAdded)
+    {
+        if (a == j) return -1;
+        if (a < j) ++before;
+    }
+    return j - before;
+}
 
 // ---- the MIDI script ----
 struct Ev { long frame; uint8_t s, d1, d2; };
@@ -240,7 +267,7 @@ void buildCues(int base)
     // the host writes every one of the base's parameters once, display values included (a review finding: a host
     // write to a display value must be answered as the base answers it), and the display values again at the small
     // and the large end of their range (base indices, written to this build's; a cue holds this build's index)
-    const int baseControls = tp::kNumControls - (gLink >= 0 ? 1 : 0);
+    const int baseControls = tp::kNumControls - (int)gAdded.size();
     for (int i = 0; i < base; ++i) cues.push_back({sec(2.0 + 85.0 * i / base + 0.3 * rfloat()), kWrite, toBuild(i), rfloat()});
     for (int i = baseControls; i < base; ++i)
     {
@@ -303,8 +330,7 @@ bool normaliseState(const uint8_t* d, size_t size, int base, std::vector<uint8_t
         if (p >= size) return false;
         const size_t len = 1 + d[p] + 8;
         if (p + len > size) return false;
-        const bool link = d[p] == 4 && std::memcmp(d + p + 1, "link", 4) == 0;
-        if (!link) entries.insert(entries.end(), d + p, d + p + len), ++kept;
+        if (!isAdded(reinterpret_cast<const char*>(d + p + 1), d[p])) entries.insert(entries.end(), d + p, d + p + len), ++kept;
         p += len;
     }
     if (kept != base) return false;
@@ -340,9 +366,9 @@ int main(int argc, char** argv)
     fx->dispatcher(fx, effSetBlockSize, 0, kMaxBlock, nullptr, 0.0f);
     fx->dispatcher(fx, effMainsChanged, 0, 1, nullptr, 0.0f);
 
-    // the base's parameter count: with Link compiled in, it is one more (Link, after Sync)
-    findLink();
-    const int base = fx->numParams - (gLink >= 0 ? 1 : 0);
+    // the base's parameter count: this build's less the added ones (Link if compiled in, the four outs)
+    findAdded();
+    const int base = fx->numParams - (int)gAdded.size();
 
     buildMidi();
     buildCues(base);
@@ -485,7 +511,10 @@ int main(int argc, char** argv)
     }
 
     std::printf("midbar frame=%ld block=%ld\n", midFrame, midBlock);
-    std::printf("base_controls %d\n", tp::kNumControls - (gLink >= 0 ? 1 : 0));
+    std::printf("base_controls %d\n", tp::kNumControls - (int)gAdded.size());
+    std::printf("added");
+    for (int a : gAdded) std::printf(" %s", tp::kParams[a].id);
+    std::printf("\n");
     std::printf("sections audio=%zu state=%zu notify=%zu values=%zu state_mid=%zu\n", audio.size() * sizeof(float),
                 state.size(), notify.size(), values.size() * sizeof(float), stateMid);
     std::printf("facts blocks=%ld events=%zu max_events_per_block=%ld peak=%.4f params=%d base_params=%d "

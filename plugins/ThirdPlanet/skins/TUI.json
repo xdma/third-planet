@@ -608,6 +608,196 @@
           }
         },
         {
+          "key": "radio3",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ff19c6e0",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 278 107"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "name",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Titillium Web",
+                        "style": "Regular",
+                        "height": 24.0
+                      },
+                      "colour": "ff9a9a9e",
+                      "justification": "left",
+                      "case": "Original"
+                    },
+                    "type": "Name",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "15 4 248 34"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "seg 0",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "seg3_on.png",
+                    "offImage": "seg3_off.png",
+                    "buttonId": 0,
+                    "numButtonsInGroup": 3,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "15 44 77 56"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "seg 1",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "seg3_on.png",
+                    "offImage": "seg3_off.png",
+                    "buttonId": 1,
+                    "numButtonsInGroup": 3,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "100 44 77 56"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "seg 2",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "seg3_on.png",
+                    "offImage": "seg3_off.png",
+                    "buttonId": 2,
+                    "numButtonsInGroup": 3,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "185 44 77 56"
+                }
+              }
+            ]
+          }
+        },
+        {
           "key": "knobBi",
           "value": {
             "version": 2,
@@ -1050,196 +1240,6 @@
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
                   "bounds": "15 50 248 48"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "key": "radio3",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              },
-              {
-                "version": 1,
-                "onAction": "Enter Pressed",
-                "handler": "Show Overlay",
-                "handleName": "Data",
-                "additionalData": "knob overlay"
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "00000000",
-                "image": ""
-              },
-              "unfocussed": {
-                "version": 1,
-                "colour": "00000000",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "focus",
-                  "type": "Focus",
-                  "data": {
-                    "version": 1,
-                    "backgroundColour": "19ffffff",
-                    "outlineColour": "ff19c6e0",
-                    "backgroundInset": 4.0,
-                    "outlineThickness": 1.0
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "WhenFocussed",
-                  "boundsType": "Absolute",
-                  "bounds": "0 0 278 107"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "name",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Titillium Web",
-                        "style": "Regular",
-                        "height": 24.0
-                      },
-                      "colour": "ff9a9a9e",
-                      "justification": "left",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "15 4 248 34"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "seg 0",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "seg3_on.png",
-                    "offImage": "seg3_off.png",
-                    "buttonId": 0,
-                    "numButtonsInGroup": 3,
-                    "handleName": "Data",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "15 44 77 56"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "seg 1",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "seg3_on.png",
-                    "offImage": "seg3_off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 3,
-                    "handleName": "Data",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "100 44 77 56"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "seg 2",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "seg3_on.png",
-                    "offImage": "seg3_off.png",
-                    "buttonId": 2,
-                    "numButtonsInGroup": 3,
-                    "handleName": "Data",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "185 44 77 56"
                 }
               }
             ]
@@ -1781,7 +1781,39 @@
         ]
       },
       {
+        "key": "Parameter 20",
+        "value": [
+          "Sound",
+          "MIDI",
+          "Both"
+        ]
+      },
+      {
+        "key": "Parameter 21",
+        "value": [
+          "Sound",
+          "MIDI",
+          "Both"
+        ]
+      },
+      {
         "key": "Parameter 22",
+        "value": [
+          "Sound",
+          "MIDI",
+          "Both"
+        ]
+      },
+      {
+        "key": "Parameter 23",
+        "value": [
+          "Sound",
+          "MIDI",
+          "Both"
+        ]
+      },
+      {
+        "key": "Parameter 26",
         "value": [
           "Organ",
           "Strings",
@@ -1792,7 +1824,7 @@
         ]
       },
       {
-        "key": "Parameter 35",
+        "key": "Parameter 39",
         "value": [
           "2600",
           "Moog",
@@ -1814,25 +1846,14 @@
         ]
       },
       {
-        "key": "Parameter 39",
+        "key": "Parameter 43",
         "value": [
           "8ths",
           "16ths"
         ]
       },
       {
-        "key": "Parameter 45",
-        "value": [
-          "1/8",
-          "1/8.",
-          "1/4",
-          "1/4.",
-          "1/2",
-          "1 bar"
-        ]
-      },
-      {
-        "key": "Parameter 47",
+        "key": "Parameter 49",
         "value": [
           "1/8",
           "1/8.",
@@ -1844,6 +1865,17 @@
       },
       {
         "key": "Parameter 51",
+        "value": [
+          "1/8",
+          "1/8.",
+          "1/4",
+          "1/4.",
+          "1/2",
+          "1 bar"
+        ]
+      },
+      {
+        "key": "Parameter 55",
         "value": [
           "Odyssey",
           "Mini",
@@ -1858,7 +1890,7 @@
         ]
       },
       {
-        "key": "Parameter 64",
+        "key": "Parameter 68",
         "value": [
           "2600",
           "Moog",
@@ -1881,7 +1913,7 @@
         ]
       },
       {
-        "key": "Parameter 76",
+        "key": "Parameter 80",
         "value": [
           "Steps",
           "Steps 2",
@@ -1891,14 +1923,14 @@
         ]
       },
       {
-        "key": "Parameter 79",
+        "key": "Parameter 83",
         "value": [
           "Auto",
           "Pattern"
         ]
       },
       {
-        "key": "Parameter 80",
+        "key": "Parameter 84",
         "value": [
           "None",
           "Wind",
@@ -1913,7 +1945,7 @@
         ]
       },
       {
-        "key": "Parameter 94",
+        "key": "Parameter 98",
         "value": [
           "1/8",
           "1/8.",
@@ -1924,14 +1956,14 @@
         ]
       },
       {
-        "key": "Parameter 105",
+        "key": "Parameter 109",
         "value": [
           "Endless",
           "Loop"
         ]
       },
       {
-        "key": "Parameter 106",
+        "key": "Parameter 110",
         "value": [
           "Home",
           "Wander",
@@ -1939,7 +1971,7 @@
         ]
       },
       {
-        "key": "Parameter 108",
+        "key": "Parameter 112",
         "value": [
           "Empty",
           "Major",
@@ -1951,7 +1983,7 @@
         ]
       },
       {
-        "key": "Parameter 109",
+        "key": "Parameter 113",
         "value": [
           "Triad",
           "6",
@@ -1963,7 +1995,7 @@
         ]
       },
       {
-        "key": "Parameter 110",
+        "key": "Parameter 114",
         "value": [
           "-",
           "C",
@@ -1978,34 +2010,6 @@
           "A",
           "A#",
           "B"
-        ]
-      },
-      {
-        "key": "Parameter 111",
-        "value": [
-          "Off",
-          "On"
-        ]
-      },
-      {
-        "key": "Parameter 112",
-        "value": [
-          "Off",
-          "On"
-        ]
-      },
-      {
-        "key": "Parameter 113",
-        "value": [
-          "Off",
-          "On"
-        ]
-      },
-      {
-        "key": "Parameter 114",
-        "value": [
-          "Off",
-          "On"
         ]
       },
       {
@@ -2031,6 +2035,34 @@
       },
       {
         "key": "Parameter 118",
+        "value": [
+          "Off",
+          "On"
+        ]
+      },
+      {
+        "key": "Parameter 119",
+        "value": [
+          "Off",
+          "On"
+        ]
+      },
+      {
+        "key": "Parameter 120",
+        "value": [
+          "Off",
+          "On"
+        ]
+      },
+      {
+        "key": "Parameter 121",
+        "value": [
+          "Off",
+          "On"
+        ]
+      },
+      {
+        "key": "Parameter 122",
         "value": [
           "Off",
           "On"
@@ -2235,8 +2267,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 200",
-                  "yPositionHandle": "Parameter 204",
+                  "xPositionHandle": "Parameter 204",
+                  "yPositionHandle": "Parameter 208",
                   "image": "puck.png"
                 }
               },
@@ -2261,8 +2293,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 201",
-                  "yPositionHandle": "Parameter 205",
+                  "xPositionHandle": "Parameter 205",
+                  "yPositionHandle": "Parameter 209",
                   "image": "puck.png"
                 }
               },
@@ -2287,8 +2319,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 202",
-                  "yPositionHandle": "Parameter 206",
+                  "xPositionHandle": "Parameter 206",
+                  "yPositionHandle": "Parameter 210",
                   "image": "puck.png"
                 }
               },
@@ -2313,8 +2345,8 @@
                 "type": "XYPad",
                 "data": {
                   "version": 1,
-                  "xPositionHandle": "Parameter 203",
-                  "yPositionHandle": "Parameter 207",
+                  "xPositionHandle": "Parameter 207",
+                  "yPositionHandle": "Parameter 211",
                   "image": "puck.png"
                 }
               },
@@ -2369,7 +2401,7 @@
                   "colour": "0",
                   "image": "ring.png",
                   "numFrames": 100,
-                  "handleName": "Parameter 183"
+                  "handleName": "Parameter 187"
                 }
               },
               "handle remapping": {
@@ -2406,7 +2438,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -2434,7 +2466,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 184"
+                  "handleName": "Parameter 188"
                 }
               },
               "handle remapping": {
@@ -2471,7 +2503,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 192"
+                  "handleName": "Parameter 196"
                 }
               },
               "handle remapping": {
@@ -2499,7 +2531,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 185"
+                  "handleName": "Parameter 189"
                 }
               },
               "handle remapping": {
@@ -2536,7 +2568,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 193"
+                  "handleName": "Parameter 197"
                 }
               },
               "handle remapping": {
@@ -2564,7 +2596,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 186"
+                  "handleName": "Parameter 190"
                 }
               },
               "handle remapping": {
@@ -2601,7 +2633,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 194"
+                  "handleName": "Parameter 198"
                 }
               },
               "handle remapping": {
@@ -2629,7 +2661,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 187"
+                  "handleName": "Parameter 191"
                 }
               },
               "handle remapping": {
@@ -2666,7 +2698,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 195"
+                  "handleName": "Parameter 199"
                 }
               },
               "handle remapping": {
@@ -2694,7 +2726,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 188"
+                  "handleName": "Parameter 192"
                 }
               },
               "handle remapping": {
@@ -2731,7 +2763,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 196"
+                  "handleName": "Parameter 200"
                 }
               },
               "handle remapping": {
@@ -2759,7 +2791,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 189"
+                  "handleName": "Parameter 193"
                 }
               },
               "handle remapping": {
@@ -2796,7 +2828,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 197"
+                  "handleName": "Parameter 201"
                 }
               },
               "handle remapping": {
@@ -2824,7 +2856,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 190"
+                  "handleName": "Parameter 194"
                 }
               },
               "handle remapping": {
@@ -2861,7 +2893,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 198"
+                  "handleName": "Parameter 202"
                 }
               },
               "handle remapping": {
@@ -2889,7 +2921,7 @@
                   "colour": "0",
                   "image": "star.png",
                   "numFrames": 4,
-                  "handleName": "Parameter 191"
+                  "handleName": "Parameter 195"
                 }
               },
               "handle remapping": {
@@ -2926,7 +2958,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 199"
+                  "handleName": "Parameter 203"
                 }
               },
               "handle remapping": {
@@ -2963,7 +2995,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 177"
+                  "handleName": "Parameter 181"
                 }
               },
               "handle remapping": {
@@ -2991,7 +3023,7 @@
                   "colour": "0",
                   "image": "phrase.png",
                   "numFrames": 9,
-                  "handleName": "Parameter 178"
+                  "handleName": "Parameter 182"
                 }
               },
               "handle remapping": {
@@ -3028,7 +3060,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 179"
+                  "handleName": "Parameter 183"
                 }
               },
               "handle remapping": {
@@ -3065,7 +3097,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 180"
+                  "handleName": "Parameter 184"
                 }
               },
               "handle remapping": {
@@ -3102,7 +3134,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 181"
+                  "handleName": "Parameter 185"
                 }
               },
               "handle remapping": {
@@ -3139,7 +3171,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 182"
+                  "handleName": "Parameter 186"
                 }
               },
               "handle remapping": {
@@ -3176,7 +3208,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 213"
+                  "handleName": "Parameter 217"
                 }
               },
               "handle remapping": {
@@ -3213,7 +3245,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 214"
+                  "handleName": "Parameter 218"
                 }
               },
               "handle remapping": {
@@ -3250,7 +3282,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 215"
+                  "handleName": "Parameter 219"
                 }
               },
               "handle remapping": {
@@ -3287,7 +3319,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 226"
+                  "handleName": "Parameter 230"
                 }
               },
               "handle remapping": {
@@ -3315,7 +3347,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 208"
+                  "handleName": "Parameter 212"
                 }
               },
               "handle remapping": {
@@ -3352,7 +3384,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[DRONE]/Parameter 208"
+                  "handleName": "WithName[DRONE]/Parameter 212"
                 }
               },
               "handle remapping": {
@@ -3380,7 +3412,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 209"
+                  "handleName": "Parameter 213"
                 }
               },
               "handle remapping": {
@@ -3417,7 +3449,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SEQ]/Parameter 209"
+                  "handleName": "WithName[SEQ]/Parameter 213"
                 }
               },
               "handle remapping": {
@@ -3445,7 +3477,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 210"
+                  "handleName": "Parameter 214"
                 }
               },
               "handle remapping": {
@@ -3482,7 +3514,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[LEAD]/Parameter 210"
+                  "handleName": "WithName[LEAD]/Parameter 214"
                 }
               },
               "handle remapping": {
@@ -3510,7 +3542,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 211"
+                  "handleName": "Parameter 215"
                 }
               },
               "handle remapping": {
@@ -3547,7 +3579,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SEQ 2]/Parameter 211"
+                  "handleName": "WithName[SEQ 2]/Parameter 215"
                 }
               },
               "handle remapping": {
@@ -3575,7 +3607,7 @@
                   "colour": "0",
                   "image": "planet.png",
                   "numFrames": 24,
-                  "handleName": "Parameter 212"
+                  "handleName": "Parameter 216"
                 }
               },
               "handle remapping": {
@@ -3612,7 +3644,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[ATMOS]/Parameter 212"
+                  "handleName": "WithName[ATMOS]/Parameter 216"
                 }
               },
               "handle remapping": {
@@ -4816,7 +4848,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 227"
+                  "handleName": "Parameter 231"
                 }
               },
               "handle remapping": {
@@ -4927,7 +4959,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -4964,7 +4996,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -5001,7 +5033,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 225"
+                  "handleName": "Parameter 229"
                 }
               },
               "handle remapping": {
@@ -5038,7 +5070,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 224"
+                  "handleName": "Parameter 228"
                 }
               },
               "handle remapping": {
@@ -5075,7 +5107,7 @@
                     "case": "Original"
                   },
                   "type": "Name",
-                  "handleName": "WithName[ ]/Parameter 224"
+                  "handleName": "WithName[ ]/Parameter 228"
                 }
               },
               "handle remapping": {
@@ -5140,7 +5172,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 111"
+                    "value": "Parameter 115"
                   }
                 ]
               },
@@ -5169,7 +5201,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 112"
+                    "value": "Parameter 116"
                   }
                 ]
               },
@@ -5198,7 +5230,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 113"
+                    "value": "Parameter 117"
                   }
                 ]
               },
@@ -5227,7 +5259,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 114"
+                    "value": "Parameter 118"
                   }
                 ]
               },
@@ -5256,7 +5288,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 115"
+                    "value": "Parameter 119"
                   }
                 ]
               },
@@ -5285,7 +5317,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 116"
+                    "value": "Parameter 120"
                   }
                 ]
               },
@@ -5314,7 +5346,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 117"
+                    "value": "Parameter 121"
                   }
                 ]
               },
@@ -5343,7 +5375,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 118"
+                    "value": "Parameter 122"
                   }
                 ]
               },
@@ -5601,6 +5633,1046 @@
               "version": 2,
               "componentData": {
                 "version": 1,
+                "name": "Drone out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "23 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "123 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "208 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "123 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "208 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "343 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 21"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "663 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "678 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "763 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "848 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "678 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "763 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "848 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "983 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "998 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1083 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1168 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "998 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1083 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1168 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
                 "name": "status caption Piece",
                 "type": "Label",
                 "data": {
@@ -5692,7 +6764,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -5729,7 +6801,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -5766,7 +6838,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -5803,7 +6875,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -5840,7 +6912,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -5877,7 +6949,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -5947,7 +7019,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[DRONE]/Parameter 119"
+                  "handleName": "WithName[DRONE]/Parameter 123"
                 }
               },
               "handle remapping": {
@@ -5975,7 +7047,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 119",
+                  "handleName": "Parameter 123",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6013,7 +7085,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Mute]/Parameter 119"
+                  "handleName": "WithName[Mute]/Parameter 123"
                 }
               },
               "handle remapping": {
@@ -6041,7 +7113,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 124",
+                  "handleName": "Parameter 128",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6079,7 +7151,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Solo]/Parameter 124"
+                  "handleName": "WithName[Solo]/Parameter 128"
                 }
               },
               "handle remapping": {
@@ -6107,7 +7179,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 129",
+                  "handleName": "Parameter 133",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6145,7 +7217,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Nudge]/Parameter 129"
+                  "handleName": "WithName[Nudge]/Parameter 133"
                 }
               },
               "handle remapping": {
@@ -6173,7 +7245,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 135",
+                  "handleName": "Parameter 139",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6211,7 +7283,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Shake]/Parameter 135"
+                  "handleName": "WithName[Shake]/Parameter 139"
                 }
               },
               "handle remapping": {
@@ -6225,6 +7297,80 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "46 510 120 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Drone cap",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 18.0
+                    },
+                    "colour": "ff8a8a8c",
+                    "justification": "left verticallyCentred",
+                    "case": "Upper Case"
+                  },
+                  "type": "Name",
+                  "handleName": "WithName[OUT]/Parameter 20"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "46 570 44 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Drone",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 20.0
+                    },
+                    "colour": "fff1efe8",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Parameter 20"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "90 570 76 30"
               }
             },
             {
@@ -6248,7 +7394,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SEQ]/Parameter 120"
+                  "handleName": "WithName[SEQ]/Parameter 124"
                 }
               },
               "handle remapping": {
@@ -6276,7 +7422,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 120",
+                  "handleName": "Parameter 124",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6314,7 +7460,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Mute]/Parameter 120"
+                  "handleName": "WithName[Mute]/Parameter 124"
                 }
               },
               "handle remapping": {
@@ -6342,7 +7488,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 125",
+                  "handleName": "Parameter 129",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6380,7 +7526,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Solo]/Parameter 125"
+                  "handleName": "WithName[Solo]/Parameter 129"
                 }
               },
               "handle remapping": {
@@ -6408,7 +7554,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 130",
+                  "handleName": "Parameter 134",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6446,7 +7592,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Nudge]/Parameter 130"
+                  "handleName": "WithName[Nudge]/Parameter 134"
                 }
               },
               "handle remapping": {
@@ -6474,7 +7620,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 136",
+                  "handleName": "Parameter 140",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6512,7 +7658,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Shake]/Parameter 136"
+                  "handleName": "WithName[Shake]/Parameter 140"
                 }
               },
               "handle remapping": {
@@ -6526,6 +7672,80 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "252 510 120 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Seq cap",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 18.0
+                    },
+                    "colour": "ff8a8a8c",
+                    "justification": "left verticallyCentred",
+                    "case": "Upper Case"
+                  },
+                  "type": "Name",
+                  "handleName": "WithName[OUT]/Parameter 21"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "252 570 44 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Seq",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 20.0
+                    },
+                    "colour": "fff1efe8",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Parameter 21"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "296 570 76 30"
               }
             },
             {
@@ -6549,7 +7769,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[LEAD]/Parameter 121"
+                  "handleName": "WithName[LEAD]/Parameter 125"
                 }
               },
               "handle remapping": {
@@ -6577,7 +7797,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 121",
+                  "handleName": "Parameter 125",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6615,7 +7835,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Mute]/Parameter 121"
+                  "handleName": "WithName[Mute]/Parameter 125"
                 }
               },
               "handle remapping": {
@@ -6643,7 +7863,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 126",
+                  "handleName": "Parameter 130",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6681,7 +7901,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Solo]/Parameter 126"
+                  "handleName": "WithName[Solo]/Parameter 130"
                 }
               },
               "handle remapping": {
@@ -6709,7 +7929,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 131",
+                  "handleName": "Parameter 135",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6747,7 +7967,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Nudge]/Parameter 131"
+                  "handleName": "WithName[Nudge]/Parameter 135"
                 }
               },
               "handle remapping": {
@@ -6775,7 +7995,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 137",
+                  "handleName": "Parameter 141",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6813,7 +8033,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Shake]/Parameter 137"
+                  "handleName": "WithName[Shake]/Parameter 141"
                 }
               },
               "handle remapping": {
@@ -6827,6 +8047,80 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "458 510 120 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Lead cap",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 18.0
+                    },
+                    "colour": "ff8a8a8c",
+                    "justification": "left verticallyCentred",
+                    "case": "Upper Case"
+                  },
+                  "type": "Name",
+                  "handleName": "WithName[OUT]/Parameter 22"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "458 570 44 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Lead",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 20.0
+                    },
+                    "colour": "fff1efe8",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Parameter 22"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "502 570 76 30"
               }
             },
             {
@@ -6850,7 +8144,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SEQ 2]/Parameter 122"
+                  "handleName": "WithName[SEQ 2]/Parameter 126"
                 }
               },
               "handle remapping": {
@@ -6878,7 +8172,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 122",
+                  "handleName": "Parameter 126",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6916,7 +8210,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Mute]/Parameter 122"
+                  "handleName": "WithName[Mute]/Parameter 126"
                 }
               },
               "handle remapping": {
@@ -6944,7 +8238,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 127",
+                  "handleName": "Parameter 131",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -6982,7 +8276,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Solo]/Parameter 127"
+                  "handleName": "WithName[Solo]/Parameter 131"
                 }
               },
               "handle remapping": {
@@ -7010,7 +8304,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 132",
+                  "handleName": "Parameter 136",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7048,7 +8342,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Nudge]/Parameter 132"
+                  "handleName": "WithName[Nudge]/Parameter 136"
                 }
               },
               "handle remapping": {
@@ -7076,7 +8370,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 138",
+                  "handleName": "Parameter 142",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7114,7 +8408,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Shake]/Parameter 138"
+                  "handleName": "WithName[Shake]/Parameter 142"
                 }
               },
               "handle remapping": {
@@ -7128,6 +8422,80 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "664 510 120 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Seq 2 cap",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 18.0
+                    },
+                    "colour": "ff8a8a8c",
+                    "justification": "left verticallyCentred",
+                    "case": "Upper Case"
+                  },
+                  "type": "Name",
+                  "handleName": "WithName[OUT]/Parameter 23"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "664 570 44 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "out Seq 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 20.0
+                    },
+                    "colour": "fff1efe8",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Parameter 23"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "708 570 76 30"
               }
             },
             {
@@ -7151,7 +8519,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[ATMOS]/Parameter 123"
+                  "handleName": "WithName[ATMOS]/Parameter 127"
                 }
               },
               "handle remapping": {
@@ -7179,7 +8547,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 123",
+                  "handleName": "Parameter 127",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7217,7 +8585,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Mute]/Parameter 123"
+                  "handleName": "WithName[Mute]/Parameter 127"
                 }
               },
               "handle remapping": {
@@ -7245,7 +8613,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 128",
+                  "handleName": "Parameter 132",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7283,7 +8651,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Solo]/Parameter 128"
+                  "handleName": "WithName[Solo]/Parameter 132"
                 }
               },
               "handle remapping": {
@@ -7311,7 +8679,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 134",
+                  "handleName": "Parameter 138",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7349,7 +8717,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Nudge]/Parameter 134"
+                  "handleName": "WithName[Nudge]/Parameter 138"
                 }
               },
               "handle remapping": {
@@ -7377,7 +8745,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 140",
+                  "handleName": "Parameter 144",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7415,7 +8783,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Shake]/Parameter 140"
+                  "handleName": "WithName[Shake]/Parameter 144"
                 }
               },
               "handle remapping": {
@@ -7452,7 +8820,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[SPACE]/Parameter 133"
+                  "handleName": "WithName[SPACE]/Parameter 137"
                 }
               },
               "handle remapping": {
@@ -7480,7 +8848,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 133",
+                  "handleName": "Parameter 137",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7518,7 +8886,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Nudge]/Parameter 133"
+                  "handleName": "WithName[Nudge]/Parameter 137"
                 }
               },
               "handle remapping": {
@@ -7546,7 +8914,7 @@
                   "offImage": "button_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 139",
+                  "handleName": "Parameter 143",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -7584,7 +8952,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[Shake]/Parameter 139"
+                  "handleName": "WithName[Shake]/Parameter 143"
                 }
               },
               "handle remapping": {
@@ -7695,7 +9063,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -7732,7 +9100,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -7769,7 +9137,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -7806,7 +9174,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -7843,7 +9211,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -7880,7 +9248,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -7940,7 +9308,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 23"
+                    "value": "Parameter 27"
                   }
                 ]
               },
@@ -7969,7 +9337,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 24"
+                    "value": "Parameter 28"
                   }
                 ]
               },
@@ -7998,7 +9366,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 25"
+                    "value": "Parameter 29"
                   }
                 ]
               },
@@ -8027,7 +9395,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 26"
+                    "value": "Parameter 30"
                   }
                 ]
               },
@@ -8056,7 +9424,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 27"
+                    "value": "Parameter 31"
                   }
                 ]
               },
@@ -8085,7 +9453,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 28"
+                    "value": "Parameter 32"
                   }
                 ]
               },
@@ -8114,7 +9482,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 29"
+                    "value": "Parameter 33"
                   }
                 ]
               },
@@ -8143,7 +9511,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 30"
+                    "value": "Parameter 34"
                   }
                 ]
               },
@@ -8172,7 +9540,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 31"
+                    "value": "Parameter 35"
                   }
                 ]
               },
@@ -8201,7 +9569,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 32"
+                    "value": "Parameter 36"
                   }
                 ]
               },
@@ -8230,7 +9598,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 33"
+                    "value": "Parameter 37"
                   }
                 ]
               },
@@ -8259,7 +9627,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 34"
+                    "value": "Parameter 38"
                   }
                 ]
               },
@@ -8288,7 +9656,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 22"
+                    "value": "Parameter 26"
                   }
                 ]
               },
@@ -8299,6 +9667,266 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "23 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "343 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Drone out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 20"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 538 77 56"
               }
             },
             {
@@ -8396,7 +10024,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -8433,7 +10061,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -8470,7 +10098,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -8507,7 +10135,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -8544,7 +10172,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -8581,7 +10209,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -8646,7 +10274,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 36"
+                    "value": "Parameter 40"
                   }
                 ]
               },
@@ -8675,7 +10303,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 37"
+                    "value": "Parameter 41"
                   }
                 ]
               },
@@ -8704,7 +10332,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 38"
+                    "value": "Parameter 42"
                   }
                 ]
               },
@@ -8733,7 +10361,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 39"
+                    "value": "Parameter 43"
                   }
                 ]
               },
@@ -8776,7 +10404,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 39"
+                    "value": "Parameter 43"
                   }
                 ]
               },
@@ -8819,7 +10447,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 39"
+                    "value": "Parameter 43"
                   }
                 ]
               },
@@ -8853,7 +10481,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 39"
+                    "value": "Parameter 43"
                   }
                 ]
               },
@@ -8887,7 +10515,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 39"
+                    "value": "Parameter 43"
                   }
                 ]
               },
@@ -8916,7 +10544,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 40"
+                    "value": "Parameter 44"
                   }
                 ]
               },
@@ -8945,7 +10573,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 41"
+                    "value": "Parameter 45"
                   }
                 ]
               },
@@ -8974,7 +10602,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 42"
+                    "value": "Parameter 46"
                   }
                 ]
               },
@@ -9003,7 +10631,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 43"
+                    "value": "Parameter 47"
                   }
                 ]
               },
@@ -9032,7 +10660,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 44"
+                    "value": "Parameter 48"
                   }
                 ]
               },
@@ -9061,7 +10689,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 45"
+                    "value": "Parameter 49"
                   }
                 ]
               },
@@ -9090,7 +10718,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 46"
+                    "value": "Parameter 50"
                   }
                 ]
               },
@@ -9119,7 +10747,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 47"
+                    "value": "Parameter 51"
                   }
                 ]
               },
@@ -9148,7 +10776,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 35"
+                    "value": "Parameter 39"
                   }
                 ]
               },
@@ -9177,7 +10805,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 48"
+                    "value": "Parameter 52"
                   }
                 ]
               },
@@ -9206,7 +10834,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 49"
+                    "value": "Parameter 53"
                   }
                 ]
               },
@@ -9235,7 +10863,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 50"
+                    "value": "Parameter 54"
                   }
                 ]
               },
@@ -9343,7 +10971,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -9380,7 +11008,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -9417,7 +11045,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -9454,7 +11082,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -9491,7 +11119,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -9528,7 +11156,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -9593,7 +11221,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 52"
+                    "value": "Parameter 56"
                   }
                 ]
               },
@@ -9622,7 +11250,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 53"
+                    "value": "Parameter 57"
                   }
                 ]
               },
@@ -9651,7 +11279,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 54"
+                    "value": "Parameter 58"
                   }
                 ]
               },
@@ -9680,7 +11308,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 55"
+                    "value": "Parameter 59"
                   }
                 ]
               },
@@ -9709,7 +11337,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 56"
+                    "value": "Parameter 60"
                   }
                 ]
               },
@@ -9738,7 +11366,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 57"
+                    "value": "Parameter 61"
                   }
                 ]
               },
@@ -9767,7 +11395,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 58"
+                    "value": "Parameter 62"
                   }
                 ]
               },
@@ -9796,7 +11424,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 59"
+                    "value": "Parameter 63"
                   }
                 ]
               },
@@ -9825,7 +11453,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 60"
+                    "value": "Parameter 64"
                   }
                 ]
               },
@@ -9854,7 +11482,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 61"
+                    "value": "Parameter 65"
                   }
                 ]
               },
@@ -9883,7 +11511,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 62"
+                    "value": "Parameter 66"
                   }
                 ]
               },
@@ -9912,7 +11540,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 63"
+                    "value": "Parameter 67"
                   }
                 ]
               },
@@ -9941,7 +11569,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 51"
+                    "value": "Parameter 55"
                   }
                 ]
               },
@@ -9952,6 +11580,266 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "23 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "343 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Lead out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 22"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 538 77 56"
               }
             },
             {
@@ -10049,7 +11937,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -10086,7 +11974,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -10123,7 +12011,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -10160,7 +12048,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -10197,7 +12085,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -10234,7 +12122,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -10299,7 +12187,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 65"
+                    "value": "Parameter 69"
                   }
                 ]
               },
@@ -10328,7 +12216,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 66"
+                    "value": "Parameter 70"
                   }
                 ]
               },
@@ -10357,7 +12245,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 67"
+                    "value": "Parameter 71"
                   }
                 ]
               },
@@ -10386,7 +12274,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 64"
+                    "value": "Parameter 68"
                   }
                 ]
               },
@@ -10415,7 +12303,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 68"
+                    "value": "Parameter 72"
                   }
                 ]
               },
@@ -10444,7 +12332,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 69"
+                    "value": "Parameter 73"
                   }
                 ]
               },
@@ -10473,7 +12361,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 70"
+                    "value": "Parameter 74"
                   }
                 ]
               },
@@ -10502,7 +12390,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 71"
+                    "value": "Parameter 75"
                   }
                 ]
               },
@@ -10531,7 +12419,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 72"
+                    "value": "Parameter 76"
                   }
                 ]
               },
@@ -10560,7 +12448,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 73"
+                    "value": "Parameter 77"
                   }
                 ]
               },
@@ -10589,7 +12477,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 74"
+                    "value": "Parameter 78"
                   }
                 ]
               },
@@ -10618,7 +12506,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 75"
+                    "value": "Parameter 79"
                   }
                 ]
               },
@@ -10629,6 +12517,266 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "983 364 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out",
+                "type": "radio3",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "23 494 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 0",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Sound"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 1",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "MIDI"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "123 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 2",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 22.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Text",
+                  "handleName": "Data",
+                  "text": "Both"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "208 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "123 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq 2 out seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 23"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "208 538 77 56"
               }
             },
             {
@@ -10726,7 +12874,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -10763,7 +12911,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -10800,7 +12948,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -10837,7 +12985,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -10874,7 +13022,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -10911,7 +13059,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -10976,7 +13124,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 76"
+                    "value": "Parameter 80"
                   }
                 ]
               },
@@ -11005,7 +13153,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 77"
+                    "value": "Parameter 81"
                   }
                 ]
               },
@@ -11034,7 +13182,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 78"
+                    "value": "Parameter 82"
                   }
                 ]
               },
@@ -11063,7 +13211,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 79"
+                    "value": "Parameter 83"
                   }
                 ]
               },
@@ -11106,7 +13254,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 79"
+                    "value": "Parameter 83"
                   }
                 ]
               },
@@ -11149,7 +13297,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 79"
+                    "value": "Parameter 83"
                   }
                 ]
               },
@@ -11183,7 +13331,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 79"
+                    "value": "Parameter 83"
                   }
                 ]
               },
@@ -11217,7 +13365,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 79"
+                    "value": "Parameter 83"
                   }
                 ]
               },
@@ -11251,7 +13399,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[STEPS]/Parameter 141"
+                  "handleName": "WithName[STEPS]/Parameter 145"
                 }
               },
               "handle remapping": {
@@ -11279,7 +13427,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 141",
+                  "handleName": "Parameter 145",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11317,7 +13465,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[1]/Parameter 141"
+                  "handleName": "WithName[1]/Parameter 145"
                 }
               },
               "handle remapping": {
@@ -11345,7 +13493,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 142",
+                  "handleName": "Parameter 146",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11383,7 +13531,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[2]/Parameter 142"
+                  "handleName": "WithName[2]/Parameter 146"
                 }
               },
               "handle remapping": {
@@ -11411,7 +13559,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 143",
+                  "handleName": "Parameter 147",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11449,7 +13597,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[3]/Parameter 143"
+                  "handleName": "WithName[3]/Parameter 147"
                 }
               },
               "handle remapping": {
@@ -11477,7 +13625,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 144",
+                  "handleName": "Parameter 148",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11515,7 +13663,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[4]/Parameter 144"
+                  "handleName": "WithName[4]/Parameter 148"
                 }
               },
               "handle remapping": {
@@ -11543,7 +13691,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 145",
+                  "handleName": "Parameter 149",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11581,7 +13729,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[5]/Parameter 145"
+                  "handleName": "WithName[5]/Parameter 149"
                 }
               },
               "handle remapping": {
@@ -11609,7 +13757,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 146",
+                  "handleName": "Parameter 150",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11647,7 +13795,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[6]/Parameter 146"
+                  "handleName": "WithName[6]/Parameter 150"
                 }
               },
               "handle remapping": {
@@ -11675,7 +13823,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 147",
+                  "handleName": "Parameter 151",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11713,7 +13861,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[7]/Parameter 147"
+                  "handleName": "WithName[7]/Parameter 151"
                 }
               },
               "handle remapping": {
@@ -11741,7 +13889,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 148",
+                  "handleName": "Parameter 152",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11779,7 +13927,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[8]/Parameter 148"
+                  "handleName": "WithName[8]/Parameter 152"
                 }
               },
               "handle remapping": {
@@ -11807,7 +13955,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 149",
+                  "handleName": "Parameter 153",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11845,7 +13993,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[9]/Parameter 149"
+                  "handleName": "WithName[9]/Parameter 153"
                 }
               },
               "handle remapping": {
@@ -11873,7 +14021,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 150",
+                  "handleName": "Parameter 154",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11911,7 +14059,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[10]/Parameter 150"
+                  "handleName": "WithName[10]/Parameter 154"
                 }
               },
               "handle remapping": {
@@ -11939,7 +14087,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 151",
+                  "handleName": "Parameter 155",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -11977,7 +14125,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[11]/Parameter 151"
+                  "handleName": "WithName[11]/Parameter 155"
                 }
               },
               "handle remapping": {
@@ -12005,7 +14153,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 152",
+                  "handleName": "Parameter 156",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12043,7 +14191,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[12]/Parameter 152"
+                  "handleName": "WithName[12]/Parameter 156"
                 }
               },
               "handle remapping": {
@@ -12071,7 +14219,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 153",
+                  "handleName": "Parameter 157",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12109,7 +14257,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[13]/Parameter 153"
+                  "handleName": "WithName[13]/Parameter 157"
                 }
               },
               "handle remapping": {
@@ -12137,7 +14285,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 154",
+                  "handleName": "Parameter 158",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12175,7 +14323,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[14]/Parameter 154"
+                  "handleName": "WithName[14]/Parameter 158"
                 }
               },
               "handle remapping": {
@@ -12203,7 +14351,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 155",
+                  "handleName": "Parameter 159",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12241,7 +14389,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[15]/Parameter 155"
+                  "handleName": "WithName[15]/Parameter 159"
                 }
               },
               "handle remapping": {
@@ -12269,7 +14417,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 156",
+                  "handleName": "Parameter 160",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12307,7 +14455,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[16]/Parameter 156"
+                  "handleName": "WithName[16]/Parameter 160"
                 }
               },
               "handle remapping": {
@@ -12344,7 +14492,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[ACCENTS]/Parameter 157"
+                  "handleName": "WithName[ACCENTS]/Parameter 161"
                 }
               },
               "handle remapping": {
@@ -12372,7 +14520,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 157",
+                  "handleName": "Parameter 161",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12410,7 +14558,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[1]/Parameter 157"
+                  "handleName": "WithName[1]/Parameter 161"
                 }
               },
               "handle remapping": {
@@ -12438,7 +14586,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 158",
+                  "handleName": "Parameter 162",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12476,7 +14624,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[2]/Parameter 158"
+                  "handleName": "WithName[2]/Parameter 162"
                 }
               },
               "handle remapping": {
@@ -12504,7 +14652,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 159",
+                  "handleName": "Parameter 163",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12542,7 +14690,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[3]/Parameter 159"
+                  "handleName": "WithName[3]/Parameter 163"
                 }
               },
               "handle remapping": {
@@ -12570,7 +14718,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 160",
+                  "handleName": "Parameter 164",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12608,7 +14756,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[4]/Parameter 160"
+                  "handleName": "WithName[4]/Parameter 164"
                 }
               },
               "handle remapping": {
@@ -12636,7 +14784,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 161",
+                  "handleName": "Parameter 165",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12674,7 +14822,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[5]/Parameter 161"
+                  "handleName": "WithName[5]/Parameter 165"
                 }
               },
               "handle remapping": {
@@ -12702,7 +14850,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 162",
+                  "handleName": "Parameter 166",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12740,7 +14888,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[6]/Parameter 162"
+                  "handleName": "WithName[6]/Parameter 166"
                 }
               },
               "handle remapping": {
@@ -12768,7 +14916,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 163",
+                  "handleName": "Parameter 167",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12806,7 +14954,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[7]/Parameter 163"
+                  "handleName": "WithName[7]/Parameter 167"
                 }
               },
               "handle remapping": {
@@ -12834,7 +14982,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 164",
+                  "handleName": "Parameter 168",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12872,7 +15020,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[8]/Parameter 164"
+                  "handleName": "WithName[8]/Parameter 168"
                 }
               },
               "handle remapping": {
@@ -12900,7 +15048,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 165",
+                  "handleName": "Parameter 169",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -12938,7 +15086,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[9]/Parameter 165"
+                  "handleName": "WithName[9]/Parameter 169"
                 }
               },
               "handle remapping": {
@@ -12966,7 +15114,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 166",
+                  "handleName": "Parameter 170",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13004,7 +15152,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[10]/Parameter 166"
+                  "handleName": "WithName[10]/Parameter 170"
                 }
               },
               "handle remapping": {
@@ -13032,7 +15180,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 167",
+                  "handleName": "Parameter 171",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13070,7 +15218,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[11]/Parameter 167"
+                  "handleName": "WithName[11]/Parameter 171"
                 }
               },
               "handle remapping": {
@@ -13098,7 +15246,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 168",
+                  "handleName": "Parameter 172",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13136,7 +15284,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[12]/Parameter 168"
+                  "handleName": "WithName[12]/Parameter 172"
                 }
               },
               "handle remapping": {
@@ -13164,7 +15312,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 169",
+                  "handleName": "Parameter 173",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13202,7 +15350,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[13]/Parameter 169"
+                  "handleName": "WithName[13]/Parameter 173"
                 }
               },
               "handle remapping": {
@@ -13230,7 +15378,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 170",
+                  "handleName": "Parameter 174",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13268,7 +15416,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[14]/Parameter 170"
+                  "handleName": "WithName[14]/Parameter 174"
                 }
               },
               "handle remapping": {
@@ -13296,7 +15444,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 171",
+                  "handleName": "Parameter 175",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13334,7 +15482,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[15]/Parameter 171"
+                  "handleName": "WithName[15]/Parameter 175"
                 }
               },
               "handle remapping": {
@@ -13362,7 +15510,7 @@
                   "offImage": "seg4_off.png",
                   "buttonId": 1,
                   "numButtonsInGroup": 1,
-                  "handleName": "Parameter 172",
+                  "handleName": "Parameter 176",
                   "gestureBehaviour": "Instant"
                 }
               },
@@ -13400,7 +15548,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "WithName[16]/Parameter 172"
+                  "handleName": "WithName[16]/Parameter 176"
                 }
               },
               "handle remapping": {
@@ -13511,7 +15659,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -13548,7 +15696,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -13585,7 +15733,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -13622,7 +15770,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -13659,7 +15807,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -13696,7 +15844,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -13761,7 +15909,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 81"
+                    "value": "Parameter 85"
                   }
                 ]
               },
@@ -13790,7 +15938,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 82"
+                    "value": "Parameter 86"
                   }
                 ]
               },
@@ -13819,7 +15967,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 83"
+                    "value": "Parameter 87"
                   }
                 ]
               },
@@ -13848,7 +15996,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 84"
+                    "value": "Parameter 88"
                   }
                 ]
               },
@@ -13877,7 +16025,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 85"
+                    "value": "Parameter 89"
                   }
                 ]
               },
@@ -13906,7 +16054,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 86"
+                    "value": "Parameter 90"
                   }
                 ]
               },
@@ -13935,7 +16083,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 87"
+                    "value": "Parameter 91"
                   }
                 ]
               },
@@ -13964,7 +16112,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 88"
+                    "value": "Parameter 92"
                   }
                 ]
               },
@@ -13993,7 +16141,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 89"
+                    "value": "Parameter 93"
                   }
                 ]
               },
@@ -14022,7 +16170,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 90"
+                    "value": "Parameter 94"
                   }
                 ]
               },
@@ -14051,7 +16199,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 91"
+                    "value": "Parameter 95"
                   }
                 ]
               },
@@ -14080,7 +16228,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 92"
+                    "value": "Parameter 96"
                   }
                 ]
               },
@@ -14109,7 +16257,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 80"
+                    "value": "Parameter 84"
                   }
                 ]
               },
@@ -14138,7 +16286,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 20"
+                    "value": "Parameter 24"
                   }
                 ]
               },
@@ -14246,7 +16394,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -14283,7 +16431,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -14320,7 +16468,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -14357,7 +16505,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -14394,7 +16542,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -14431,7 +16579,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -14496,7 +16644,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 93"
+                    "value": "Parameter 97"
                   }
                 ]
               },
@@ -14525,7 +16673,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 94"
+                    "value": "Parameter 98"
                   }
                 ]
               },
@@ -14554,7 +16702,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 95"
+                    "value": "Parameter 99"
                   }
                 ]
               },
@@ -14583,7 +16731,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 96"
+                    "value": "Parameter 100"
                   }
                 ]
               },
@@ -14612,7 +16760,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 97"
+                    "value": "Parameter 101"
                   }
                 ]
               },
@@ -14641,7 +16789,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 98"
+                    "value": "Parameter 102"
                   }
                 ]
               },
@@ -14670,7 +16818,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 99"
+                    "value": "Parameter 103"
                   }
                 ]
               },
@@ -14699,7 +16847,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 100"
+                    "value": "Parameter 104"
                   }
                 ]
               },
@@ -14728,7 +16876,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 101"
+                    "value": "Parameter 105"
                   }
                 ]
               },
@@ -14757,7 +16905,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 102"
+                    "value": "Parameter 106"
                   }
                 ]
               },
@@ -14786,7 +16934,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 103"
+                    "value": "Parameter 107"
                   }
                 ]
               },
@@ -14815,7 +16963,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 104"
+                    "value": "Parameter 108"
                   }
                 ]
               },
@@ -15104,7 +17252,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 21"
+                    "value": "Parameter 25"
                   }
                 ]
               },
@@ -15212,7 +17360,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -15249,7 +17397,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -15286,7 +17434,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -15323,7 +17471,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -15360,7 +17508,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -15397,7 +17545,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {
@@ -15462,7 +17610,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 107"
+                    "value": "Parameter 111"
                   }
                 ]
               },
@@ -15491,7 +17639,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 110"
+                    "value": "Parameter 114"
                   }
                 ]
               },
@@ -15520,7 +17668,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 108"
+                    "value": "Parameter 112"
                   }
                 ]
               },
@@ -15549,7 +17697,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 109"
+                    "value": "Parameter 113"
                   }
                 ]
               },
@@ -15578,7 +17726,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 105"
+                    "value": "Parameter 109"
                   }
                 ]
               },
@@ -15621,7 +17769,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 105"
+                    "value": "Parameter 109"
                   }
                 ]
               },
@@ -15664,7 +17812,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 105"
+                    "value": "Parameter 109"
                   }
                 ]
               },
@@ -15698,7 +17846,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 105"
+                    "value": "Parameter 109"
                   }
                 ]
               },
@@ -15732,7 +17880,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 105"
+                    "value": "Parameter 109"
                   }
                 ]
               },
@@ -15761,7 +17909,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -15804,7 +17952,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -15847,7 +17995,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -15890,7 +18038,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -15924,7 +18072,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -15958,7 +18106,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -15992,7 +18140,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 106"
+                    "value": "Parameter 110"
                   }
                 ]
               },
@@ -16100,7 +18248,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -16137,7 +18285,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 174"
+                  "handleName": "Parameter 178"
                 }
               },
               "handle remapping": {
@@ -16174,7 +18322,7 @@
                     "case": "Upper Case"
                   },
                   "type": "Name",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -16211,7 +18359,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 173"
+                  "handleName": "Parameter 177"
                 }
               },
               "handle remapping": {
@@ -16248,7 +18396,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 175"
+                  "handleName": "Parameter 179"
                 }
               },
               "handle remapping": {
@@ -16285,7 +18433,7 @@
                     "case": "Original"
                   },
                   "type": "Value",
-                  "handleName": "Parameter 176"
+                  "handleName": "Parameter 180"
                 }
               },
               "handle remapping": {

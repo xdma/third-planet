@@ -5,10 +5,11 @@
 
 The pages come from ui.json through the SDK's own generator (tools/gen_ui.py). This script then adds the
 status line across the top of every page and moves the 4 x 4 grid down to make room for it, adds the PATTERN
-page's steps and accents under its four knobs, builds the LAYERS page (Mute, Solo, Nudge, Shake a layer),
+page's steps and accents under its four knobs, builds the LAYERS page (Mute, Solo, Nudge, Shake a layer, and
+where each note layer sounds, as a word),
 and builds SKY, the star-chart page (spec 8.1), as the first tab: SKY, PLAY, LAYERS, then ui.json's pages.
 SKY's art comes from gen_art.py and its geometry from layout.py; its Q-Links are MAIN's 16 controls.
-A control of a build switch's parameter (OPTIONAL: Link, TP_LINK) is an empty slot in a build without it.
+A control of a parameter that a build does not have (OPTIONAL: Link, TP_LINK) is an empty slot in that build.
 The status line is live text: `Label` widgets of type Value bound to the plugin's display parameters
 (src/ThirdPlanet.cpp, kDispPad on) and to Piece, with `Name` labels as captions. (A `Label` of
 type Text did not render on the MPC in Kolo's device check, so there is no fixed text.)
@@ -138,9 +139,10 @@ ONE_SHOT = re.compile(r"^(Forget|Next chord|New chords|Shake all|Reset piece|Nud
 LAYERS = [("DRONE", "Drone"), ("SEQ", "Seq"), ("LEAD", "Lead"), ("SEQ 2", "Seq 2"), ("ATMOS", "Atmos"),
           ("SPACE", "Space")]
 LAYER_X0, LAYER_DX, LAYER_Y0, LAYER_DY = 46, 206, 112, 116
+LAYER_OUTS = ("Drone", "Seq", "Lead", "Seq 2")   # the note layers: each has an out (Sound, MIDI, Both)
 
 
-def layers_tab(p, template):
+def layers_tab(p, template, have):
     comps = []
     for c, (title, pname) in enumerate(LAYERS):
         x = LAYER_X0 + c * LAYER_DX
@@ -154,6 +156,12 @@ def layers_tab(p, template):
             y = LAYER_Y0 + r * LAYER_DY
             comps.append(button("%s %s" % (what, pname), h, x, y))
             comps.append(caption("%s %s cap" % (what, pname), what, h, "%d %d 120 30" % (x, y + 50)))
+        if pname in LAYER_OUTS and "%s out" % pname in have:   # where the layer sounds, as a word (it is set on the PLAY page and the layer's own)
+            h = p("%s out" % pname)
+            y = LAYER_Y0 + 4 * LAYER_DY - 6
+            comps.append(caption("out %s cap" % pname, "OUT", h, "%d %d 44 30" % (x, y), MUTED, 18, False))
+            comps.append(entry("out " + pname, "Label", {"version": 1, "textStyle": text_style(20, "SemiBold", TEXT),
+                                                         "type": "Value", "handleName": h}, "%d %d 76 30" % (x + 44, y)))
     return {"version": 1, "tabName": "LAYERS", "fnKeyIndex": 0, "fnKeySubIndex": 0,
             "componentDefinition": dict(template, componentsData=comps), "qlinkBoundsData": []}
 
@@ -389,7 +397,9 @@ def sky_qlinks(c):
 
 # Parameters only some builds have (src/tp_features.h): in a build without one, its ui.json control is an empty
 # slot, so the skin is the one before it, byte for byte (tests/link_null.sh).
-OPTIONAL = {"Link"}
+# The layers' outs are in every build of this tree; only the link baseline's parameter list lacks them, which
+# tests/link_null.sh runs this script on, to show that they are all that the skin gained.
+OPTIONAL = {"Link"} | {"%s out" % n for n in LAYER_OUTS}
 
 
 def ui_for(plist, ui_path, tmpdir):
@@ -441,7 +451,7 @@ def main():
         names = [t["tabName"] for t in tabs]
         pat = tabs[names.index("PATTERN")]["componentDefinition"]["componentsData"]
         pat[:] = [c for c in pat if not c["componentData"]["name"].startswith("status")] + pattern_steps(p) + status_line(index_of)
-        layers = layers_tab(p, tabs[0]["componentDefinition"])
+        layers = layers_tab(p, tabs[0]["componentDefinition"], index_of)
         layers["componentDefinition"]["componentsData"].extend(status_line(index_of))
         # SKY uses gen_ui's overlays and the choice texts of MAIN's menus, which other pages must still bring.
         pd = tui["pageData"]

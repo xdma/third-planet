@@ -1,0 +1,584 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// MIDI out per layer, without the plugin (src/midi_out.h, src/midi_port.h; docs/v1.1-design.md section 3):
+//   1. the filter of the engine's MIDI out: with every layer on Sound nothing passes; a layer on MIDI or Both passes
+//      its note-ons, the note-offs of notes that went out and CC 123, on its channel; clock, transport, channels
+//      5..16 and every other message are dropped;
+//   2. the ring: order kept, a full ring refuses (counted, and every note asked to be let go);
+//   3. a layer back on Sound: a note-off for each of its notes still on, then CC 123; the engine's CC 123 the same;
+//   4. the feedback guard: an event sent is dropped once when it comes back within 250 ms, on any channel; not
+//      after that, not twice, and nothing is dropped with nothing sent;
+//   5. the port against a fake ALSA sequencer: the client "Third Planet", the port "Out" (read + subscribe read),
+//      each event as ALSA's note-on, note-off or controller event with its channel, direct to the subscribers;
+//      a busy sequencer (-EAGAIN) loses nothing and keeps the order; a failed send closes the client and a new one
+//      comes 2 s later; a request lets go of every note sent and no other; the end sends what is left, lets go and
+//      closes; with no libasound the ring is still emptied;
+//   6. the thread: 100 starts and stops while events are pushed, nothing left open; the process's port is made by
+//      the first acquire() and ended by the last release().
+// Built alone, under ASan and UBSan (tests/all.sh):
+//   c++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -I plugins/ThirdPlanet/src \
+//       plugins/ThirdPlanet/tests/test_midi_port.cpp plugins/ThirdPlanet/src/midi_port.cpp \
+//       plugins/ThirdPlanet/src/link_alsa.cpp -o plugins/ThirdPlanet/build/tests/test_midi_port
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <mutex>
+#include <string>
+#include <thread>
+#include <vector>
+
+#include "link_alsa.h"
+#include "midi_out.h"
+#include "midi_port.h"
+
+namespace {
+
+using namespace tp::midiout;
+using tp::link::SeqApi;
+using tp::link::SeqEvent;
+
+int fails = 0;
+#define CHECK(c, ...) do { if (!(c)) { std::printf("FAIL %s:%d: ", __FILE__, __LINE__); std::printf(__VA_ARGS__); std::printf("\n"); fails++; } } while (0)
+
+std::vector<uint32_t> drain()
+{
+    std::vector<uint32_t> v;
+    uint32_t e;
+    while (take(e)) v.push_back(e);
+    return v;
+}
+std::string show(const std::vector<uint32_t>& v)
+{
+    std::string s;
+    char b[32];
+    for (uint32_t e : v)
+    {
+        std::snprintf(b, sizeof b, "%02X %u %u, ", statusOf(e), d1Of(e), d2Of(e));
+        s += b;
+    }
+    return s;
+}
+using Evs = std::vector<uint32_t>;
+
+void filter()
+{
+    std::printf("1. the filter\n");
+    resetForTest();
+    // every layer on Sound: nothing, whatever the engine sends
+    for (uint32_t ch = 0; ch < 16; ++ch)
+    {
+        fromEngine(0x90 | ch, 60, 100), fromEngine(0x80 | ch, 60, 0), fromEngine(0xB0 | ch, 123, 0);
+        fromEngine(0xB0 | ch, 7, 100), fromEngine(0xE0 | ch, 0, 64);
+    }
+    for (uint32_t st : {0xF8u, 0xFAu, 0xFBu, 0xFCu, 0xFEu, 0xF0u}) fromEngine(st, 0, 0);
+    Evs got = drain();
+    CHECK(got.empty(), "every layer on Sound: %zu events pushed (%s)", got.size(), show(got).c_str());
+    CHECK(!anyMidi() && !state().active.load(), "every layer on Sound, but anyMidi");
+    CHECK(!isEcho(0x90, 60, 100), "nothing sent, yet a note is taken for an echo");
+
+    // each layer alone on MIDI, then on Both: only its channel
+    for (int mode : {kMidi, kBoth})
+        for (int l = 0; l < kLayers; ++l)
+        {
+            resetForTest();
+            setMode(l, mode);
+            CHECK(anyMidi() && state().active.load(), "layer %d on %d: not active", l, mode);
+            for (uint32_t ch = 0; ch < 16; ++ch) fromEngine(0x90 | ch, 60 + ch, 70 + ch);
+            for (uint32_t st : {0xF8u, 0xFAu, 0xFBu, 0xFCu}) fromEngine(st, 0, 0);
+            for (uint32_t ch = 0; ch < 16; ++ch) fromEngine(0xB0 | ch, 7, 100), fromEngine(0xE0 | ch, 0, 64), fromEngine(0xC0 | ch, 3, 0);
+            for (uint32_t ch = 0; ch < 16; ++ch) fromEngine(0x80 | ch, 60 + ch, 0);
+            got = drain();
+            const Evs want = {pack(0x90 | l, 60 + l, 70 + l), pack(0x80 | l, 60 + l, 0)};
+            CHECK(got == want, "layer %d on %d: got %s", l, mode, show(got).c_str());
+        }
+
+    // a note-on with velocity 0 is a note-off; the off of a note that never went out is dropped
+    resetForTest();
+    setMode(2, kMidi);
+    fromEngine(0x82, 50, 0);                           // never on
+    fromEngine(0x92, 50, 90), fromEngine(0x92, 50, 0); // on, off as a note-on of velocity 0
+    fromEngine(0x82, 50, 0);                           // off again: nothing
+    got = drain();
+    CHECK((got == Evs{pack(0x92, 50, 90), pack(0x82, 50, 0)}), "velocity 0 and stray offs: got %s", show(got).c_str());
+
+    // a note that began while the layer was on Sound: its off is not sent after the layer goes to MIDI
+    resetForTest();
+    fromEngine(0x91, 40, 100);
+    setMode(1, kMidi);
+    fromEngine(0x81, 40, 0);
+    fromEngine(0x91, 41, 100);
+    got = drain();
+    CHECK((got == Evs{pack(0x91, 41, 100)}), "a note from before MIDI: got %s", show(got).c_str());
+
+    // the same note on twice (two voices): two offs pass, a third does not
+    resetForTest();
+    setMode(1, kBoth);
+    fromEngine(0x91, 40, 100), fromEngine(0x91, 40, 90), fromEngine(0x81, 40, 0), fromEngine(0x81, 40, 0), fromEngine(0x81, 40, 0);
+    got = drain();
+    CHECK(got.size() == 4, "a note twice: %zu events (%s)", got.size(), show(got).c_str());
+}
+
+void ring()
+{
+    std::printf("2. the ring\n");
+    resetForTest();
+    setMode(0, kMidi);
+    for (uint32_t i = 0; i < 1000; ++i) fromEngine(0x90, i % 128, 1 + i % 127);
+    Evs got = drain();
+    bool order = got.size() == 1000;
+    for (uint32_t i = 0; order && i < 1000; ++i) order = got[i] == pack(0x90, i % 128, 1 + i % 127);
+    CHECK(order, "1000 events: %zu taken, or out of order", got.size());
+    CHECK(state().dropped.load() == 0 && state().allOff.load() == 0, "drops with room in the ring");
+
+    for (uint32_t i = 0; i < 1024 + 10; ++i) fromEngine(0x90, 1, 100);
+    CHECK(state().dropped.load() == 10, "a full ring: %u dropped, not 10", state().dropped.load());
+    CHECK(state().allOff.load() == 10, "a full ring: %u requests to let go", state().allOff.load());
+    got = drain();
+    CHECK(got.size() == 1024, "a full ring held %zu", got.size());
+    fromEngine(0x90, 2, 100);
+    got = drain();
+    CHECK(got.size() == 1, "after the overflow the ring takes again: %zu", got.size());
+
+    // two threads: every event arrives, in order
+    resetForTest();
+    setMode(0, kMidi);
+    std::vector<uint32_t> seen;
+    std::atomic<bool> done{false};
+    std::thread consumer([&] {
+        uint32_t e;
+        while (!done.load() || !state().ring.empty())
+            if (take(e)) seen.push_back(e);
+    });
+    const uint32_t kN = 200000;
+    uint32_t pushed = 0;
+    for (uint32_t i = 0; i < kN; ++i)
+    {
+        const uint32_t e = pack(0x90, i & 127, 1 + (i >> 7) % 127);
+        while (!state().ring.push(e)) std::this_thread::yield();
+        ++pushed;
+    }
+    done.store(true);
+    consumer.join();
+    bool ok = seen.size() == pushed;
+    for (uint32_t i = 0; ok && i < kN; ++i) ok = seen[i] == pack(0x90, i & 127, 1 + (i >> 7) % 127);
+    CHECK(ok, "two threads: %zu of %u, or out of order", seen.size(), pushed);
+}
+
+void modeChange()
+{
+    std::printf("3. back to Sound, and the engine's CC 123\n");
+    resetForTest();
+    setMode(0, kMidi), setMode(1, kBoth);
+    fromEngine(0x90, 48, 70), fromEngine(0x90, 52, 70), fromEngine(0x90, 55, 70);
+    fromEngine(0x91, 72, 100);
+    drain();
+    setMode(0, kSound);
+    Evs got = drain();
+    CHECK((got == Evs{pack(0x80, 48, 0), pack(0x80, 52, 0), pack(0x80, 55, 0), pack(0xB0, 123, 0)}),
+          "the Drone back on Sound: got %s", show(got).c_str());
+    CHECK(anyMidi(), "the Sequence is still on Both");
+    fromEngine(0x80, 48, 0), fromEngine(0x80, 52, 0);   // the engine's own offs, later: the layer no longer sends
+    fromEngine(0x90, 60, 70);
+    fromEngine(0xB0, 123, 0);                           // ... nor its CC 123
+    got = drain();
+    CHECK(got.empty(), "the Drone on Sound still sends: %s", show(got).c_str());
+    setMode(0, kSound);
+    CHECK(drain().empty(), "Sound set again sends something");
+
+    // MIDI to Both and back: nothing is let go (the notes still go out)
+    setMode(1, kMidi);
+    got = drain();
+    CHECK(got.empty(), "Both to MIDI: got %s", show(got).c_str());
+
+    // the engine's CC 123 (a stop, its MIDI switch off): the notes let go, then CC 123
+    fromEngine(0xB1, 123, 0);
+    got = drain();
+    CHECK((got == Evs{pack(0x81, 72, 0), pack(0xB1, 123, 0)}), "the engine's CC 123: got %s", show(got).c_str());
+    fromEngine(0x81, 72, 0);
+    CHECK(drain().empty(), "a note let go by CC 123 is let go again");
+    fromEngine(0xB9, 123, 0), fromEngine(0xB0, 123, 0), fromEngine(0xB2, 123, 0), fromEngine(0xB3, 123, 0);
+    got = drain();
+    CHECK(got.empty(), "CC 123 on channel 10 or a layer on Sound: got %s", show(got).c_str());
+
+    // flushAll (a power-on): every layer's notes
+    setMode(2, kMidi), setMode(3, kMidi);
+    fromEngine(0x92, 64, 90), fromEngine(0x93, 36, 110);
+    drain();
+    flushAll();
+    got = drain();
+    CHECK((got == Evs{pack(0xB1, 123, 0), pack(0x82, 64, 0), pack(0xB2, 123, 0), pack(0x83, 36, 0), pack(0xB3, 123, 0)}),
+          "flushAll: got %s", show(got).c_str());
+    setMode(1, kSound), setMode(2, kSound), setMode(3, kSound);
+    CHECK(!anyMidi() && !state().active.load(), "every layer back on Sound, but anyMidi");
+}
+
+void echo()
+{
+    std::printf("4. the feedback guard\n");
+    resetForTest();
+    CHECK(!isEcho(0x90, 60, 100) && !isEcho(0xB0, 123, 0), "nothing sent: an echo");
+    setMode(2, kBoth);
+    fromEngine(0x92, 60, 90);
+    tick(256);
+    CHECK(!isEcho(0x90, 61, 90), "another note is taken for the echo");
+    CHECK(!isEcho(0x80, 60, 0), "the note's off is taken for the echo of its on");
+    CHECK(isEcho(0x92, 60, 90), "the note's echo is not recognised");
+    CHECK(!isEcho(0x92, 60, 90), "the echo is dropped twice");
+    fromEngine(0x82, 60, 0);
+    tick(256);
+    CHECK(isEcho(0x90, 60, 0), "the off's echo, as a note-on of velocity 0 on channel 1, is not recognised");
+
+    // on another channel (the MPC may hand it over on the track's), and with another velocity
+    fromEngine(0x92, 62, 90);
+    CHECK(isEcho(0x9A, 62, 127), "the echo on another channel is not recognised");
+
+    // 250 ms: within, an echo; after, a note of the player's
+    fromEngine(0x92, 64, 90);
+    tick(11025);
+    CHECK(isEcho(0x92, 64, 90), "an echo after 250 ms exactly is not recognised");
+    fromEngine(0x92, 65, 90);
+    tick(11026);
+    CHECK(!isEcho(0x92, 65, 90), "a note 250 ms and a sample later is taken for an echo");
+
+    // the same note sent twice: two echoes, not three; its own channel's first
+    setMode(1, kBoth);
+    fromEngine(0x91, 70, 100), fromEngine(0x92, 70, 90);
+    CHECK(isEcho(0x92, 70, 90) && isEcho(0x91, 70, 100) && !isEcho(0x91, 70, 100), "two notes sent: not exactly two echoes");
+    fromEngine(0x91, 71, 100), fromEngine(0x92, 71, 90);
+    CHECK(isEcho(0x92, 71, 90), "the Lead's echo");
+    CHECK(state().echo[(state().echoNext - 2) % kEchoSlots].kind == kEchoOn, "the Lead's echo took the Sequence's memory");
+    CHECK(isEcho(0x91, 71, 100), "the Sequence's echo");
+
+    // CC 123 (it would let go of every pad held)
+    fromEngine(0xB2, 123, 0);
+    CHECK(isEcho(0xB0, 123, 0) && !isEcho(0xB0, 123, 0), "CC 123: not exactly one echo");
+    CHECK(isEcho(0x80, 62, 0) && isEcho(0x82, 71, 0), "the note-offs sent with CC 123 are not remembered");
+    CHECK(!isEcho(0xB0, 120, 0) && !isEcho(0xB0, 7, 0) && !isEcho(0xE0, 0, 64), "another message is taken for an echo");
+
+    // what a layer on Sound does not send is not remembered
+    setMode(1, kSound), setMode(2, kSound);
+    while (isEcho(0x80, 70, 0) || isEcho(0x80, 71, 0) || isEcho(0xB0, 123, 0)) {}
+    tick(20000);
+    fromEngine(0x91, 80, 100);
+    CHECK(!isEcho(0x91, 80, 100), "a note not sent is taken for an echo");
+
+    // more than the memory holds: the newest kEchoSlots are remembered
+    setMode(0, kMidi);
+    for (int i = 0; i < kEchoSlots + 20; ++i) fromEngine(0x90, (uint32_t)(i % 128), 70);
+    drain();
+    int n = 0;
+    for (int i = 0; i < kEchoSlots + 20; ++i) n += isEcho(0x90, (uint32_t)(i % 128), 70) ? 1 : 0;
+    CHECK(n == kEchoSlots, "%d echoes recognised of %d remembered", n, kEchoSlots);
+    setMode(0, kSound);
+    drain();
+}
+
+// ---- the fake sequencer (SeqApi has no context pointer: one global, under a mutex) ----
+struct Fake
+{
+    std::mutex m;
+    std::vector<SeqEvent> sent;
+    std::string name, portName;
+    unsigned caps = 0, type = 0;
+    std::atomic<int> opens{0}, closes{0};   // (read while the port's thread runs)
+    int mode = 0;
+    int busy = 0;        // the next `busy` sends return -EAGAIN
+    int fail = 0;        // not 0: the next send returns it, once
+    bool open = false, nonblocking = false;
+    int sendsWhileClosed = 0;
+    void reset()
+    {
+        std::lock_guard<std::mutex> l(m);
+        sent.clear(), name.clear(), portName.clear();
+        caps = type = 0, opens = 0, closes = 0, mode = busy = fail = sendsWhileClosed = 0, open = nonblocking = false;
+    }
+    std::vector<SeqEvent> taken()
+    {
+        std::lock_guard<std::mutex> l(m);
+        std::vector<SeqEvent> v;
+        v.swap(sent);
+        return v;
+    }
+} fake;
+
+int fOpen(void** h, const char*, int mode, int)
+{
+    std::lock_guard<std::mutex> l(fake.m);
+    fake.opens++, fake.open = true, fake.mode = mode;
+    *h = &fake;
+    return 0;
+}
+int fClose(void*)
+{
+    std::lock_guard<std::mutex> l(fake.m);
+    fake.closes++, fake.open = false;
+    return 0;
+}
+int fSetName(void*, const char* n)
+{
+    std::lock_guard<std::mutex> l(fake.m);
+    fake.name = n;
+    return 0;
+}
+int fCreatePort(void*, const char* n, unsigned caps, unsigned type)
+{
+    std::lock_guard<std::mutex> l(fake.m);
+    fake.portName = n, fake.caps = caps, fake.type = type;
+    return 3;
+}
+int fOutputDirect(void*, void* evp)
+{
+    std::lock_guard<std::mutex> l(fake.m);
+    if (!fake.open) { fake.sendsWhileClosed++; return -9; }
+    if (fake.busy > 0) { fake.busy--; return -tp::link::kSeqEAgain; }
+    if (fake.fail) { const int r = fake.fail; fake.fail = 0; return r; }
+    SeqEvent ev;
+    std::memcpy(&ev, evp, sizeof ev);
+    fake.sent.push_back(ev);
+    return 0;
+}
+int fNonblock(void*, int on)
+{
+    std::lock_guard<std::mutex> l(fake.m);
+    fake.nonblocking = on != 0;
+    return 0;
+}
+int fConnect(void*, int, int, int) { return 0; }
+int fInput(void*, void**) { return -tp::link::kSeqEAgain; }
+int fFind(const char*) { return -1; }
+SeqApi fakeApi()
+{
+    SeqApi a;
+    a.ok = true;
+    a.open = fOpen, a.close = fClose, a.setName = fSetName, a.createPort = fCreatePort, a.outputDirect = fOutputDirect;
+    a.connectTo = fConnect, a.connectFrom = fConnect, a.nonblock = fNonblock, a.input = fInput, a.findClient = fFind;
+    return a;
+}
+SeqApi noAlsa() { return SeqApi{}; }
+
+// An event as the fake took it, back as status | d1 << 8 | d2 << 16; 0 for anything not as it must be.
+uint32_t wire(const SeqEvent& e)
+{
+    using namespace tp::link;
+    if (e.queue != kSeqQueueDirect || e.dest.client != kSeqAddrSubscribers || e.dest.port != kSeqAddrUnknown ||
+        e.source.port != 3 || e.flags != 0)
+        return 0;
+    if (e.type == kSeqEvNoteOn) return pack(0x90 | e.data.note.channel, e.data.note.note, e.data.note.velocity);
+    if (e.type == kSeqEvNoteOff) return pack(0x80 | e.data.note.channel, e.data.note.note, e.data.note.velocity);
+    if (e.type == kSeqEvController)
+        return pack(0xB0 | e.data.control.channel, e.data.control.param, (uint32_t)e.data.control.value);
+    return 0;
+}
+Evs wires()
+{
+    Evs v;
+    for (const SeqEvent& e : fake.taken()) v.push_back(wire(e));
+    return v;
+}
+
+void port()
+{
+    using namespace tp::link;
+    std::printf("5. the port\n");
+    resetForTest();
+    fake.reset();
+    {
+        // a request made before the port was is not the port's: its first notes are not let go at once
+        requestAllOff();
+        setMode(0, kMidi);
+        fromEngine(0x90, 40, 70);
+        Port early(fakeApi());
+        early.poll(0.0);
+        Evs first = wires();
+        CHECK((first == Evs{pack(0x90, 40, 70)}), "a port's first note: %s", show(first).c_str());
+        early.finish();
+        wires();
+        fake.reset();
+        resetForTest();
+    }
+    {
+        Port p(fakeApi());
+        p.poll(0.0);
+        CHECK(p.isOpen() && fake.opens.load() == 1 && fake.name == "Third Planet" && fake.portName == "Out",
+              "the client '%s', the port '%s', %d opens", fake.name.c_str(), fake.portName.c_str(), fake.opens.load());
+        CHECK(fake.caps == (unsigned)(kSeqCapRead | kSeqCapSubsRead), "the port's capabilities are %#x", fake.caps);
+        CHECK(fake.type == (unsigned)(kSeqTypeMidiGeneric | kSeqTypeApplication), "the port's type is %#x", fake.type);
+        CHECK(fake.nonblocking && fake.mode == kSeqOpenDuplex, "the client blocks, or its mode is %d", fake.mode);
+        CHECK(wires().empty(), "an open port sends by itself");
+
+        // the events, as ALSA's
+        setMode(0, kMidi), setMode(1, kBoth), setMode(2, kMidi), setMode(3, kMidi);
+        fromEngine(0x90, 48, 70), fromEngine(0x91, 72, 127), fromEngine(0x92, 60, 90), fromEngine(0x93, 36, 1);
+        fromEngine(0x81, 72, 0);
+        p.poll(1.0);
+        Evs got = wires();
+        CHECK((got == Evs{pack(0x90, 48, 70), pack(0x91, 72, 127), pack(0x92, 60, 90), pack(0x93, 36, 1), pack(0x81, 72, 0)}),
+              "the events on the wire: %s", show(got).c_str());
+        CHECK(p.sent.load() == 5, "%u sent", p.sent.load());
+
+        // busy: nothing lost, the order kept
+        fromEngine(0x91, 73, 100), fromEngine(0x91, 74, 100), fromEngine(0x91, 75, 100);
+        { std::lock_guard<std::mutex> l(fake.m); fake.busy = 2; }
+        p.poll(2.0);
+        CHECK(wires().empty(), "a busy sequencer took something");
+        p.poll(3.0);
+        CHECK(wires().empty(), "a busy sequencer took something (2)");
+        p.poll(4.0);
+        got = wires();
+        CHECK((got == Evs{pack(0x91, 73, 100), pack(0x91, 74, 100), pack(0x91, 75, 100)}), "after busy: %s", show(got).c_str());
+
+        // a request: every note sent and not let go, no other (72 was let go)
+        requestAllOff();
+        p.poll(5.0);
+        got = wires();
+        CHECK((got == Evs{pack(0x80, 48, 0), pack(0x81, 73, 0), pack(0x81, 74, 0), pack(0x81, 75, 0), pack(0x82, 60, 0), pack(0x83, 36, 0)}),
+              "let go on request: %s", show(got).c_str());
+        p.poll(6.0);
+        CHECK(wires().empty(), "let go twice");
+        // ... busy in the middle of it: the rest in the next round
+        fromEngine(0x91, 80, 100), fromEngine(0x91, 81, 100);
+        p.poll(7.0);
+        wires();
+        requestAllOff();
+        { std::lock_guard<std::mutex> l(fake.m); fake.busy = 1; }
+        p.poll(8.0);
+        p.poll(9.0);
+        got = wires();
+        CHECK((got == Evs{pack(0x81, 80, 0), pack(0x81, 81, 0)}), "let go through a busy sequencer: %s", show(got).c_str());
+
+        // a send fails: the client closed, a new one 2 s later; what was pushed meanwhile is gone
+        fromEngine(0x91, 82, 100);
+        { std::lock_guard<std::mutex> l(fake.m); fake.fail = -19; }
+        p.poll(10.0);
+        CHECK(!p.isOpen() && fake.closes.load() == 1 && p.sendErrors.load() == 1, "a failed send: open %d, closes %d, errors %u",
+              (int)p.isOpen(), fake.closes.load(), p.sendErrors.load());
+        fromEngine(0x91, 83, 100);
+        p.poll(1000.0);
+        CHECK(!p.isOpen() && fake.opens.load() == 1, "a new client before 2 s");
+        p.poll(2010.0);
+        CHECK(p.isOpen() && fake.opens.load() == 2, "no new client after 2 s (opens %d)", fake.opens.load());
+        CHECK(wires().empty() && fake.sendsWhileClosed == 0, "sent with no client");
+
+        // the end: what the ring holds, then every note let go, then closed
+        fromEngine(0x91, 84, 100), fromEngine(0x92, 61, 90);
+        p.finish();
+        got = wires();
+        CHECK((got == Evs{pack(0x91, 84, 100), pack(0x92, 61, 90), pack(0x81, 84, 0), pack(0x82, 61, 0)}), "the end: %s", show(got).c_str());
+        CHECK(!p.isOpen() && fake.closes.load() == 2, "the end leaves the client open");
+    }
+    CHECK(fake.opens.load() == fake.closes.load(), "%d opens, %d closes", fake.opens.load(), fake.closes.load());
+
+    // a port never finished closes its client when it goes
+    fake.reset();
+    {
+        Port p(fakeApi());
+        p.poll(0.0);
+    }
+    CHECK(fake.opens.load() == 1 && fake.closes.load() == 1, "a port dropped: %d opens, %d closes", fake.opens.load(), fake.closes.load());
+
+    // no libasound: the ring is emptied, nothing else
+    fake.reset();
+    resetForTest();
+    setMode(0, kMidi);
+    {
+        Port p(noAlsa());
+        for (uint32_t i = 0; i < 2000; ++i)
+        {
+            fromEngine(0x90, i % 128, 70);
+            if (i % 100 == 99) p.poll((double)i);
+        }
+        requestAllOff();
+        p.poll(3000.0);
+        p.finish();
+        CHECK(!p.isOpen() && state().ring.empty() && state().dropped.load() == 0, "no libasound: the ring is not emptied");
+    }
+    CHECK(fake.opens.load() == 0, "no libasound, yet a client was opened");
+}
+
+SeqApi loadFake() { return fakeApi(); }
+
+void threads()
+{
+    std::printf("6. the thread\n");
+    using clock = std::chrono::steady_clock;
+    resetForTest();
+    fake.reset();
+    setMode(1, kMidi);
+    const auto t0 = clock::now();
+    uint32_t pushed = 0;
+    for (int k = 0; k < 100; ++k)
+    {
+        Port p(&loadFake);
+        p.start();
+        p.start();   // (twice: one thread)
+        for (int i = 0; i < 50; ++i) fromEngine(i & 1 ? 0x81 : 0x91, 60 + (uint32_t)(i / 2) % 12, 100), ++pushed;
+        if (k % 10 == 0) std::this_thread::sleep_for(std::chrono::milliseconds(3));
+        p.stop();
+        p.stop();
+    }
+    const double secs = std::chrono::duration<double>(clock::now() - t0).count();
+    CHECK(secs < 20.0, "100 starts and stops took %.1f s", secs);
+    CHECK(fake.opens.load() == fake.closes.load() && fake.opens.load() == 100, "%d opens, %d closes", fake.opens.load(), fake.closes.load());
+    CHECK(state().ring.empty() && state().dropped.load() == 0, "events left in the ring, or dropped (%u)", state().dropped.load());
+    // every note on the wire is let go: each stop() ends with the notes off
+    int on[128] = {};
+    size_t count = 0;
+    for (const SeqEvent& e : fake.taken())
+    {
+        const uint32_t w = wire(e);
+        ++count;
+        if ((statusOf(w) & 0xF0) == 0x90) on[d1Of(w)]++;
+        else if ((statusOf(w) & 0xF0) == 0x80 && on[d1Of(w)] > 0) on[d1Of(w)]--;
+    }
+    int left = 0;
+    for (int n : on) left += n;
+    CHECK(count >= pushed && left == 0, "%zu events on the wire of %u pushed, %d notes left on", count, pushed, left);
+
+    // a thread that cannot be made: no hang, and the port goes quietly
+    {
+        Port p(&loadFake);
+        p.failStart = true;
+        p.start();
+        p.stop();
+    }
+
+    // the process's port: the first acquire() makes it, the last release() ends it
+    fake.reset();
+    resetForTest();
+    setLoaderForTest(&loadFake);
+    CHECK(users() == 0, "%d users at the start", users());
+    acquire();
+    acquire();
+    setMode(2, kMidi);
+    fromEngine(0x92, 67, 90);
+    for (int i = 0; i < 2000 && (fake.opens.load() == 0 || !state().ring.empty()); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    CHECK(fake.opens.load() == 1 && users() == 2, "two users: %d clients", fake.opens.load());
+    release();
+    CHECK(fake.closes.load() == 0 && users() == 1, "the port ended with a user left");
+    release();
+    CHECK(fake.closes.load() == 1 && users() == 0, "the last release left the port (closes %d)", fake.closes.load());
+    Evs got = wires();
+    CHECK((got == Evs{pack(0x92, 67, 90), pack(0x82, 67, 0)}), "the process's port: %s", show(got).c_str());
+    release();   // (one too many: nothing)
+    CHECK(users() == 0, "a release too many counts");
+    acquire();
+    for (int i = 0; i < 2000 && fake.opens.load() < 2; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    CHECK(fake.opens.load() == 2, "a new first user: no new port");
+    release();
+    CHECK(fake.opens.load() == fake.closes.load(), "%d opens, %d closes", fake.opens.load(), fake.closes.load());
+    setLoaderForTest(nullptr);
+}
+
+} // namespace
+
+int main()
+{
+    filter();
+    ring();
+    modeChange();
+    echo();
+    port();
+    threads();
+    std::printf(fails ? "FAILED (%d)\n" : "test_midi_port: all passed\n", fails);
+    return fails ? 1 : 0;
+}

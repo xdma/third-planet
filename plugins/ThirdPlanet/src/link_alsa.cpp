@@ -1,9 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Third Planet: libasound, dlopen()ed (link_alsa.h).
-#include "tp_features.h"
-
-#if TP_LINK
-
 #include "link_alsa.h"
 
 #include <cstdio>
@@ -72,5 +68,3 @@ SeqApi loadAlsa()
 }
 
 } // namespace tp::link
-
-#endif // TP_LINK

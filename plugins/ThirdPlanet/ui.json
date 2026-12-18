@@ -15,7 +15,11 @@
         { "param": "Keys", "widget": "switch" },
         { "param": "Pad base", "widget": "knob" },
         { "param": "Sync", "widget": "switch" },
-        { "param": "Link", "widget": "switch" }
+        { "param": "Link", "widget": "switch" },
+        { "param": "Drone out", "widget": "switch" },
+        { "param": "Seq out", "widget": "switch" },
+        { "param": "Lead out", "widget": "switch" },
+        { "param": "Seq 2 out", "widget": "switch" }
       ]
     },
     {
@@ -34,7 +38,7 @@
         { "param": "Drone rate", "widget": "knob" },
         { "param": "Drone intro", "widget": "knob" },
         { "param": "Drone voice", "widget": "slider", "overlay": "menu" },
-        "empty",
+        { "param": "Drone out", "widget": "switch" },
         "empty",
         "empty"
       ]
@@ -76,7 +80,7 @@
         { "param": "Lead rate", "widget": "knob" },
         { "param": "Lead intro", "widget": "knob" },
         { "param": "Lead voice", "widget": "slider", "overlay": "menu" },
-        "empty",
+        { "param": "Lead out", "widget": "switch" },
         "empty",
         "empty"
       ]
@@ -96,7 +100,7 @@
         { "param": "Seq2 time", "widget": "knob" },
         { "param": "Seq2 rate", "widget": "knob" },
         { "param": "Seq2 intro", "widget": "knob" },
-        "empty",
+        { "param": "Seq 2 out", "widget": "switch" },
         "empty",
         "empty",
         "empty"

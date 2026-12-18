@@ -12,6 +12,7 @@
 #pragma once
 
 #include "app_api.h"
+#include "midi_out.h"
 #include "tp_features.h"
 
 extern "C" {
@@ -31,6 +32,8 @@ enum class Kind
     Link,      // Third Planet's own: Harmony Link, lead the link receiver's harmony (TP_LINK; the parameter only then)
     KeyMode,   // Third Planet's own: what MIDI notes play (Pads: the three pad banks; Lead: the Lead)
     PadBase,   // Third Planet's own: the pad banks' first note
+    LayerOut,  // Third Planet's own: where a note layer sounds (code: 0 Drone, 1 Sequence, 2 Lead, 3 Sequence 2):
+               // Sound (its own voice), MIDI (its notes to the port "Third Planet Out", its voice silent), Both
     Switch,    // a two-way switch for an FM-1 state (code: Sw*): tp::app's setter and its readout
     Action,    // a one-shot (code: Act*): acts once on a change to On, then goes back to Off
     Step,      // the Pattern lane's step (code: 0..15)
@@ -80,6 +83,10 @@ constexpr ParamDef kParams[] = {
 #endif
     {"keymode", "Keys", Kind::KeyMode, 0},
     {"pad_base", "Pad base", Kind::PadBase, 0},
+    {"drone_out", "Drone out", Kind::LayerOut, 0},
+    {"seq_out", "Seq out", Kind::LayerOut, 1},
+    {"lead_out", "Lead out", Kind::LayerOut, 2},
+    {"seq2_out", "Seq 2 out", Kind::LayerOut, 3},
     {"lvl_atmos", "Atmosphere", Kind::Knob, P_CRACKLE},
     {"tune", nullptr, Kind::Knob, P_TUNE},
     // Drone (ENV)
@@ -229,5 +236,6 @@ constexpr ParamDef kParams[] = {
 };
 
 constexpr int kNumControls = (int)(sizeof(kParams) / sizeof(kParams[0]));
+static_assert(tp::midiout::kLayers == 4, "a LayerOut parameter for each of the engine's four MIDI channels");
 
 } // namespace tp

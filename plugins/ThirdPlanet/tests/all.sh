@@ -8,12 +8,12 @@ cd "$(dirname "$0")/../../.." || exit 1
 T=plugins/ThirdPlanet
 B=$T/build/tests
 mkdir -p "$B"
-BASE_SRC="$T/src/app_unit.cpp $T/src/engine_unit.cpp $T/src/power.cpp $T/src/sky.cpp"
+BASE_SRC="$T/src/app_unit.cpp $T/src/engine_unit.cpp $T/src/power.cpp $T/src/sky.cpp $T/src/link_alsa.cpp $T/src/midi_port.cpp"
 status=0
 for c in ${1:-0 1}; do
     SRC=$BASE_SRC
-    [ "$c" = 1 ] && SRC="$BASE_SRC $T/src/link_codec.cpp $T/src/link_capture.cpp $T/src/link_alsa.cpp $T/src/link_worker.cpp"   # (compiled out with TP_LINK=0: #if TP_LINK inside)
-    TESTS="test_plugin test_controls test_equiv test_display test_screen test_sync"
+    [ "$c" = 1 ] && SRC="$BASE_SRC $T/src/link_codec.cpp $T/src/link_capture.cpp $T/src/link_worker.cpp"   # (compiled out with TP_LINK=0: #if TP_LINK inside)
+    TESTS="test_plugin test_controls test_equiv test_display test_screen test_sync test_midi_out"
     [ "$c" = 1 ] && TESTS="$TESTS test_link"   # (Harmony Link's capture: TP_LINK=1 only)
     for t in $TESTS; do
         c++ -std=c++17 -O2 -DTP_LINK=$c -I$T/src -Ideps/mpc-plugin-sdk/framework $T/tests/$t.cpp $SRC \
@@ -33,6 +33,17 @@ for c in ${1:-0 1}; do
         echo "test_fuzz (TP_LINK=$c): passed"
     else
         echo "test_fuzz (TP_LINK=$c): FAILED"; tail -5 $B/test_fuzz_$c.log; status=1
+    fi
+    if [ "$c" = 0 ]; then   # MIDI out's filter, ring, guard and port against a fake sequencer: built alone, once
+        t=test_midi_port     # (nothing of it depends on TP_LINK; under ASan and UBSan)
+        if c++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-sanitize-recover=all -I$T/src \
+            $T/tests/$t.cpp $T/src/midi_port.cpp $T/src/link_alsa.cpp -o $B/$t 2>&1 | grep -E "error"; then
+            echo "$t: BUILD FAILED"; status=1
+        elif $B/$t > $B/$t.log 2>&1; then
+            echo "$t: passed"
+        else
+            echo "$t: FAILED"; grep -m 10 FAIL $B/$t.log; status=1
+        fi
     fi
     if [ "$c" = 1 ]; then   # Harmony Link's wire codec: pure, so built alone (and under ASan and UBSan)
         t=test_link_codec

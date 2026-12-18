@@ -56,6 +56,9 @@ const char* laneName(int lane);
 
 bool playing();
 void play(bool on);               // PLAY
+void setMidiOut(bool on);         // the Setup page's "MIDI out" knob (P_MIDI, on from the factory, saved with the
+                                  // project): the engine sends its notes (en_midi_out); off, it lets them all go
+                                  // (CC 123). Not the hand's turn. Setting what already is does nothing
 
 // Readouts for the screen.
 int view();
