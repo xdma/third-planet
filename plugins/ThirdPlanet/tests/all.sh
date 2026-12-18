@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../../.." || exit 1
 T=plugins/ThirdPlanet
 B=$T/build/tests
 mkdir -p "$B"
-BASE_SRC="$T/src/app_unit.cpp $T/src/engine_unit.cpp $T/src/power.cpp $T/src/sky.cpp $T/src/link_alsa.cpp $T/src/midi_port.cpp"
+BASE_SRC="$T/src/app_unit.cpp $T/src/engine_unit.cpp $T/src/power.cpp $T/src/sky.cpp $T/src/link_alsa.cpp $T/src/midi_port.cpp $T/src/progression.cpp $T/src/progression_file.cpp"
 status=0
 for c in ${1:-0 1}; do
     SRC=$BASE_SRC
@@ -37,7 +37,18 @@ for c in ${1:-0 1}; do
     if [ "$c" = 0 ]; then   # MIDI out's filter, ring, guard and port against a fake sequencer: built alone, once
         t=test_midi_port     # (nothing of it depends on TP_LINK; under ASan and UBSan)
         if c++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-sanitize-recover=all -I$T/src \
-            $T/tests/$t.cpp $T/src/midi_port.cpp $T/src/link_alsa.cpp -o $B/$t 2>&1 | grep -E "error"; then
+            $T/tests/$t.cpp $T/src/midi_port.cpp $T/src/link_alsa.cpp $T/src/progression.cpp $T/src/progression_file.cpp -o $B/$t 2>&1 | grep -E "error"; then
+            echo "$t: BUILD FAILED"; status=1
+        elif $B/$t > $B/$t.log 2>&1; then
+            echo "$t: passed"
+        else
+            echo "$t: FAILED"; grep -m 10 FAIL $B/$t.log; status=1
+        fi
+    fi
+    if [ "$c" = 0 ]; then   # Export chords' file: the formatter, and the writer against a folder of its own (pure of
+        t=test_progression   # the plugin; nothing of it depends on TP_LINK; under ASan and UBSan)
+        if c++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-sanitize-recover=all -I$T/src \
+            $T/tests/$t.cpp $T/src/progression.cpp $T/src/progression_file.cpp -o $B/$t 2>&1 | grep -E "error"; then
             echo "$t: BUILD FAILED"; status=1
         elif $B/$t > $B/$t.log 2>&1; then
             echo "$t: passed"
