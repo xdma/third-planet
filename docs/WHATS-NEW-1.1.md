@@ -26,7 +26,22 @@ the MPC once so it loads the new pictures.)
 
 ## Take the chords with you (progression export)
 
-*In progress.*
+**What.** A new button on the CHORDS page, Export chords, saves the piece's chord progression as an MPC
+progression file. The chords of the eight slots go in their order, each with its name and the same voicing the
+Drone plays for it, in the piece's key and scale. The file goes into MPC Documents, Progressions, Third Planet,
+named after the piece, "TP Phaedra 1", "TP Phaedra 2" and so on, so a press never overwrites the one before. The
+line under the button says "Saved TP Phaedra 1", or what went wrong.
+
+**Why.** Third Planet's chord walk writes good progressions, but until now they lived only inside the plugin.
+MPC OS 3.11 can read progression files that others write, and Pad Perform's Progressions mode puts a chord on
+each pad. Now a progression you like becomes the MPC's own: play the same chords on the pads with any other
+instrument, record a bass line or a pad part over them, or keep the chords of a piece for a later project.
+
+**How.** Let the piece play until you like its chords (or write them yourself on the CHORDS page), then tap
+Export chords. The MPC reads its progressions only when it starts, so to use the new one now, open the browser,
+go to MPC Documents, Progressions, Third Planet and load the file. Then, on any track, open Pad Perform, choose
+Progressions, and pick "TP Phaedra 1". After the next restart all your exported progressions are in the list by
+themselves.
 
 ## A clearer screen
 

@@ -53,7 +53,7 @@ macros.
 - switches (two-way: the screen shows the FM-1's state, a tap sets it): Hold, Lock, Play, each layer's
   Mute and Solo, the Pattern's steps and accents;
 - one-shots (a tap acts once, and the button goes back to Off): Forget, Next chord, New chords, Shake all,
-  Reset piece, and each layer's Nudge and Shake.
+  Reset piece, each layer's Nudge and Shake, and Export chords.
 
 Each calls the same code in the FM-1's app that its gesture calls.
 
@@ -77,7 +77,7 @@ The screen has eleven pages:
 | PATTERN | Lane, Accent, Lane chance, Pattern; the lane's 16 steps; their 16 accents (an accent turns its step on) |
 | ATMOS | Density, Spread, Drift, Air; Colour, Ring, Reverb, Echo; Width, Time, Rate, Intro; its type and level |
 | SPACE | Echo, Echo time, Feedback, Reverb; Blur, Tone, Width, Plate size; Lead in, Bridge, Arc, Memory; Transpose, Tune |
-| CHORDS | Chord slot, Chord root ("-" is a gap), kind, type; Play (Endless or Loop), Walk |
+| CHORDS | Chord slot, Chord root ("-" is a gap), kind, type; Play (Endless or Loop), Walk, Export chords; under it, what the export did |
 
 The full guide to every control is `docs/USER-GUIDE.md` in the source repository.
 
@@ -107,6 +107,13 @@ and MIDI Monitor to In. Set the Third Planet track's own Input Port to Pads or y
 hear its own port. (On All Ports it would: it drops a note that comes in within a quarter second of sending
 the same note. That also means a pad pressed in that quarter second, on the very note a layer just sent, is not
 played, whatever the Input Port.) Only notes go out, with CC 123 when a layer stops; no clock.
+
+**Export chords.** On the CHORDS page, Export chords saves the slots' chords (gaps left out; in Loop, the slots
+that play) as an MPC progression file (MPC OS 3.11): `MPC Documents/Progressions/Third Planet/TP <piece> <n>.progression`
+on the internal drive, `n` counting up so nothing is overwritten. Each chord has its name and the notes the Drone
+plays for it (from octave 2); the key is the piece's Root, the scale its Mode. The line under the button says
+what happened. The MPC reads that folder only at start-up: to use the file at once, load it from the browser
+(MPC Documents > Progressions > Third Planet), then choose it in Pad Perform > Progressions.
 
 **Saving.** The MPC project keeps the FM-1's own save, every piece as it was left, together with the
 knob values. When a project loads, the FM-1 starts as from power-on with that save, and then the knob

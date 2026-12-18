@@ -166,7 +166,7 @@ The plugin has eleven pages (tabs), in this order:
 | PATTERN | Write the sequences' steps and accents by hand |
 | ATMOS | The Atmosphere's type, level, sound and movement |
 | SPACE | The echo and the plate; the arc; Transpose and Tune |
-| CHORDS | The eight chord slots and how they play |
+| CHORDS | The eight chord slots and how they play; Export chords |
 
 ### The status line
 
@@ -223,7 +223,7 @@ Q-Links follow the controls on screen. One-shots are never on a Q-Link.
 **Switches and one-shots.** Some screen buttons are **switches**: they show a state and a tap sets it (Hold,
 Lock, Play, Sync, the mutes and solos, the pattern steps and accents). Others are **one-shots**: a tap acts
 once and the button goes back to Off by itself (Forget, Next chord, New chords, Shake all, Reset piece, the
-nudges and shakes).
+nudges and shakes, Export chords).
 
 **The Move controls.** Each layer has the same four controls for its filter movement (Width, Time, Rate,
 Intro). They work the same way on every layer:
@@ -477,9 +477,32 @@ written.
 | Chord type | Triad, 6, 7, Maj7, 9, 11, Add9 | (the slot's) | The chord's extension. On a gap it has no effect until the slot gets a kind. |
 | Chord play | Endless, Loop | Endless | How the slots play (see above). |
 | Walk | Home, Wander, Free | Home | How the walk chooses chords. Home returns to the home chord most often and leans on the IV, VII and V. Wander roams wider. Free is even. Changing it rewrites the walk's slots at once. |
+| Export chords | one-shot | | Saves the slots' chords as an MPC progression file, for the MPC's Pad Perform (see below). |
 
 To write a chord on an empty slot, set **Chord kind** first, then **Chord root**. The playing slot changes at
 once when you edit it.
+
+#### Export chords
+
+**Export chords** saves the chords of the slots, as they are now, as an MPC progression file (MPC OS 3.11 or
+later). Then the MPC's own pads can play the same chords on any track: in Pad Perform, the Progressions mode
+puts one chord on each pad.
+
+- What is saved: the slots in order, gaps left out (in Loop mode, the slots up to the last one that plays; in
+  Endless mode, all eight). Each chord keeps its name as the CHORDS page shows it and the notes the Drone plays
+  for it, from octave 2. The progression's key is the piece's Root, and its scale the piece's Mode (Ionian is
+  Major, Aeolian is Natural Minor; the others keep their names).
+- Where: on the internal drive, **MPC Documents > Progressions > Third Planet**, as **TP <piece> <n>**, for
+  example "TP Phaedra 1". Each press makes a new file with the next number; nothing is overwritten. The file's
+  name is also the progression's name in the MPC's list.
+- The line under the button says what happened: "Saved TP Phaedra 1", or "Export failed: no MPC Documents"
+  (no internal drive was found) or "Export failed: could not write". The grey line below it is a reminder:
+  "New files: load in the browser" (next point).
+- The MPC reads its Progressions folder only when it starts. To use the new file at once, open the browser,
+  go to MPC Documents > Progressions > Third Planet and load the file. (Or restart the MPC: then all the saved
+  files are in the list.) Then, in Pad Perform, choose **Progressions** and pick it by name.
+- The progression is a snapshot: later changes to the slots, or the walk's new chords, are not in it. Press
+  again for a new one.
 
 ---
 
