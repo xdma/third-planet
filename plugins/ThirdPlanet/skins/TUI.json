@@ -181,7 +181,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ff6a6a6c",
+                      "colour": "ff9a9a9e",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -350,7 +350,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ff6a6a6c",
+                      "colour": "ff9a9a9e",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -368,7 +368,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "15 8 248 34"
+                  "bounds": "15 4 248 34"
                 }
               },
               {
@@ -397,7 +397,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "15 54 122 40"
+                  "bounds": "15 44 120 56"
                 }
               },
               {
@@ -426,7 +426,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "141 54 122 40"
+                  "bounds": "143 44 120 56"
                 }
               }
             ]
@@ -546,7 +546,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ff6a6a6c",
+                      "colour": "ff9a9a9e",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -721,7 +721,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ff6a6a6c",
+                      "colour": "ff9a9a9e",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -965,7 +965,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ff6a6a6c",
+                      "colour": "ff9a9a9e",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -983,7 +983,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "15 8 135 34"
+                  "bounds": "15 6 135 34"
                 }
               },
               {
@@ -1020,7 +1020,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "150 8 113 34"
+                  "bounds": "150 6 113 34"
                 }
               },
               {
@@ -1049,7 +1049,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "15 54 248 36"
+                  "bounds": "15 50 248 48"
                 }
               }
             ]
@@ -1134,7 +1134,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ff6a6a6c",
+                      "colour": "ff9a9a9e",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1152,7 +1152,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "15 8 248 34"
+                  "bounds": "15 4 248 34"
                 }
               },
               {
@@ -1181,7 +1181,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "15 54 80 40"
+                  "bounds": "15 44 77 56"
                 }
               },
               {
@@ -1210,7 +1210,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "99 54 80 40"
+                  "bounds": "100 44 77 56"
                 }
               },
               {
@@ -1239,7 +1239,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "183 54 80 40"
+                  "bounds": "185 44 77 56"
                 }
               }
             ]
@@ -5412,7 +5412,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 18"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -5420,7 +5425,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "38 418 122 40"
+                "bounds": "38 408 120 56"
               }
             },
             {
@@ -5450,7 +5455,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 18"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -5458,7 +5468,75 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "164 418 122 40"
+                "bounds": "166 408 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Keys seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 18"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 408 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Keys seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 18"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "166 408 120 56"
               }
             },
             {
@@ -5818,10 +5896,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -8522,10 +8600,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -8695,7 +8773,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 39"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -8703,7 +8786,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "998 158 122 40"
+                "bounds": "998 148 120 56"
               }
             },
             {
@@ -8733,7 +8816,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 39"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -8741,7 +8829,75 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1124 158 122 40"
+                "bounds": "1126 148 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq grid seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 39"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "998 148 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Seq grid seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 39"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1126 148 120 56"
               }
             },
             {
@@ -9391,10 +9547,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -10097,10 +10253,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -10774,10 +10930,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -10947,7 +11103,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 79"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -10955,7 +11116,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "998 158 122 40"
+                "bounds": "998 148 120 56"
               }
             },
             {
@@ -10985,7 +11146,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 79"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -10993,7 +11159,75 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1124 158 122 40"
+                "bounds": "1126 148 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Pattern seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 79"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "998 148 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Pattern seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 79"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1126 148 120 56"
               }
             },
             {
@@ -13481,10 +13715,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -14216,10 +14450,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -14650,7 +14884,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 11"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -14658,7 +14897,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "38 548 80 40"
+                "bounds": "38 538 77 56"
               }
             },
             {
@@ -14688,7 +14927,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 11"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -14696,7 +14940,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "122 548 80 40"
+                "bounds": "123 538 77 56"
               }
             },
             {
@@ -14726,7 +14970,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 11"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -14734,7 +14983,109 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "206 548 80 40"
+                "bounds": "208 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Transpose seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 11"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Transpose seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 11"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "123 538 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Transpose seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 11"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "208 538 77 56"
               }
             },
             {
@@ -15065,10 +15416,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       },
       {
@@ -15267,7 +15618,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 105"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -15275,7 +15631,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "38 288 122 40"
+                "bounds": "38 278 120 56"
               }
             },
             {
@@ -15305,7 +15661,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 105"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -15313,7 +15674,75 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "164 288 122 40"
+                "bounds": "166 278 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Chord play seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 105"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "38 278 120 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Chord play seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 2,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 105"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "166 278 120 56"
               }
             },
             {
@@ -15372,7 +15801,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 106"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -15380,7 +15814,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "358 288 80 40"
+                "bounds": "358 278 77 56"
               }
             },
             {
@@ -15410,7 +15844,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 106"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -15418,7 +15857,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "442 288 80 40"
+                "bounds": "443 278 77 56"
               }
             },
             {
@@ -15448,7 +15887,12 @@
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 106"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -15456,7 +15900,109 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "526 288 80 40"
+                "bounds": "528 278 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Walk seg 0 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 0,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 106"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "358 278 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Walk seg 1 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 1,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 106"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "443 278 77 56"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Walk seg 2 tap",
+                "type": "Button",
+                "data": {
+                  "version": 2,
+                  "onImage": "hit_area.png",
+                  "offImage": "hit_area.png",
+                  "buttonId": 2,
+                  "numButtonsInGroup": 3,
+                  "handleName": "Data",
+                  "gestureBehaviour": "Instant"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 106"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "528 278 77 56"
               }
             },
             {
@@ -15758,10 +16304,10 @@
           ]
         },
         "qlinkBoundsData": [
-          "38 64 248 560",
-          "358 64 248 560",
-          "678 64 248 560",
-          "998 64 248 560"
+          "13 64 298 560",
+          "333 64 298 560",
+          "653 64 298 560",
+          "973 64 298 560"
         ]
       }
     ]

@@ -20,7 +20,7 @@
 #   - no build notifies the host about a parameter outside the base's (with Link Off, Link stays silent);
 #   - the real plugin built three ways (SDK build.py, native): params.json (b) = (a), and (c) = (a) plus exactly the
 #     parameter "Link", right after "Sync", every other parameter identical (its index one higher after Link);
-#   - gen_skin.py run on (b)'s params.json, in a copy of the project, writes the base's skins/ byte for byte.
+#   - gen_skin.py run on (b)'s params.json, in a copy of the project, writes the same skins/ as on the base's params.json.
 # (No self-test that the proof can see Link on: Link does nothing yet. The later tasks add one.)
 # The plugin's own build/ is left with the default build (Link compiled out, = (b)), rebuilt last; the committed skins/ is
 # never touched.
@@ -192,12 +192,20 @@ S=$B/skin/$T
 mkdir -p "$S/build" "$B/skin/deps"
 cp -R "$T/tools" "$T/ui.json" "$T/plugin.json" "$S/"
 ln -s "$ROOT/deps/mpc-plugin-sdk" "$B/skin/deps/mpc-plugin-sdk"
-if [ -f "$B/params_b.json" ]; then
-    cp "$B/params_b.json" "$S/build/params.json"
-    if python3 "$S/tools/gen_skin.py" > "$B/gen_skin.log" 2>&1; then
-        if diff -r "$BT/skins" "$S/skins" > "$B/skins.diff"; then echo "skins: gen_skin.py on (b) = the base's skins/"
-        else fail "skins: gen_skin.py on (b) differs from the base's skins/:"; head -20 "$B/skins.diff"; fi
-    else fail "gen_skin.py on (b) failed: see $B/gen_skin.log"; tail -5 "$B/gen_skin.log"; fi
+if [ -f "$B/params_a.json" ] && [ -f "$B/params_b.json" ]; then
+    # (The base's parameters through this tree's generator: the SDK's gen_ui.py moves on (1.2 drew bigger buttons
+    # and lighter text), so the base's own committed skins/ is no longer the reference; its parameters are.)
+    cp "$B/params_a.json" "$S/build/params.json"
+    if python3 "$S/tools/gen_skin.py" > "$B/gen_skin_a.log" 2>&1; then
+        mv "$S/skins" "$B/skins_a"
+        cp "$B/params_b.json" "$S/build/params.json"
+        if python3 "$S/tools/gen_skin.py" > "$B/gen_skin.log" 2>&1; then
+            if diff -r "$B/skins_a" "$S/skins" > "$B/skins.diff"; then echo "skins: gen_skin.py on (b) = on the base's parameters"
+            else fail "skins: gen_skin.py on (b) differs from it on the base's parameters:"; head -20 "$B/skins.diff"; fi
+            if diff -r "$T/skins" "$S/skins" > "$B/skins_committed.diff"; then echo "skins: the committed skins/ = gen_skin.py on (b)"
+            else fail "skins: the committed skins/ is stale (rerun tools/build_variant.sh off):"; head -20 "$B/skins_committed.diff"; fi
+        else fail "gen_skin.py on (b) failed: see $B/gen_skin.log"; tail -5 "$B/gen_skin.log"; fi
+    else fail "gen_skin.py on (a)'s parameters failed: see $B/gen_skin_a.log"; tail -5 "$B/gen_skin_a.log"; fi
 fi
 
 build "$T" "$B/params_c.json" --define TP_LINK=1
