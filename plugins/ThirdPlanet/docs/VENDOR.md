@@ -66,8 +66,35 @@ The engine is compiled through `src/engine_unit.cpp`. Every change made to a fil
 3. `app/ui.c`: `sp_buf` and `sp_n` were C tentative definitions at line 249 and were defined again at
    about line 2729. The second pair was dropped.
 
-The behaviour is unchanged: `tests/app_null.sh` builds upstream's host simulator from the unpatched
-`ui.c` (kept in `tests/upstream/orig/ui.c`) and compares the two byte for byte.
+With patches 1 to 3 the behaviour is unchanged: `tests/app_null.sh` builds upstream's host simulator from the
+unpatched `ui.c` (kept in `tests/upstream/orig/ui.c`) and compares the two byte for byte.
+
+4. `amb.c`, for MIDI out per layer (1.1): **the first patch that changes behaviour, and only when a layer's out
+   is MIDI.** A layer whose notes go out as MIDI only must not sound itself, while its notes, its timing and
+   everything the engine decides stay as they are. A mute would not do: a muted layer sends no notes (`dr_heard`,
+   `ld_audible`, the sequences' own test), as on the FM-1. So each note layer has a gain of its own, 1 by default:
+   - line 635, a new variable before `midi()`:
+     `float tp_layer_gain[4] = {1.0f, 1.0f, 1.0f, 1.0f};` (Drone, Sequence, Lead, Sequence 2);
+   - line 5629, `render_plucks`: `g0 = seq_vol * 1.2f * tp_layer_gain[1], g1 = seq2_vol * 1.2f * tp_layer_gain[3]`
+     (was `g0 = seq_vol * 1.2f, g1 = seq2_vol * 1.2f`);
+   - line 5904, `render_drone`: `g = (mutes & EN_M_CHORD ? 0.0f : chord_vol * 0.072f) * tp_layer_gain[0]`
+     (was `g = mutes & EN_M_CHORD ? 0.0f : chord_vol * 0.072f`);
+   - line 6062, `render_lead`: `g = lead_vol * 0.45f * tp_layer_gain[2]` (was `g = lead_vol * 0.45f`).
+
+   Each `g` is the level every voice of the layer is multiplied by before it is added to the mix and to its reverb
+   and echo sends (the Drone's Choir and ensemble, the Pluck strings and the Lead's piano notes included), so at 0
+   the layer adds nothing anywhere. Nothing the engine decides reads `g`: the notes, the random draws, the
+   envelopes and the layers' activity meters are the same at any gain. One readout does follow it: the piano
+   Lead's level meter (`pn_pk`, shown as `en_bass_level`), which only the FM-1's own screen uses.
+
+   At 1.0f the output is bit-exact: `x * 1.0f == x` for every float, and the build has no fast-math. The
+   plugin writes 1.0f for a layer on Sound or Both and fades to 0.0f over 16 blocks for a layer on MIDI
+   (`ThirdPlanet.cpp` `render()`). The variable is the engine's, so a power-on puts it back to 1.
+   Proof at 1.0f: `tests/link_null.sh` compares the plugin's audio with the link baseline's (`d31f2a8`, the
+   unpatched `amb.c`) byte for byte; and the ten pieces of `tests/null_test.sh`, rendered for 60 s from the
+   unpatched `amb.c` (`git show 15a4109:plugins/ThirdPlanet/src/nachtfahrt/dsp/amb.c`) and from the patched one,
+   are the same bytes (checked on 2026-12-18). `null_test.sh` and `app_null.sh` themselves build both of their
+   sides from the patched file, so they show that the C++ build equals the C build, not that the patch is neutral.
 
 Every variable in these files is placed in Third Planet's own sections (`TP_SECTIONS_BEGIN` in
 `engine_unit.cpp` and `app_unit.cpp`, see `src/power.h`). That way a boot restores the power-on state.
@@ -82,6 +109,11 @@ C/C++ differences we checked:
   therefore cannot change any result.
 - **Fused multiply-add.** `#pragma clang fp contract(off)` in `engine_unit.cpp` reproduces upstream's
   `-ffp-contract=off`.
+
+`en_midi_out`, the engine's MIDI out (the FM-1's USB MIDI), is defined in `engine_unit.cpp`, outside the vendored
+files: it passes the notes of the layers whose out is MIDI or Both to `src/midi_out.h` and drops the rest. The
+engine's own "MIDI out" switch (`P_MIDI`) is on by default and is saved with the project, as on the FM-1; Third
+Planet has no control for it and only makes sure it is on while a layer's out is MIDI or Both.
 
 ## EN_HOST audit
 
@@ -101,4 +133,5 @@ Third Planet uses them to restore state.
 
 Move the pin and copy the same files again (and `firmware/src/app/ui.c` unpatched into `tests/upstream/orig/`). Check their blob hashes with
 `gh api repos/FartyPants/fm1-nachtfahrt/git/trees/<sha>?recursive=1` against `git hash-object`.
-Re-apply the patches above, then rerun `tests/null_test.sh`, `tests/app_null.sh` and `tests/test_plugin.cpp`.
+Re-apply the patches above, then rerun `tests/null_test.sh`, `tests/app_null.sh`, `tests/link_null.sh` and
+`tests/all.sh`.

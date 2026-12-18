@@ -632,6 +632,9 @@ static uint32_t rnd(void)
 static float frand(void) { return (float)(rnd() >> 8) * (1.0f / 16777216.0f); }
 static int irand(int n) { return n > 0 ? (int)((rnd() >> 8) % (uint32_t)n) : 0; }
 
+float tp_layer_gain[4] = {1.0f, 1.0f, 1.0f, 1.0f};   /* (Third Planet, docs/VENDOR.md patch 4) each note layer's own
+                                                  * sound: Drone, Sequence, Lead, Sequence 2; 0 while its notes go out
+                                                  * as MIDI only. x1 is exact */
 static void midi(uint32_t st, uint32_t d1, uint32_t d2)
 {
     if (par[P_MIDI])
@@ -5623,7 +5626,7 @@ static void render_ks(pluck_t *v, int16_t *line, uint32_t n, float g, float es, 
 static void render_plucks(uint32_t n)           /* (and Pluck's strings: render_ks) */
 {
     int i;
-    const float g0 = seq_vol * 1.2f, g1 = seq2_vol * 1.2f;
+    const float g0 = seq_vol * 1.2f * tp_layer_gain[1], g1 = seq2_vol * 1.2f * tp_layer_gain[3];
     for (i = 0; i < NPLUCK; i++) {
         pluck_t *v = &pluck[i];
         float amp = v->amp, env = v->env, att = v->att, ph = v->ph, ph2 = v->ph2;
@@ -5898,7 +5901,7 @@ static void choir(uint32_t n, float g, const float *c)   /* both banks into drl/
 static void render_drone(uint32_t n)
 {
     const int cv = cvoice < EN_NCV ? cvoice : 0;
-    const float g = mutes & EN_M_CHORD ? 0.0f : chord_vol * 0.072f, fc = 1800.0f * fm_exp2f(2.0f * rel(P_CCOL)) * fo_mul(FO_DRONE), k = fm_clampf(1.2f - 0.9f * rel(P_CRES), 0.2f, 2.0f);
+    const float g = (mutes & EN_M_CHORD ? 0.0f : chord_vol * 0.072f) * tp_layer_gain[0], fc = 1800.0f * fm_exp2f(2.0f * rel(P_CCOL)) * fo_mul(FO_DRONE), k = fm_clampf(1.2f - 0.9f * rel(P_CRES), 0.2f, 2.0f);
     float c[4], cf1[4], cf2[4];
     uint32_t j;
     int b, i;
@@ -6056,7 +6059,7 @@ static inline float lc_tick(float x)
 static void render_lead(uint32_t n)
 {
     const int lv = (unsigned)par[P_LVOICE] < EN_NBV ? par[P_LVOICE] : 0;
-    const float g = lead_vol * 0.45f, vib = (float)par[P_VIB] * 0.004f + (lv == 3 ? 0.25f : 0.0f), gl = 0.84f, gr = 1.08f,
+    const float g = lead_vol * 0.45f * tp_layer_gain[2], vib = (float)par[P_VIB] * 0.004f + (lv == 3 ? 0.25f : 0.0f), gl = 0.84f, gr = 1.08f,
                 tone = ld_tone * fo_mul(FO_LEAD);   /* (Tone, moved by the filter motion) */
     uint32_t j;
     float dt = 0.0f;

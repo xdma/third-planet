@@ -11,6 +11,9 @@
 
 extern "C" {
 #include "nachtfahrt/dsp/amb.h"
+// Each note layer's own sound (Drone, Sequence, Lead, Sequence 2): 1 as upstream, 0 silent, its notes and everything
+// the engine decides unchanged (docs/VENDOR.md, patch 4). An engine variable: a power-on puts it back to 1.
+extern float tp_layer_gain[4];
 }
 
 namespace tp {
